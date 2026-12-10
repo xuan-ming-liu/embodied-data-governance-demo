@@ -6,6 +6,8 @@ import {
   qualityStatus,
   runChecks,
   summarize,
+  markIssuePending,
+  issueHandling,
 } from "../src/domain/quality.js";
 import { editMetadata, filterEpisodes } from "../src/domain/episodes.js";
 import {
@@ -328,4 +330,67 @@ test("重新关联目录保留人工编辑；文件修改时间变化使报告�
     /不匹配/,
   );
   assert.equal(JSON.stringify(current), before);
+});
+
+test("待处理标记独立于质量；排除优先显示，重新检查不抹掉人工标记", () => {
+  const e = sampleDataset().episodes.find((e) => e.id === "EP-103");
+  const id = e.report.items.find((i) => i.status === "fail").id;
+  const pending = markIssuePending(e, id, at);
+  assert.equal(issueHandling(pending, id), "pending");
+  assert.equal(qualityStatus(pending), "fail");
+  assert.equal(pending.revision, e.revision);
+  assert.equal(issueHandling(checked(pending), id), "pending");
+  assert.equal(
+    issueHandling({ ...pending, excludedReason: "文件不可恢复" }, id),
+    "excluded",
+  );
+  assert.equal(issueHandling(e, id), "open");
+  assert.throws(() => markIssuePending(e, "missing", at));
+  assert.throws(() =>
+    markIssuePending(e, e.report.items.find((i) => i.status === "pass").id, at),
+  );
+});
+
+test("处理预设确实影响输出；配置冻结，非法预设被拒绝，旧任务保持原语义", () => {
+  const dataset = sampleDataset();
+  dataset.episodes[0].robot = "ur5e";
+  const args = {
+    id: "T-preset",
+    name: "预设测试",
+    slug: "preset",
+    dataset,
+    ids: ["EP-101"],
+    createdAt: at,
+  };
+  const normalized = createTask({ ...args, preset: "standardize" });
+  const preserved = createTask({ ...args, preset: "manifest" });
+  assert.equal(buildOutput(normalized).episodes[0].robot.model, "UR5e");
+  assert.equal(buildOutput(preserved).episodes[0].robot.model, "ur5e");
+  assert.equal(preserved.config.preset, "manifest");
+  delete normalized.config.preset;
+  assert.equal(buildOutput(normalized).episodes[0].robot.model, "UR5e");
+  assert.throws(() => createTask({ ...args, preset: "unsupported" }), /不支持/);
+  assert.deepEqual(
+    buildOutput(preserved).excluded,
+    buildOutput(normalized).excluded,
+  );
+});
+
+test("只读打开不会制造存档变更；真实写入仍检测冲突", () => {
+  let raw = null,
+    writes = 0;
+  const repo = new LocalRepository({
+    getItem: () => raw,
+    setItem: (_, value) => {
+      raw = value;
+      writes++;
+    },
+  });
+  const initial = repo.open(at);
+  assert.equal(writes, 1);
+  const reopened = repo.open(at);
+  assert.equal(writes, 1);
+  assert.equal(initial.revision, reopened.revision);
+  repo.save(reopened, reopened.revision, at);
+  assert.throws(() => repo.save(initial, initial.revision, at), /标签页/);
 });

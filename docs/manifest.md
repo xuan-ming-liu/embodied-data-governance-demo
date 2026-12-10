@@ -29,7 +29,7 @@
 
 ## 整理输出
 
-目前只有一个明确支持的预设：保留当前检查通过且未排除的轨迹，应用 `manifest-v1` 字段映射。输出文件为 `episodes.jsonl`，每行一条 JSON：
+两个预设均只保留当前检查通过且未排除的轨迹，应用 `manifest-v1` 输出结构。`standardize`（规范字段并生成清单）将 ur5e 规范为 UR5e；`manifest`（筛选并生成清单）保留机器人型号原值。预设随任务配置一起冻结；已有未记录 preset 的任务沿用 standardize 语义。输出文件为 `episodes.jsonl`，每行一条 JSON：
 
 ```json
 {"episode_id":"EP-001","source":{"dataset_id":"grasp-local","revision":1},"task":{"type":"抓取","description":"将红色方块放入料盒"},"robot":{"model":"UR5e"},"scene":"工作台 A","captured_at":"2026-12-10T02:00:00.000Z","duration_seconds":45,"tags":["抓取"],"modalities":{"front":{"uri":"EP-001/front.mp4"},"wrist":{"uri":"EP-001/wrist.mp4"},"state":{"uri":"EP-001/state.parquet"},"action":{"uri":"EP-001/action.parquet"}},"evidence_kind":"local"}

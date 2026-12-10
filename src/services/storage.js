@@ -76,6 +76,14 @@ export class LocalRepository {
   constructor(storage) {
     this.storage = storage;
   }
+  open(at) {
+    const raw = this.storage.getItem(STORAGE_KEY);
+    const interrupted = raw
+      ? validateState(JSON.parse(raw)).tasks.some((t) => t.status === "running")
+      : false;
+    const state = this.load(at);
+    return !raw || interrupted ? this.save(state, state.revision, at) : state;
+  }
   load(at) {
     const raw = this.storage.getItem(STORAGE_KEY);
     const state = raw ? validateState(JSON.parse(raw)) : emptyState();

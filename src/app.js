@@ -7,7 +7,7 @@ import {
 import { readImport, download } from "./services/files.js";
 import { sampleDataset } from "./data/sample.js";
 import { filterEpisodes, editMetadata } from "./domain/episodes.js";
-import { runChecks, checkEpisode } from "./domain/quality.js";
+import { runChecks, checkEpisode, markIssuePending } from "./domain/quality.js";
 import { toManifest, reattachDataset } from "./domain/import.js";
 import {
   createTask,
@@ -57,6 +57,7 @@ const ui = {
   time: 12.4,
   issueRule: "",
   issueSeverity: "",
+  issueHandling: "",
   issueLimit: 40,
   resultLimit: 40,
   toast: "",
@@ -67,8 +68,7 @@ const ui = {
 
 try {
   repository = new LocalRepository(window.localStorage);
-  state = repository.load(now());
-  state = repository.save(state, state.revision, now());
+  state = repository.open(now());
 } catch (error) {
   state = emptyState();
   storageError = `存储不可用或存档异常：${error.message}。未覆盖旧存档，当前仅供查看。`;
@@ -279,6 +279,12 @@ const actions = {
     ui.taskTab = id;
     render();
   },
+  "focus-rule": (id) => {
+    ui.issueRule = ui.issueRule === id ? "" : id;
+    ui.issueSeverity = "";
+    ui.issueLimit = 40;
+    render();
+  },
   "filter-status": (id) => {
     ui.filters.quality = id;
     ui.page = 1;
@@ -349,6 +355,15 @@ const actions = {
   unexclude: (id) => {
     updateEpisode(id, (e) => ({ ...e, excludedReason: "" }));
     notify("已撤销本次排除。质量结果保持不变。");
+    render();
+  },
+  "mark-pending": (id) => {
+    const record = state.dataset.episodes.find((e) =>
+      e.report?.items.some((i) => i.id === id),
+    );
+    if (!record) throw new Error("问题记录不存在。");
+    updateEpisode(record.id, (e) => markIssuePending(e, id, now()));
+    notify("已标记待处理，质量检查结论保持不变。");
     render();
   },
   "locate-issue": (id) => {
@@ -557,6 +572,11 @@ root.addEventListener("change", (event) => {
     ui.issueLimit = 40;
     render();
   }
+  if (el.id === "issue-handling") {
+    ui.issueHandling = el.value;
+    ui.issueLimit = 40;
+    render();
+  }
   if (el.id === "issue-severity") {
     ui.issueSeverity = el.value;
     ui.issueLimit = 40;
@@ -613,6 +633,7 @@ root.addEventListener("submit", (event) => {
         id: "T-" + crypto.randomUUID().slice(0, 8),
         name: data.get("name"),
         slug: data.get("slug"),
+        preset: data.get("preset"),
         dataset: state.dataset,
         ids: [...ui.selected],
         createdAt: now(),

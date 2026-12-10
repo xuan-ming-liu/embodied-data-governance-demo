@@ -1,6 +1,28 @@
 /** Deterministic checks over evidence. No browser, clock, or storage dependencies. */
 export const RULE_VERSION = "2.0";
 export const MODALITIES = ["front", "wrist", "state", "action"];
+
+/** Handling decisions are separate from evidence and never change a check result. */
+export function issueHandling(episode, issueId) {
+  if (episode.excludedReason) return "excluded";
+  return episode.issueHandling?.[issueId]?.status === "pending"
+    ? "pending"
+    : "open";
+}
+
+export function markIssuePending(episode, issueId, at) {
+  const issue = episode.report?.items.find((i) => i.id === issueId);
+  if (!issue || !["fail", "warn"].includes(issue.status)) {
+    throw new Error("只有异常或未核验项可以标记待处理。");
+  }
+  return {
+    ...episode,
+    issueHandling: {
+      ...episode.issueHandling,
+      [issueId]: { status: "pending", at },
+    },
+  };
+}
 export const RULES = [
   {
     id: "Q01",

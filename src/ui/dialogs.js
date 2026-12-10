@@ -1,5 +1,5 @@
-import { RULES, qualityStatus } from "../domain/quality.js";
-import { planOutput } from "../domain/tasks.js";
+import { RULES, qualityStatus, issueHandling } from "../domain/quality.js";
+import { planOutput, PRESETS } from "../domain/tasks.js";
 import {
   esc,
   button,
@@ -19,8 +19,8 @@ export function dialogView(state, ui) {
     footer = button("关闭", "close-modal"),
     form = "";
   if (m.kind === "import") {
-    title = "导入数据";
-    content = `<p class="muted">在浏览器本地读取清单和文件目录，不上传视频。清单路径相对于所选目录。</p><div class="import-options"><button type="button" class="import-choice" data-action="pick-directory"><strong>选择本地目录</strong><span>目录根部含 manifest.json，可核验文件是否存在并预览视频。</span></button><button type="button" class="import-choice" data-action="pick-manifest"><strong>导入 JSON 清单</strong><span>先整理元数据；未选择目录时，文件标为未核验。</span></button></div><div class="notice">最多 1000 条轨迹、2 MB 清单、20,000 个文件。视频只保存临时引用，不读入持久存储。</div>${button("下载清单模板", "download-template")} ${button("查看格式规范", "import-help")}<hr><h3>已有本地数据？</h3><p class="muted">刷新后可以重新关联同一目录。保留已编辑的说明、标签和排除标记。</p>${button("重新关联目录", "reattach")}`;
+    title = "登记数据";
+    content = `<p class="muted">登记已有目录或数据清单，不重新上传视频。清单路径相对于所选目录。</p><div class="import-options"><button type="button" class="import-choice" data-action="pick-directory"><strong>选择本地目录</strong><span>目录根部含 manifest.json，可核验文件是否存在并预览视频。</span></button><button type="button" class="import-choice" data-action="pick-manifest"><strong>导入 JSON 清单</strong><span>先整理元数据；未选择目录时，文件标为未核验。</span></button></div><div class="notice">最多 1000 条轨迹、2 MB 清单、20,000 个文件。视频只保存临时引用，不读入持久存储。</div>${button("下载清单模板", "download-template")} ${button("查看格式规范", "import-help")}<hr><h3>已有本地数据？</h3><p class="muted">刷新后可以重新关联同一目录。保留已编辑的说明、标签和排除标记。</p>${button("重新关联目录", "reattach")}`;
   } else if (m.kind === "restore") {
     title = "从备份恢复元数据";
     content =
@@ -127,7 +127,13 @@ export function dialogView(state, ui) {
           "报告版本",
           `元数据 m${record.report.revision} / 规则 ${record.report.ruleVersion}`,
         ],
-        ["当前状态", qualityNames[qualityStatus(record)]],
+        ["检查状态", qualityNames[qualityStatus(record)]],
+        [
+          "处理状态",
+          { open: "未处理", pending: "待处理", excluded: "已排除" }[
+            issueHandling(record, issue.id)
+          ],
+        ],
         [
           "证据来源",
           record.sourceKind === "sample"
@@ -139,6 +145,9 @@ export function dialogView(state, ui) {
       ]);
       footer =
         button("关闭", "close-modal") +
+        (issueHandling(record, issue.id) === "open" && issue.status !== "skip"
+          ? button("标记待处理", "mark-pending", { id: issue.id })
+          : "") +
         button(
           issue.time === null
             ? "进入轨迹"
@@ -187,7 +196,16 @@ export function dialogView(state, ui) {
     form = "task-form";
     const input = state.dataset.episodes.filter((e) => ui.selected.has(e.id));
     const plan = planOutput(input);
-    content = `<div class="task-preview"><div><small>输入快照</small><strong>${input.length} 条</strong></div><div><small>预计保留</small><strong>${plan.kept.length} 条</strong></div><div><small>预计排除</small><strong>${plan.excluded.length} 条</strong></div></div><label>任务名称<input name="name" required maxlength="100" value="${esc(state.dataset.name)}整理"></label><label>产出标识<input name="slug" required pattern="[a-z0-9][a-z0-9-]{0,60}" value="grasp-clean" maxlength="61"></label><div class="notice">预设：统一字段 + 条件筛选 + Episode Manifest v1。只保留当前规则通过且未人工排除的轨迹；输出引用原文件，不转码。</div><details ${plan.excluded.length ? "open" : ""}><summary>查看排除依据（${plan.excluded.length} 条）</summary><div class="compact-list">${plan.excluded
+    content = `<div class="task-preview"><div><small>输入快照</small><strong>${input.length} 条</strong></div><div><small>预计保留</small><strong>${plan.kept.length} 条</strong></div><div><small>预计排除</small><strong>${plan.excluded.length} 条</strong></div></div><h3 class="form-section-title">处理配置</h3><fieldset class="preset-options"><legend>选择处理方式</legend>${Object.entries(
+      PRESETS,
+    )
+      .map(
+        ([key, preset]) =>
+          `<label class="preset-option"><input type="radio" name="preset" value="${key}" ${key === "standardize" ? "checked" : ""}><span><strong>${preset.name}</strong><small>${preset.description}</small></span></label>`,
+      )
+      .join(
+        "",
+      )}</fieldset><label>任务名称<input name="name" required maxlength="100" value="${esc(state.dataset.name)}整理"></label><label>产出标识<input name="slug" required pattern="[a-z0-9][a-z0-9-]{0,60}" value="grasp-clean" maxlength="61"></label><div class="notice">输出格式：Episode Manifest v1（JSONL）。只保留当前规则通过且未人工排除的轨迹；输出引用原文件，不转码。</div><details ${plan.excluded.length ? "open" : ""}><summary>查看排除依据（${plan.excluded.length} 条）</summary><div class="compact-list">${plan.excluded
       .slice(0, 20)
       .map(
         (e) =>

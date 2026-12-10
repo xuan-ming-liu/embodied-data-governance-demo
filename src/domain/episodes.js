@@ -5,7 +5,7 @@ export function filterEpisodes(episodes, filters) {
   const rows = episodes.filter(
     (e) =>
       (!query ||
-        [e.id, e.description, ...e.tags]
+        [e.id, e.description, e.taskType, e.robot, e.scene, ...e.tags]
           .join(" ")
           .toLocaleLowerCase()
           .includes(query)) &&

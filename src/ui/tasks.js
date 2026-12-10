@@ -1,4 +1,4 @@
-import { planOutput } from "../domain/tasks.js";
+import { planOutput, PRESETS } from "../domain/tasks.js";
 import {
   esc,
   heading,
@@ -54,6 +54,10 @@ export function tasksView(state, ui) {
       task.name,
       `${task.id} · ${date(task.createdAt)} · 第 ${task.attempts} 次执行`,
       button("所有任务", "tasks") +
+        tag(
+          taskNames[task.status],
+          done ? "green" : task.status === "failed" ? "red" : "blue",
+        ) +
         (task.status === "queued"
           ? button("开始执行", "run-task", { primary: true, id: task.id })
           : task.status === "failed"
@@ -61,8 +65,11 @@ export function tasksView(state, ui) {
                 primary: true,
                 id: task.id,
               })
-            : tag(taskNames[task.status], done ? "green" : "blue")),
+            : ""),
     ) +
+    (task.input.some((e) => e.sourceKind === "sample")
+      ? `<div class="notice sample-notice">${tag("示例数据", "amber")} 本任务包含模拟轨迹；整理在浏览器实际执行，输出不包含真实采集视频。</div>`
+      : "") +
     (task.error
       ? `<div class="notice red">${esc(task.error)}。历史日志与输入快照已保留。</div>`
       : "") +
@@ -74,7 +81,10 @@ export function tasksView(state, ui) {
           "输入范围",
           `${task.input.length} 条 · ${duration(task.input.reduce((s, e) => s + e.duration, 0))}`,
         ],
-        ["预设", "统一字段 + 规则筛选 + JSONL 清单"],
+        [
+          "预设",
+          esc(PRESETS[task.config.preset || "standardize"]?.name || "未知预设"),
+        ],
         ["筛选规则", "只保留当前规则通过且未人工排除的轨迹"],
         ["规则版本", esc(task.config.ruleVersion)],
         ["产出标识", `<code>${esc(task.slug)}</code>`],
@@ -92,7 +102,7 @@ export function tasksView(state, ui) {
       .join("")}</div>
     ${
       ui.taskTab === "mapping"
-        ? `<div class="pad"><h3>映射版本：manifest-v1</h3><table><thead><tr><th>输入</th><th>输出</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td>episode_id</td><td>轨迹标识保留</td></tr><tr><td>description</td><td>task.description</td><td>使用输入快照中的说明</td></tr><tr><td>robot</td><td>robot.model</td><td>ur5e 规范为 UR5e；其他型号保留</td></tr><tr><td>files.*.path</td><td>modalities.*.uri</td><td>原始文件引用，不转码或复制</td></tr><tr><td>revision</td><td>source.revision</td><td>保留元数据来源版本</td></tr></tbody></table></div>`
+        ? `<div class="pad"><h3>映射版本：manifest-v1</h3><table><thead><tr><th>输入</th><th>输出</th><th>说明</th></tr></thead><tbody><tr><td>id</td><td>episode_id</td><td>轨迹标识保留</td></tr><tr><td>description</td><td>task.description</td><td>使用输入快照中的说明</td></tr><tr><td>robot</td><td>robot.model</td><td>${task.config.preset === "manifest" ? "保留输入型号原值" : "ur5e 规范为 UR5e；其他型号保留"}</td></tr><tr><td>files.*.path</td><td>modalities.*.uri</td><td>原始文件引用，不转码或复制</td></tr><tr><td>revision</td><td>source.revision</td><td>保留元数据来源版本</td></tr></tbody></table></div>`
         : ui.taskTab === "result" && !done
           ? empty(
               "产出尚未生成",

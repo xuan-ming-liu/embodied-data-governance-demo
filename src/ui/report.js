@@ -1,4 +1,9 @@
-import { RULES, summarize, qualityStatus } from "../domain/quality.js";
+import {
+  RULES,
+  summarize,
+  qualityStatus,
+  issueHandling,
+} from "../domain/quality.js";
 import {
   heading,
   button,
@@ -23,7 +28,11 @@ export function reportView(state, ui) {
   const visible = issues.filter(
     (i) =>
       (!ui.issueRule || i.rule === ui.issueRule) &&
-      (!ui.issueSeverity || i.status === ui.issueSeverity),
+      (!ui.issueSeverity
+        ? i.status !== "skip"
+        : i.status === ui.issueSeverity) &&
+      (!ui.issueHandling ||
+        issueHandling(i.episode, i.id) === ui.issueHandling),
   );
   const reportTimes = records
     .map((e) => e.report?.checkedAt)
@@ -42,9 +51,9 @@ export function reportView(state, ui) {
     ${summary.stale ? `<div class="notice amber">${summary.stale} 条轨迹已修改，下面保留的是旧报告。重新检查后才会更新结论。</div>` : ""}
     <section class="panel rule-grid">${RULES.map((rule) => {
       const group = issues.filter((i) => i.rule === rule.id);
-      return `<div class="rule-card"><span class="eyebrow">${rule.id}</span><h3>${rule.name}</h3><div>${tag(new Set(group.filter((i) => i.status === "fail").map((i) => i.episode.id)).size + " 条异常", group.some((i) => i.status === "fail") ? "red" : "gray")}${tag(new Set(group.filter((i) => i.status === "warn").map((i) => i.episode.id)).size + " 条未核验", "amber")}</div></div>`;
+      return `<button type="button" class="rule-card ${ui.issueRule === rule.id ? "active" : ""}" data-action="focus-rule" data-id="${rule.id}" aria-pressed="${ui.issueRule === rule.id}"><span class="eyebrow">${rule.id}</span><h3>${rule.name}</h3><div>${tag(new Set(group.filter((i) => i.status === "fail").map((i) => i.episode.id)).size + " 条异常", group.some((i) => i.status === "fail") ? "red" : "gray")}${tag(new Set(group.filter((i) => i.status === "warn").map((i) => i.episode.id)).size + " 条未核验", "amber")}</div></button>`;
     }).join("")}</section>
-    <section class="panel"><div class="panel-heading"><h2>问题与未核验项 <span class="count">${visible.length}</span></h2><div class="actions"><select id="issue-rule" aria-label="检查项筛选"><option value="">全部检查项</option>${RULES.map((r) => `<option value="${r.id}" ${ui.issueRule === r.id ? "selected" : ""}>${r.id} ${r.name}</option>`).join("")}</select><select id="issue-severity" aria-label="问题状态筛选"><option value="">全部状态</option>${[
+    <section class="panel"><div class="panel-heading"><h2>${ui.issueSeverity === "skip" ? "已跳过的检查" : "问题与未核验项"} <span class="count">${visible.length}</span></h2><div class="actions"><select id="issue-rule" aria-label="检查项筛选"><option value="">全部检查项</option>${RULES.map((r) => `<option value="${r.id}" ${ui.issueRule === r.id ? "selected" : ""}>${r.id} ${r.name}</option>`).join("")}</select><select id="issue-severity" aria-label="问题状态筛选"><option value="">异常与未核验</option>${[
       ["fail", "异常"],
       ["warn", "未核验"],
       ["skip", "跳过"],
@@ -53,23 +62,36 @@ export function reportView(state, ui) {
         ([k, v]) =>
           `<option value="${k}" ${ui.issueSeverity === k ? "selected" : ""}>${v}</option>`,
       )
+      .join(
+        "",
+      )}</select><select id="issue-handling" aria-label="处理状态筛选"><option value="">全部处理状态</option>${[
+      ["open", "未处理"],
+      ["pending", "待处理"],
+      ["excluded", "已排除"],
+    ]
+      .map(
+        ([key, label]) =>
+          `<option value="${key}" ${ui.issueHandling === key ? "selected" : ""}>${label}</option>`,
+      )
       .join("")}</select></div></div>
     ${
       visible.length
-        ? `<div class="table-scroll"><table><thead><tr><th>检查项</th><th>轨迹</th><th>位置 / 检查结果</th><th>使用决定</th><th>操作</th></tr></thead><tbody>${visible
+        ? `<div class="table-scroll"><table><thead><tr><th>检查项</th><th>轨迹</th><th>位置 / 检查结果</th><th>处理状态</th><th>操作</th></tr></thead><tbody>${visible
             .slice(0, ui.issueLimit)
             .map(
               (i) =>
-                `<tr><td>${tag(i.rule, "blue")} ${tag({ fail: "异常", warn: "未核验", skip: "跳过" }[i.status], { fail: "red", warn: "amber" }[i.status])}</td><td>${link(i.episode.id, "episode", i.episode.id)}${qualityStatus(i.episode) === "stale" ? "<small>报告待更新</small>" : ""}</td><td><code>${esc(i.position)}</code><small>${esc(i.message)}</small></td><td>${i.episode.excludedReason ? tag("已排除", "gray") : tag("未排除", "gray")}</td><td>${link("证据", "evidence", i.id)}</td></tr>`,
+                `<tr><td>${tag(i.rule, "blue")}<small>${esc(RULES.find((r) => r.id === i.rule).name)}</small> ${tag({ fail: "异常", warn: "未核验", skip: "跳过" }[i.status], { fail: "red", warn: "amber" }[i.status])}</td><td>${link(i.episode.id, "episode", i.episode.id)}${qualityStatus(i.episode) === "stale" ? "<small>报告待更新</small>" : ""}</td><td><code>${esc(i.position)}</code><small>${esc(i.message)}</small></td><td>${tag({ open: "未处理", pending: "待处理", excluded: "已排除" }[issueHandling(i.episode, i.id)], issueHandling(i.episode, i.id) === "pending" ? "amber" : "gray")}</td><td>${link("证据", "evidence", i.id)} ${issueHandling(i.episode, i.id) === "open" && i.status !== "skip" ? link("待处理", "mark-pending", i.id) : ""}</td></tr>`,
             )
             .join(
               "",
             )}</tbody></table></div><div class="table-footer"><span>显示 ${Math.min(ui.issueLimit, visible.length)} / ${visible.length} 项</span>${visible.length > ui.issueLimit ? button("加载更多", "more-issues") : ""}</div>`
         : empty(
-            "当前范围没有问题明细",
-            summary.unchecked
-              ? "先运行检查；没有问题记录不代表已经通过。"
-              : "当前报告未发现异常。规则检查不判断训练适用性。",
+            "没有匹配的问题明细",
+            ui.issueRule || ui.issueSeverity || ui.issueHandling
+              ? "当前筛选下没有记录，请调整检查项或处理状态。"
+              : summary.unchecked
+                ? "先运行检查；没有问题记录不代表已经通过。"
+                : "当前报告未发现异常。规则检查不判断训练适用性。",
           )
     }
     </section><div class="selection-bar"><span>已人工排除 ${summary.excluded} 条；原始记录与问题证据保留。</span>${button("选择当前范围并整理", "create-from-report", { primary: true })}</div>`

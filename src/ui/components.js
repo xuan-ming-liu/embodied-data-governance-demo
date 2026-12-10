@@ -52,7 +52,7 @@ export const heading = (eyebrow, title, description, actions = "") =>
 export const empty = (title, text, actions = "") =>
   `<div class="empty"><div class="empty-symbol">◇</div><h3>${esc(title)}</h3><p>${esc(text)}</p><div class="actions">${actions}</div></div>`;
 export const stat = (name, value, caption, action = "", id = "") =>
-  `<${action ? 'button type="button"' : "div"} class="stat" ${action ? `data-action="${action}" data-id="${id}"` : ""}><span>${esc(name)}</span><strong>${esc(value)}</strong><small>${esc(caption)}</small></${action ? "button" : "div"}>`;
+  `<${action ? 'button type="button"' : "div"} class="stat ${{ 规则通过: "positive", 发现问题: "negative" }[name] || ""}" ${action ? `data-action="${action}" data-id="${id}"` : ""}><span>${esc(name)}</span><strong>${esc(value)}</strong><small>${esc(caption)}</small></${action ? "button" : "div"}>`;
 export const options = (values, selected, all = "全部") =>
   `<option value="">${all}</option>${values.map((v) => `<option value="${esc(v)}" ${v === selected ? "selected" : ""}>${esc(v)}</option>`).join("")}`;
 export const metadata = (pairs) =>
@@ -61,4 +61,29 @@ export function selectionInfo(selected, rows) {
   const visible = new Set(rows.map((e) => e.id));
   const hidden = [...selected].filter((id) => !visible.has(id)).length;
   return hidden ? `其中 ${hidden} 条不在当前筛选结果中` : "跨页保留选择";
+}
+
+export function modalityBadges(episode) {
+  return `<span class="modality-badges">${[
+    ["front", "正面"],
+    ["wrist", "腕部"],
+    ["state", "状态"],
+    ["action", "动作"],
+  ]
+    .map(([key, label]) => {
+      const file = episode.files[key];
+      const status =
+        !file?.path || file.exists === false
+          ? "missing"
+          : file.exists === true
+            ? "available"
+            : "unknown";
+      const state = {
+        missing: "缺失",
+        available: episode.sourceKind === "sample" ? "模拟存在" : "已核验存在",
+        unknown: "未核验",
+      }[status];
+      return `<span class="modality-badge ${status}" title="${label}：${state}" aria-label="${label}：${state}">${label}${status === "missing" ? " ×" : status === "unknown" ? " ?" : ""}</span>`;
+    })
+    .join("")}</span>`;
 }

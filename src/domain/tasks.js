@@ -1,5 +1,16 @@
 import { qualityStatus, RULE_VERSION } from "./quality.js";
 
+export const PRESETS = {
+  standardize: {
+    name: "规范字段并生成清单",
+    description: "统一输出字段，将 ur5e 规范为 UR5e，保留来源版本。",
+  },
+  manifest: {
+    name: "筛选并生成清单",
+    description: "映射为相同输出结构，保留机器人型号原值。",
+  },
+};
+
 export function planOutput(episodes) {
   const kept = [],
     excluded = [];
@@ -24,7 +35,16 @@ export function planOutput(episodes) {
   return { kept, excluded };
 }
 
-export function createTask({ id, name, slug, dataset, ids, createdAt }) {
+export function createTask({
+  id,
+  name,
+  slug,
+  dataset,
+  ids,
+  createdAt,
+  preset = "standardize",
+}) {
+  if (!Object.hasOwn(PRESETS, preset)) throw new Error("不支持的处理预设。");
   name = name.trim();
   slug = slug.trim();
   if (!name || name.length > 100)
@@ -48,6 +68,7 @@ export function createTask({ id, name, slug, dataset, ids, createdAt }) {
     createdAt,
     input: structuredClone(input),
     config: {
+      preset,
       ruleVersion: RULE_VERSION,
       mapping: "manifest-v1",
       onlyChecked: true,
@@ -69,7 +90,12 @@ export function buildOutput(task) {
     source: { dataset_id: task.dataset.id, revision: e.revision },
     task: { type: e.taskType, description: e.description },
     robot: {
-      model: e.robot.trim().toLowerCase() === "ur5e" ? "UR5e" : e.robot.trim(),
+      model:
+        task.config.preset === "manifest"
+          ? e.robot
+          : e.robot.trim().toLowerCase() === "ur5e"
+            ? "UR5e"
+            : e.robot.trim(),
     },
     scene: e.scene,
     captured_at: e.capturedAt,
@@ -89,7 +115,9 @@ export function buildOutput(task) {
     mapping: [
       "id → episode_id",
       "description → task.description",
-      "robot → robot.model（ur5e 统一为 UR5e）",
+      task.config.preset === "manifest"
+        ? "robot → robot.model（保留原值）"
+        : "robot → robot.model（ur5e 统一为 UR5e）",
       "files.*.path → modalities.*.uri",
     ],
   };
