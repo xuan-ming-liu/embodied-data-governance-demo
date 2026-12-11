@@ -2,7 +2,7 @@
 
 以完整任务轨迹（Episode）组织视频、状态、动作与说明，支持多数据集检索、质量问题定位、元数据整理和来源追溯。
 
-**[在线演示](https://xuan-ming-liu.github.io/embodied-data-governance-demo/)** · [数据契约](docs/manifest.md) · [开发与扩展](docs/architecture.md) · [验证记录](docs/validation.md) · [建设计划](docs/platform-plan.md)
+**[在线演示](https://xuan-ming-liu.github.io/embodied-data-governance-demo/)** · [数据契约](docs/manifest.md) · [开发与扩展](docs/architecture.md) · [验证记录](docs/validation.md) · [建设计划](docs/platform-plan.md) · [实际功能范围](docs/product-scope.md)
 
 > 当前分支为 **v0.3 本地工作台升级**，尚未完成远端发布验证；在线地址可能仍为旧版。它是可实际操作的浏览器前端，没有服务端账号、共享数据库或后台任务队列。
 

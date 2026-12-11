@@ -1,5 +1,7 @@
 # Repository maintenance
 
+- 最新范围以 `docs/product-scope.md` 为准：Excel 仅供参考，不实现全部 16 项；优先真实数据治理闭环，禁止为了覆盖表格增加假功能或空页面。
+
 - 产品是本地元数据治理工作台。不要声称存在未实现的后台、权限、视频修复、机器人回放或训练收益。
 - 改动前阅读 `docs/architecture.md`、相关领域模块和对应测试；计划状态见 `docs/platform-plan.md`。
 - 业务规则集中在 `src/domain`；不能在 UI 中复制规则或直接写存储。持久化必须先保存成功，再发布内存状态。
