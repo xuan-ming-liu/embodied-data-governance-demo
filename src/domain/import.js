@@ -198,3 +198,22 @@ export function reattachDataset(current, incoming) {
   });
   return { ...current, episodes };
 }
+
+/** A new check cannot treat a previous tab's File evidence as a fresh directory inspection. */
+export function refreshFileEvidence(episode, inventory) {
+  if (episode.sourceKind === 'sample') return episode;
+  const attached = Boolean(inventory?.size);
+  const files = Object.fromEntries(MODALITIES.map(key => {
+    const old = episode.files[key];
+    const file = attached ? inventory.get(old.path) : null;
+    return [key, {
+      path: old.path,
+      exists: !old.path ? false : attached ? Boolean(file && file.size > 0) : null,
+      evidence: attached ? 'local' : 'manifest',
+      size: file?.size ?? null,
+      modifiedAt: file?.lastModified ?? null,
+    }];
+  }));
+  const changed = JSON.stringify(files) !== JSON.stringify(episode.files);
+  return { ...episode, files, sourceKind: attached ? 'local' : 'manifest', revision: episode.revision + (changed ? 1 : 0) };
+}

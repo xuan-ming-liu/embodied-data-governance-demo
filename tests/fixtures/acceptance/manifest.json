@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "acceptance-fixture",
+  "name": "验收夹具 · 非机器人采集",
+  "episodes": [
+    {
+      "id": "G-001",
+      "taskType": "预览验收",
+      "robot": "测试设备",
+      "scene": "可解码媒体测试",
+      "capturedAt": "2026-12-11T00:00:00Z",
+      "duration": 2,
+      "description": "测试夹具：用于验证媒体预览与治理流程，不是真实机器人记录。",
+      "tags": [
+        "测试夹具"
+      ],
+      "files": {
+        "front": {
+          "path": "G-001/front.webm"
+        },
+        "wrist": {
+          "path": "G-001/wrist.webm"
+        },
+        "state": {
+          "path": "G-001/state.json"
+        },
+        "action": {
+          "path": "G-001/action.json"
+        }
+      },
+      "timestamps": {
+        "state": [
+          0,
+          1,
+          2
+        ],
+        "action": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cameras": {
+        "front": {
+          "fps": 10,
+          "frames": 20
+        },
+        "wrist": {
+          "fps": 10,
+          "frames": 20
+        }
+      },
+      "joints": [
+        {
+          "t": 0,
+          "j1": 0,
+          "j2": 10
+        },
+        {
+          "t": 1,
+          "j1": 10,
+          "j2": 0
+        },
+        {
+          "t": 2,
+          "j1": 0,
+          "j2": 10
+        }
+      ]
+    },
+    {
+      "id": "G-002",
+      "taskType": "预览验收",
+      "robot": "测试设备",
+      "scene": "可解码媒体测试",
+      "capturedAt": "2026-12-11T00:00:00Z",
+      "duration": 2,
+      "description": "",
+      "tags": [
+        "测试夹具"
+      ],
+      "files": {
+        "front": {
+          "path": "G-002/front.webm"
+        },
+        "wrist": {
+          "path": "G-002/wrist.webm"
+        },
+        "state": {
+          "path": "G-002/state.json"
+        },
+        "action": {
+          "path": "G-002/action.json"
+        }
+      },
+      "timestamps": {
+        "state": [
+          0,
+          1,
+          2
+        ],
+        "action": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cameras": {
+        "front": {
+          "fps": 10,
+          "frames": 20
+        },
+        "wrist": {
+          "fps": 10,
+          "frames": 20
+        }
+      },
+      "joints": [
+        {
+          "t": 0,
+          "j1": 0,
+          "j2": 10
+        },
+        {
+          "t": 1,
+          "j1": 10,
+          "j2": 0
+        },
+        {
+          "t": 2,
+          "j1": 0,
+          "j2": 10
+        }
+      ]
+    },
+    {
+      "id": "G-003",
+      "taskType": "预览验收",
+      "robot": "测试设备",
+      "scene": "可解码媒体测试",
+      "capturedAt": "2026-12-11T00:00:00Z",
+      "duration": 2,
+      "description": "测试夹具：用于验证媒体预览与治理流程，不是真实机器人记录。",
+      "tags": [
+        "测试夹具"
+      ],
+      "files": {
+        "front": {
+          "path": "G-003/front.webm"
+        },
+        "wrist": {
+          "path": "G-003/wrist.webm"
+        },
+        "state": {
+          "path": "G-003/state.json"
+        },
+        "action": {
+          "path": "G-003/action.json"
+        }
+      },
+      "timestamps": {
+        "state": [
+          0,
+          1,
+          2
+        ],
+        "action": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cameras": {
+        "front": {
+          "fps": 10,
+          "frames": 20
+        },
+        "wrist": {
+          "fps": 10,
+          "frames": 20
+        }
+      },
+      "joints": [
+        {
+          "t": 0,
+          "j1": 0,
+          "j2": 10
+        },
+        {
+          "t": 1,
+          "j1": 10,
+          "j2": 0
+        },
+        {
+          "t": 2,
+          "j1": 0,
+          "j2": 10
+        }
+      ]
+    },
+    {
+      "id": "G-004",
+      "taskType": "预览验收",
+      "robot": "测试设备",
+      "scene": "可解码媒体测试",
+      "capturedAt": "2026-12-11T00:00:00Z",
+      "duration": 2,
+      "description": "测试夹具：用于验证媒体预览与治理流程，不是真实机器人记录。",
+      "tags": [
+        "测试夹具"
+      ],
+      "files": {
+        "front": {
+          "path": "G-004/front.webm"
+        },
+        "wrist": {
+          "path": "G-004/wrist.webm"
+        },
+        "state": {
+          "path": "G-004/state.json"
+        },
+        "action": {
+          "path": "G-004/action.json"
+        }
+      },
+      "timestamps": {
+        "state": [
+          0,
+          1,
+          0.5
+        ],
+        "action": [
+          0,
+          1,
+          2
+        ]
+      },
+      "cameras": {
+        "front": {
+          "fps": 10,
+          "frames": 20
+        },
+        "wrist": {
+          "fps": 10,
+          "frames": 20
+        }
+      },
+      "joints": [
+        {
+          "t": 0,
+          "j1": 0,
+          "j2": 10
+        },
+        {
+          "t": 1,
+          "j1": 10,
+          "j2": 0
+        },
+        {
+          "t": 2,
+          "j1": 0,
+          "j2": 10
+        }
+      ]
+    }
+  ]
+}

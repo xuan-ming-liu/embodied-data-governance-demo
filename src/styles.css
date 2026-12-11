@@ -1687,3 +1687,37 @@ td .text-button {
     transition: none !important;
   }
 }
+
+/* Platform workspace: asset-oriented entry point, shared visual tokens. */
+.skip-link{position:fixed;top:-60px;left:24px;z-index:100;background:#fff;padding:12px 20px;color:var(--primary,#2563eb);border-radius:8px}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid #739ef5;outline-offset:3px}
+.active-dataset-name{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#64748b;font-size:12px}
+.workspace-intro{display:flex;justify-content:space-between;gap:32px;align-items:center;padding:28px 32px;background:linear-gradient(115deg,#edf3ff 0%,#f2faf9 100%);border:1px solid #dfe9f7;border-radius:12px;margin-bottom:24px}
+.intro-kicker{color:#4269a5;font-size:11px;letter-spacing:2px}
+.workspace-intro h2{font-size:23px;letter-spacing:-.4px;margin:12px 0;color:#1d3455}
+.workspace-intro p{color:#64748b;font-size:13px;margin:0}
+.intro-badge{display:flex;align-items:center;gap:16px;color:#60809d;font-size:12px;line-height:1.8;white-space:nowrap}
+.intro-badge svg{width:46px;height:46px;stroke-width:1.2;color:#4678c5}
+.intro-badge strong{color:#275276;font-size:15px;font-weight:600}
+.dataset-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px;padding:22px}
+.dataset-card{border:1px solid #e0e7ef;border-radius:10px;padding:22px;background:#fff;transition:border-color .15s,box-shadow .15s;min-width:0}
+.dataset-card:hover{border-color:#9cb7e6;box-shadow:0 5px 18px #263c6810}
+.dataset-card.is-active{border-color:#8eafe9;background:linear-gradient(#f9fbff,#fff)}
+.dataset-card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dataset-icon{display:grid;place-items:center;background:#edf3ff;border-radius:9px;width:38px;height:38px;color:#4775c5;margin-right:auto}
+.dataset-icon svg{width:22px;height:22px}
+.dataset-card h3{font-size:16px;line-height:1.6;margin:18px 0 2px;overflow-wrap:anywhere}
+.dataset-id{font-size:11px;color:#8592a7;margin:0;overflow-wrap:anywhere}
+.dataset-card-metrics{display:flex;justify-content:space-between;margin:24px 0 14px;font-size:12px;color:#7a889c;align-items:baseline}
+.dataset-card-metrics strong{font-size:26px;color:#263c57;font-weight:600;margin-right:5px}
+.quality-bar{display:flex;height:5px;border-radius:4px;overflow:hidden;background:#e7ecf2}
+.quality-bar i.pass{background:#41a897}.quality-bar i.fail{background:#e48a79}
+.dataset-quality{display:flex;gap:13px;font-size:10px;color:#77859a;margin:9px 0 18px}
+.dataset-note{font-size:11px;color:#8590a0;line-height:1.7;min-height:38px}
+.dataset-card-actions{display:flex;gap:6px;border-top:1px solid #edf0f5;padding-top:16px;margin-top:16px;justify-content:space-between}
+.compact-search{display:flex;gap:8px}.compact-search input{width:230px}
+.boundary-note{display:flex;gap:18px;align-items:baseline;margin:24px 0;padding:16px 20px;border:1px dashed #d9e2ee;border-radius:9px;color:#7c879a;font-size:12px;line-height:1.7}
+.boundary-note strong{color:#52677f;white-space:nowrap;font-weight:500}
+.camera-empty{min-height:180px}.camera-empty strong{font-size:15px}.camera-empty span{font-size:12px}
+@media(max-width:1050px){.workspace-intro{padding:22px}.intro-badge{display:none}.workspace-intro h2{font-size:20px}.dataset-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.boundary-note{display:block}.active-dataset-name{max-width:150px}}

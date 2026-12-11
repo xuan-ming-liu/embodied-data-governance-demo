@@ -83,6 +83,7 @@ export function createTask({
 }
 
 export function buildOutput(task) {
+  if (task.config.ruleVersion !== RULE_VERSION) throw new Error("任务规则版本与当前实现不一致，请重新检查并创建新任务，原快照保留。");
   const plan = planOutput(task.input);
   if (!plan.kept.length) throw new Error("当前输入快照没有可保留的轨迹。");
   const episodes = plan.kept.map((e) => ({

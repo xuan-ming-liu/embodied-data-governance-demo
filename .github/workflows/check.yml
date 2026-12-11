@@ -1,21 +1,39 @@
-name: Frontend checks
+name: Workbench verification
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat/**']
   pull_request:
 permissions:
   contents: read
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: '24'
           package-manager-cache: false
-      - run: npm run check
-      - run: npm test
+      - run: npm run verify
+      - run: npm run test:mutations
+      - name: Install pinned browser test tooling
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test built site beneath a Pages-style path
+        run: |
+          node scripts/serve.mjs --root dist --port 8001 --prefix /preview/ > /tmp/workbench-server.log 2>&1 &
+          node scripts/wait-for-server.mjs http://127.0.0.1:8001/preview/
+          E2E_BASE_URL=http://127.0.0.1:8001/preview/ npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-site
+          path: dist/
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-failure
+          path: test-results/

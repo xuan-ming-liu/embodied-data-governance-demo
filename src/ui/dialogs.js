@@ -24,12 +24,12 @@ export function dialogView(state, ui) {
   } else if (m.kind === "restore") {
     title = "从备份恢复元数据";
     content =
-      '<p>恢复工作区备份中的数据集、任务说明、标签及排除标记。当前任务历史保持不变；备份中的历史任务仅供离线留档，不重新导入。</p><div class="notice amber">旧文件核验结果不会沿用。恢复后需重新关联本地目录并检查；当前数据集将被替换。</div>';
+      '<p>恢复备份中的所有数据集元数据、任务说明、标签和排除原因。当前任务历史保持不变；备份中的历史任务仅供离线留档。</p><div class="notice amber">旧文件核验结果不会沿用。恢复后需重新关联本地目录并检查；当前已登记数据集列表将被备份中的列表替换，请先导出当前备份。</div>';
     footer =
       button("取消", "close-modal") +
       button("选择备份并恢复", "pick-backup", { primary: true });
   } else if (m.kind === "confirm-import") {
-    title = "确认切换数据集";
+    title = "确认登记数据集";
     const dataset = ui.pendingImport.dataset;
     content =
       metadata([
@@ -46,7 +46,7 @@ export function dialogView(state, ui) {
             : "仅元数据，文件未核验",
         ],
       ]) +
-      '<div class="notice amber">将替换当前工作区数据集。任务历史中的输入快照保留。请先导出当前清单，以保留已编辑的元数据。</div>';
+      '<div class="notice amber">将新增一个独立数据集，已有数据集及任务历史均保留。相同数据集 ID 不能重复登记。</div>';
     footer =
       button("取消", "close-modal") +
       button("导出当前清单", "export-dataset") +
@@ -237,6 +237,11 @@ export function dialogView(state, ui) {
           ],
         ])
       : "<p>找不到快照。</p>";
+  } else if (m.kind === "remove-dataset") {
+    const dataset = state.datasets.find(d => d.id === m.id);
+    title = "移除数据集登记";
+    content = `<p>将从本机工作区移除 <strong>${esc(dataset?.name)}</strong> 的登记与人工元数据。原始文件不会删除，任务中的输入快照保留。</p><div class="notice amber">请先切换到该数据集并导出清单，或导出整个工作区备份。</div>`;
+    footer = button("取消", "close-modal") + button("导出工作区备份", "backup") + button("确认移除登记", "confirm-remove-dataset", {danger: true});
   } else if (m.kind === "reset") {
     title = "恢复示例工作区";
     content =

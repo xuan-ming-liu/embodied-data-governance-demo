@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>媒体测试夹具生成器</title>
+<style>body{font:16px system-ui;margin:40px;color:#22334d}canvas{display:block;margin:24px 0;background:#14283e}button{padding:12px 20px}p{max-width:700px;line-height:1.7}</style>
+<h1>媒体测试夹具生成器</h1><p>生成 2 秒的可解码 WebM 测试画面，仅用于检验视频播放、定位和目录导入。不是机器人采集数据，不属于产品功能；本页面不进入发布产物。</p>
+<canvas width="480" height="270"></canvas><button id="generate">生成并下载测试视频</button><p id="status">等待生成</p>
+<script>
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+function paint(frame){ctx.fillStyle='#14283e';ctx.fillRect(0,0,480,270);ctx.fillStyle='#62b8d4';ctx.fillRect(35+frame*12,160,80,40);ctx.fillStyle='white';ctx.font='22px sans-serif';ctx.fillText('MEDIA PREVIEW TEST',30,50);ctx.font='15px sans-serif';ctx.fillText('Synthetic test pattern - not robot footage',30,85);ctx.fillText('Frame '+frame+' / 20',30,120);}
+paint(0);
+document.querySelector('#generate').onclick=async()=>{const button=document.querySelector('button');button.disabled=true;
+const stream=canvas.captureStream(10),chunks=[];const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8'});
+recorder.ondataavailable=e=>chunks.push(e.data);recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='preview-test.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);document.querySelector('#status').textContent='已生成测试视频，共 '+blob.size+' 字节。';button.disabled=false;};
+recorder.start();document.querySelector('#status').textContent='生成中…';let frame=0;const timer=setInterval(()=>{paint(++frame);if(frame===20){clearInterval(timer);recorder.stop();}},100);};
+</script>

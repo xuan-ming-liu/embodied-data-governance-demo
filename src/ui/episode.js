@@ -28,6 +28,7 @@ export function episodeView(state, ui) {
       e.id,
       `${e.robot || "未填写机器人"} · ${e.scene || "未填写场景"} · ${e.duration} 秒`,
       button("返回目录", "catalog") +
+        button("检查此轨迹", "check-episode", { id: e.id }) +
         button("质量报告", "episode-report", { id: e.id }),
     ) +
     (qualityStatus(e) === "stale"
