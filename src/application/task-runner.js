@@ -9,6 +9,7 @@ export async function runTask(ctx, id) {
   try {
     ctx.updateTask(id, t => transitionTask(t, 'running', ctx.now(), '开始本地清单处理。'));
     ctx.render();
+    let output;
     const steps = [
       () => `输入校验：已冻结 ${ctx.getTask(id).input.length} 条轨迹。`,
       () => {
@@ -16,8 +17,8 @@ export async function runTask(ctx, id) {
         return `筛选完成：保留 ${plan.kept.length} 条，排除 ${plan.excluded.length} 条。`;
       },
       () => {
-        const out = buildOutput(ctx.getTask(id));
-        return `字段映射已完成：${out.episodes.length} 条。`;
+        output = buildOutput(ctx.getTask(id));
+        return `字段映射已完成：${output.episodes.length} 条。`;
       },
     ];
     for (const [index, execute] of steps.entries()) {
@@ -33,7 +34,6 @@ export async function runTask(ctx, id) {
       }));
       ctx.render();
     }
-    const output = buildOutput(ctx.getTask(id));
     // Publish output and completed state in one storage write: no partial successful artifact.
     ctx.updateTask(id, t => ({
       ...transitionTask(t, 'completed', ctx.now(), '产出已保存，可以下载。'),

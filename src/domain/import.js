@@ -1,8 +1,7 @@
 import { MODALITIES } from "./quality.js";
+import { manifestText, manifestTags, captureTime } from "./manifest-fields.js";
 export const MAX_EPISODES = 1000;
 export const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
-const text = (value, max = 2000) =>
-  typeof value === "string" ? value.trim().slice(0, max) : "";
 
 export function safePath(value) {
   if (typeof value !== "string" || !value.trim()) return "";
@@ -28,7 +27,7 @@ export function parseManifest(raw, inventory = null) {
   const episodes = raw.episodes.map((input, index) => {
     if (!input || typeof input !== "object")
       throw new Error(`第 ${index + 1} 条轨迹格式无效。`);
-    const id = text(input.id, 100);
+    const id = manifestText(input.id, `episodes[${index}].id`, 100);
     if (!/^[\p{L}\p{N}_-]+$/u.test(id) || ids.has(id))
       throw new Error(`轨迹 ID 无效或重复：${id || index + 1}`);
     ids.add(id);
@@ -38,12 +37,7 @@ export function parseManifest(raw, inventory = null) {
       input.duration > 86400
     )
       throw new Error(`${id} 的 duration 必须为 0–86400 之间的秒数。`);
-    if (
-      typeof input.capturedAt !== "string" ||
-      !/^\d{4}-\d{2}-\d{2}T/.test(input.capturedAt) ||
-      !Number.isFinite(Date.parse(input.capturedAt))
-    )
-      throw new Error(`${id} 需要有效 ISO 格式 capturedAt。`);
+    const capturedAt = captureTime(input.capturedAt, id);
     const files = Object.fromEntries(
       MODALITIES.map((key) => {
         const path = safePath(input.files?.[key]?.path);
@@ -99,21 +93,13 @@ export function parseManifest(raw, inventory = null) {
     }
     return {
       id,
-      taskType: text(input.taskType, 80),
-      robot: text(input.robot, 80),
-      scene: text(input.scene, 120),
-      capturedAt: new Date(input.capturedAt).toISOString(),
+      taskType: manifestText(input.taskType, `${id}.taskType`, 80),
+      robot: manifestText(input.robot, `${id}.robot`, 80),
+      scene: manifestText(input.scene, `${id}.scene`, 120),
+      capturedAt,
       duration: input.duration,
-      description: text(input.description),
-      tags: Array.isArray(input.tags)
-        ? [
-            ...new Set(
-              input.tags
-                .filter((t) => typeof t === "string")
-                .map((t) => text(t, 40)),
-            ),
-          ].slice(0, 20)
-        : [],
+      description: manifestText(input.description, `${id}.description`, 2000),
+      tags: manifestTags(input.tags, id),
       files,
       timestamps,
       cameras,
@@ -126,8 +112,8 @@ export function parseManifest(raw, inventory = null) {
     };
   });
   return {
-    id: text(raw.id, 100) || "imported-dataset",
-    name: text(raw.name, 120) || "导入的数据集",
+    id: manifestText(raw.id, 'id', 100) || "imported-dataset",
+    name: manifestText(raw.name, 'name', 120) || "导入的数据集",
     episodes,
   };
 }
@@ -188,10 +174,13 @@ export function reattachDataset(current, incoming) {
     ) {
       throw new Error("目录中的轨迹或文件路径不匹配，未更新数据。");
     }
-    const changed = JSON.stringify(e.files) !== JSON.stringify(next.files);
+    // Update source facts while preserving human-owned fields and decisions.
+    const sourceFields = ['files', 'taskType', 'robot', 'scene', 'capturedAt', 'duration', 'timestamps', 'cameras', 'joints'];
+    const changed = sourceFields.some(key => JSON.stringify(e[key]) !== JSON.stringify(next[key]));
+    const source = Object.fromEntries(sourceFields.map(key => [key, structuredClone(next[key])]));
     return {
       ...e,
-      files: next.files,
+      ...source,
       sourceKind: "local",
       revision: e.revision + (changed ? 1 : 0),
     };

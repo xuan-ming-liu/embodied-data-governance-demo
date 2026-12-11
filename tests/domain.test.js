@@ -42,6 +42,25 @@ const create = (dataset, ids = dataset.episodes.map((e) => e.id)) =>
     createdAt: at,
   });
 
+test('检查范围拒绝失效或重复 ID，不报告虚假的检查成功', () => {
+  const episodes = sampleDataset().episodes;
+  const before = structuredClone(episodes);
+  assert.throws(() => runChecks(episodes, ['missing'], at), /不存在|变化/);
+  assert.throws(() => runChecks(episodes, ['EP-101', 'EP-101'], at), /重复/);
+  assert.deepEqual(episodes, before);
+});
+
+test('损坏任务配置不能静默退回默认预设或忽略未知映射', () => {
+  for (const patch of [{ preset: 'unknown' }, { mapping: 'unknown' }, { onlyChecked: false }]) {
+    const task = create(sampleDataset(), ['EP-101']);
+    task.config = { ...task.config, ...patch };
+    assert.throws(() => buildOutput(task), /配置|预设|映射/);
+  }
+  const legacy = create(sampleDataset(), ['EP-101']);
+  delete legacy.config.preset;
+  assert.equal(buildOutput(legacy).episodes.length, 1);
+});
+
 test("示例批次独立统计：12 条、540 秒、8 通过、4 异常；其他 4 条未检查", () => {
   const dataset = sampleDataset();
   const rows = filterEpisodes(dataset.episodes, {

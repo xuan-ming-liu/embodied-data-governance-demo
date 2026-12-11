@@ -1,13 +1,25 @@
-import { parseManifest, MAX_MANIFEST_BYTES } from "../domain/import.js";
+import { parseManifest, safePath, MAX_MANIFEST_BYTES } from "../domain/import.js";
 
 export async function readImport(files, isDirectory) {
   const list = [...files];
   if (list.length > 20000)
     throw new Error("当前浏览器版本每次最多登记 20,000 个文件，请拆分目录。");
   const inventory = new Map();
-  if (isDirectory)
-    for (const f of list)
-      inventory.set(f.webkitRelativePath.split("/").slice(1).join("/"), f);
+  if (isDirectory) {
+    let directory;
+    for (const file of list) {
+      const [root, ...parts] = safePath(file.webkitRelativePath).split('/');
+      if (!root || !parts.length || (directory && root !== directory)) {
+        throw new Error('目录文件必须来自同一个根目录。');
+      }
+      directory = root;
+      const path = parts.join('/');
+      if (inventory.has(path)) throw new Error(`目录包含重复路径：${path}`);
+      inventory.set(path, file);
+    }
+  } else if (list.length !== 1) {
+    throw new Error('请选择一个 JSON 清单文件。');
+  }
   const manifest = isDirectory ? inventory.get("manifest.json") : list[0];
   if (!manifest)
     throw new Error("所选目录根部需要 manifest.json。可以先下载清单模板。");

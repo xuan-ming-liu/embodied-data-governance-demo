@@ -5,6 +5,8 @@ import { clearDatasetScope, createUiState } from '../src/application/ui-state.js
 import { WorkspaceRepository } from '../src/services/workspace-repository.js';
 import { createTask } from '../src/domain/tasks.js';
 import { runTask } from '../src/application/task-runner.js';
+import { importFiles } from '../src/application/controllers/datasets.js';
+import { toManifest } from '../src/domain/import.js';
 
 function setup() {
   const values = new Map();
@@ -110,4 +112,26 @@ test('旧规则任务不能被当前引擎悄悄重新解释', async() => {
   assert.equal(ctx.getTask('T-app').status, 'failed');
   assert.match(ctx.getTask('T-app').error, /规则版本/);
   assert.equal(ctx.getTask('T-app').output, null);
+});
+
+test('重复导入请求不能提前释放首个请求的占用状态，读取失败不改工作区', async () => {
+  const { ctx } = setup();
+  const before = structuredClone(ctx.data);
+  const errors = [];
+  ctx.showError = error => errors.push(error.message);
+  let rejectRead;
+  const pending = new Promise((_, reject) => { rejectRead = reject; });
+  const event = { target: { files: [{ size: 10, text: () => pending }], value: 'first' } };
+  const first = importFiles(ctx, event, false);
+  assert.equal(ctx.ui.importing, true);
+  let secondReads = 0;
+  await importFiles(ctx, { target: { files: [{ size: 10, text: async () => { secondReads++; return JSON.stringify(toManifest(ctx.state.dataset)); } }], value: 'second' } }, false);
+  assert.equal(ctx.ui.importing, true);
+  assert.equal(secondReads, 0);
+  rejectRead(new Error('读取失败'));
+  await first;
+  assert.equal(ctx.ui.importing, false);
+  assert.deepEqual(ctx.data, before);
+  assert.match(errors[0], /正在读取/);
+  assert.equal(event.target.value, '');
 });

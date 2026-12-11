@@ -95,16 +95,19 @@ export function datasetActions(ctx) {
 }
 /** Capture the selected dataset before asynchronous file I/O, then revalidate before committing. */
 export async function importFiles(ctx, event, isDirectory) {
-  const files = event.target.files;
+  const files = [...event.target.files];
   if (!files.length) {
+    return;
+  }
+  // A rejected concurrent request must not clear the first request's in-flight flag.
+  if (ctx.ui.importing) {
+    ctx.showError(new Error('已有文件正在读取。'));
+    event.target.value = '';
     return;
   }
   const mode = ctx.ui.importMode, datasetId = ctx.data.activeDatasetId;
   try {
     ctx.assertWritable();
-    if (ctx.ui.importing) {
-      throw new Error('已有文件正在读取。');
-    }
     ctx.ui.importing = true;
     if (mode === 'restore') {
       const file = files[0];
@@ -135,7 +138,7 @@ export async function importFiles(ctx, event, isDirectory) {
       });
       ctx.inventories.set(datasetId, pending.inventory);
       ctx.closeModal(true);
-      ctx.notify('目录已关联。文件证据变化的轨迹需要复查，人工编辑已保留。');
+      ctx.notify('目录已关联。文件或来源采样变化的轨迹需要复查，人工说明、标签与排除决定已保留。');
       ctx.render();
     } else {
       ctx.ui.pendingImport = pending;

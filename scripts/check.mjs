@@ -21,4 +21,5 @@ async function walk(path) {
 }
 await walk("src");
 await walk("scripts");
+await walk("tests");
 console.log("Syntax and module imports OK");

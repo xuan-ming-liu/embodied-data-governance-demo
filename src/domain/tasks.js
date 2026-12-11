@@ -84,6 +84,12 @@ export function createTask({
 
 export function buildOutput(task) {
   if (task.config.ruleVersion !== RULE_VERSION) throw new Error("任务规则版本与当前实现不一致，请重新检查并创建新任务，原快照保留。");
+  // Only a missing preset uses the documented legacy default.
+  const preset = task.config.preset === undefined ? 'standardize' : task.config.preset;
+  if (!Object.hasOwn(PRESETS, preset)) throw new Error('任务处理预设不受支持，请重新创建任务。');
+  if (task.config.mapping !== 'manifest-v1' || task.config.onlyChecked !== true) {
+    throw new Error('任务映射或筛选配置不受支持，请重新创建任务。');
+  }
   const plan = planOutput(task.input);
   if (!plan.kept.length) throw new Error("当前输入快照没有可保留的轨迹。");
   const episodes = plan.kept.map((e) => ({
@@ -92,7 +98,7 @@ export function buildOutput(task) {
     task: { type: e.taskType, description: e.description },
     robot: {
       model:
-        task.config.preset === "manifest"
+        preset === "manifest"
           ? e.robot
           : e.robot.trim().toLowerCase() === "ur5e"
             ? "UR5e"
@@ -116,7 +122,7 @@ export function buildOutput(task) {
     mapping: [
       "id → episode_id",
       "description → task.description",
-      task.config.preset === "manifest"
+      preset === "manifest"
         ? "robot → robot.model（保留原值）"
         : "robot → robot.model（ur5e 统一为 UR5e）",
       "files.*.path → modalities.*.uri",

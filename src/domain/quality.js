@@ -178,6 +178,9 @@ export function summarize(episodes) {
 
 export function runChecks(episodes, ids, checkedAt) {
   const chosen = new Set(ids);
+  if (!ids.length || chosen.size !== ids.length) throw new Error('检查范围不能为空或包含重复轨迹。');
+  const available = new Set(episodes.map(episode => episode.id));
+  if (ids.some(id => !available.has(id))) throw new Error('检查范围中的轨迹不存在，数据可能已变化。');
   return episodes.map((e) =>
     chosen.has(e.id) ? { ...e, report: checkEpisode(e, checkedAt) } : e,
   );
