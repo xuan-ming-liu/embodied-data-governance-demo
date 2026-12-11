@@ -19,6 +19,7 @@ export function manifestTags(value, episodeId) {
 
 /** Check the calendar before Date.parse can silently normalize an invalid day. */
 export function captureTime(value, episodeId) {
+  if (value == null || value === '') return '';
   const match = typeof value === 'string' && /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d{1,3})?(Z|[+-]\d{2}:\d{2})$/.exec(value);
   const invalid = () => new Error(`${episodeId} 的 capturedAt 需要有效日期及明确时区（Z 或 ±HH:mm），最多毫秒精度。`);
   if (!match) throw invalid();
@@ -29,4 +30,19 @@ export function captureTime(value, episodeId) {
     throw invalid();
   }
   return new Date(value).toISOString();
+}
+
+export const DEFAULT_SIGNAL = Object.freeze({title: '关节状态', channels: Object.freeze(['J1', 'J2']), unit: '°'});
+
+/** Explicit labels prevent external state vectors from being misrepresented as joint angles. */
+export function manifestSignal(value, episodeId) {
+  if (value === undefined) return undefined;
+  if (!value || !Array.isArray(value.channels) || value.channels.length !== 2) {
+    throw new Error(`${episodeId}.signal 需要两个通道名称。`);
+  }
+  const title = manifestText(value.title, `${episodeId}.signal.title`, 80);
+  const unit = manifestText(value.unit, `${episodeId}.signal.unit`, 32);
+  const channels = value.channels.map(name => manifestText(name, `${episodeId}.signal.channels`, 40));
+  if (!title || !unit || channels.some(name => !name)) throw new Error(`${episodeId}.signal 字段不能为空；未知单位请明确标注。`);
+  return {title, unit, channels};
 }

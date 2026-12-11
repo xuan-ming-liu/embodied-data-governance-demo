@@ -13,7 +13,7 @@ export function filterEpisodes(episodes, filters) {
       (!filters.taskType || e.taskType === filters.taskType) &&
       (!filters.scene || e.scene === filters.scene) &&
       (!filters.from || e.capturedAt.slice(0, 10) >= filters.from) &&
-      (!filters.to || e.capturedAt.slice(0, 10) <= filters.to) &&
+      (!filters.to || (Boolean(e.capturedAt) && e.capturedAt.slice(0, 10) <= filters.to)) &&
       (!filters.quality || qualityStatus(e) === filters.quality) &&
       (!filters.excluded || Boolean(e.excludedReason)),
   );

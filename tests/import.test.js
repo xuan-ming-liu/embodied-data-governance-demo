@@ -1,10 +1,61 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseManifest, reattachDataset } from '../src/domain/import.js';
+import { parseManifest, reattachDataset, toManifest } from '../src/domain/import.js';
+import { filterEpisodes } from '../src/domain/episodes.js';
+import { createTask, buildOutput } from '../src/domain/tasks.js';
+import { chartMarkup } from '../src/ui/player.js';
+import { episodeView } from '../src/ui/episode.js';
 import { checkEpisode, qualityStatus } from '../src/domain/quality.js';
 import { readImport } from '../src/services/files.js';
 
 const at = '2026-12-11T12:00:00.000Z';
+
+test('真实来源未提供采集日期时保留未知，日期筛选不误选，产出不伪造时间', () => {
+  const raw = manifest();
+  raw.episodes[0].capturedAt = null;
+  const inventory = new Map(Object.values(raw.episodes[0].files).map(f => [f.path, {size: 10}]));
+  const dataset = parseManifest(raw, inventory);
+  const e = dataset.episodes[0];
+  assert.equal(e.capturedAt, '');
+  assert.equal(filterEpisodes([e], {}).length, 1);
+  assert.equal(filterEpisodes([e], {to: '2026-12-31'}).length, 0);
+  assert.equal(filterEpisodes([e], {from: '2026-01-01'}).length, 0);
+  e.report = checkEpisode(e, at);
+  const task = createTask({id:'T-public', name:'公开样本', slug:'public', dataset, ids:[e.id], createdAt:at});
+  assert.equal(buildOutput(task).episodes[0].captured_at, null);
+  assert.equal(parseManifest(toManifest(dataset)).episodes[0].capturedAt, '');
+});
+
+test('源状态曲线保留名称和未知单位，重关联变更单位使旧报告失效', () => {
+  const raw = manifest();
+  raw.episodes[0].signal = {title:'状态采样', channels:['state[0]', 'state[1]'], unit:'源单位未声明'};
+  const dataset = parseManifest(raw);
+  const e = dataset.episodes[0];
+  assert.deepEqual(e.signal, raw.episodes[0].signal);
+  assert.deepEqual(parseManifest(toManifest(dataset)).episodes[0].signal, e.signal);
+  e.report = checkEpisode(e, at);
+  raw.episodes[0].signal.unit = 'm';
+  assert.equal(qualityStatus(reattachDataset(dataset, parseManifest(raw)).episodes[0]), 'stale');
+  for (const signal of [{channels:['one'],title:'状态',unit:'m'}, {channels:[1,2],title:'状态',unit:'m'}, {channels:['a','b'],title:'x'.repeat(81),unit:'m'}]) {
+    raw.episodes[0].signal = signal;
+    assert.throws(() => parseManifest(raw), /signal|字段|字符串/);
+  }
+});
+
+test('状态曲线按源标签显示并转义，不把未知单位显示为角度', () => {
+  const raw = manifest();
+  raw.episodes[0].capturedAt = null;
+  raw.episodes[0].signal = {title:'状态采样',channels:['state[0]', '<img onerror=x>'],unit:'源单位未声明'};
+  const dataset = parseManifest(raw);
+  const chart = chartMarkup(dataset.episodes[0], 0);
+  const detail = episodeView({dataset}, {episodeId:'E-1',time:0});
+  assert.ok(chart.includes('源单位未声明'));
+  assert.ok(chart.includes('&lt;img onerror=x&gt;'));
+  assert.ok(!chart.includes('角度 °'));
+  assert.ok(detail.includes('来源未提供'));
+  assert.ok(!detail.includes('<img onerror=x>'));
+  assert.ok(chartMarkup(parseManifest(manifest()).episodes[0], 0).includes('°'));
+});
 function manifest() {
   return {
     schemaVersion: 1, id: 'contract-fixture', name: '导入契约测试',

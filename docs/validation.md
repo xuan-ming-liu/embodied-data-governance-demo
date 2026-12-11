@@ -65,3 +65,9 @@ CI 配置在 `.github/workflows/check.yml`：业务验证与受控缺陷检查�
 - 独立 headless E2E 和远端 CI 本轮未执行，既有限制仍适用。本轮没有新增后端、类型检查或生产环境验收。
 
 ![来源变更后整理结果](images/reliability-result.png)
+
+## 公开 Berkeley UR5 样本验证
+
+下载连接恢复后，实际下载固定 LeRobot v2.1 版本的 3 条轨迹。来源、字节校验、适配取舍、浏览器证据、故障注入与复现入口集中维护在 [公开数据验证](public-dataset-validation.md)。
+
+本轮新增行为的两个领域回归用例先在旧实现中失败，修改后通过；另外增加源曲线展示与转义测试、4 项 Python 适配契约测试。`npm run verify` 覆盖 43 项 Node 测试、4 项 Python 测试、语法/模块依赖与构建检查；`npm run test:mutations` 和显式的 `npm run test:public -- <目录>` 同时作为验收入口。该公开样本验收不替代未执行的 headless E2E、远端 CI 和大规模平台验证。

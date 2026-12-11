@@ -1,21 +1,24 @@
+import { DEFAULT_SIGNAL } from "../domain/manifest-fields.js";
 import { esc } from "./components.js";
 
-function chartMarkup(episode, time) {
+export function chartMarkup(episode, time) {
+  const signal = episode.signal || DEFAULT_SIGNAL;
   if (!episode.joints.length)
-    return '<div class="empty"><p>未提供关节采样点，不生成虚构曲线。</p></div>';
+    return '<div class="empty"><p>未提供采样点，不生成虚构曲线。</p></div>';
   const values = episode.joints.flatMap((p) => [p.j1, p.j2]);
   const low = Math.min(...values),
     high = Math.max(...values),
-    pad = Math.max((high - low) * 0.15, 1);
+    pad = Math.max((high - low) * 0.15, episode.signal ? 0.001 : 1);
   const min = low - pad,
     max = high + pad;
   const x = (t) => 52 + (t / episode.duration) * 594,
     y = (v) => 154 - ((v - min) / (max - min)) * 125;
-  return `<svg viewBox="0 0 670 190" role="img" aria-label="J1 与 J2 的角度变化，竖线表示当前时间位置"><text x="10" y="17" class="axis">角度 °</text>${[min, (min + max) / 2, max].map((v) => `<path d="M52 ${y(v)}H646" class="gridline"/><text x="42" y="${y(v) + 4}" text-anchor="end" class="axis">${v.toFixed(0)}</text>`).join("")}${["j1", "j2"].map((key, i) => `<path d="${episode.joints.map((p, index) => `${index ? "L" : "M"}${x(p.t).toFixed(2)} ${y(p[key]).toFixed(2)}`).join(" ")}" fill="none" stroke="${i ? "#159b91" : "#4678ec"}" stroke-width="2.4"/>`).join("")}<path id="chart-cursor" d="M${x(time)} 22V154" stroke="#8794a9" stroke-dasharray="4 4"/>${[0, episode.duration / 2, episode.duration].map((v) => `<text x="${x(v)}" y="177" text-anchor="${v === episode.duration ? "end" : "middle"}" class="axis">${v.toFixed(1)} s</text>`).join("")}</svg>`;
+  return `<svg viewBox="0 0 670 190" role="img" aria-label="${esc(signal.channels.join(" 与 "))} 的采样变化，竖线表示当前时间位置"><text x="10" y="17" class="axis">${esc(signal.unit)}</text>${[min, (min + max) / 2, max].map((v) => `<path d="M52 ${y(v)}H646" class="gridline"/><text x="42" y="${y(v) + 4}" text-anchor="end" class="axis">${v.toFixed(episode.signal ? 3 : 0)}</text>`).join("")}${["j1", "j2"].map((key, i) => `<path d="${episode.joints.map((p, index) => `${index ? "L" : "M"}${x(p.t).toFixed(2)} ${y(p[key]).toFixed(2)}`).join(" ")}" fill="none" stroke="${i ? "#159b91" : "#4678ec"}" stroke-width="2.4"/>`).join("")}<path id="chart-cursor" d="M${x(time)} 22V154" stroke="#8794a9" stroke-dasharray="4 4"/>${[0, episode.duration / 2, episode.duration].map((v) => `<text x="${x(v)}" y="177" text-anchor="${v === episode.duration ? "end" : "middle"}" class="axis">${v.toFixed(1)} s</text>`).join("")}</svg>`;
 }
 
 /** Owns media resources and playback updates; disposal is mandatory before changing pages. */
 export function mountPlayer(root, episode, inventory, initialTime, onTime) {
+  const signal = episode.signal || DEFAULT_SIGNAL;
   let time = Math.min(episode.duration, initialTime),
     playing = false,
     frame = 0,
@@ -98,8 +101,8 @@ export function mountPlayer(root, episode, inventory, initialTime, onTime) {
       null,
     );
     root.querySelector("#joint-value").textContent = point
-      ? `最近采样 t=${point.t.toFixed(2)} s · J1 ${point.j1.toFixed(2)}° · J2 ${point.j2.toFixed(2)}°`
-      : "只展示清单提供的关节采样。";
+      ? `最近采样 t=${point.t.toFixed(2)} s · ${signal.channels[0]} ${point.j1.toFixed(episode.signal ? 5 : 2)} · ${signal.channels[1]} ${point.j2.toFixed(episode.signal ? 5 : 2)} · ${signal.unit}`
+      : "只展示清单提供的采样；不推测字段含义或单位。";
     onTime(time);
   }
   function seek(value) {

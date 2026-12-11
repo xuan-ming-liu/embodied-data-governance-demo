@@ -1,5 +1,5 @@
 import { MODALITIES } from "./quality.js";
-import { manifestText, manifestTags, captureTime } from "./manifest-fields.js";
+import { manifestText, manifestTags, captureTime, manifestSignal } from "./manifest-fields.js";
 export const MAX_EPISODES = 1000;
 export const MAX_MANIFEST_BYTES = 2 * 1024 * 1024;
 
@@ -104,6 +104,7 @@ export function parseManifest(raw, inventory = null) {
       timestamps,
       cameras,
       joints: joints.map((p) => ({ t: p.t, j1: p.j1, j2: p.j2 })),
+      ...(input.signal === undefined ? {} : { signal: manifestSignal(input.signal, id) }),
       sourceKind: inventory ? "local" : "manifest",
       revision: 1,
       report: null,
@@ -137,6 +138,7 @@ export function toManifest(dataset) {
         timestamps,
         cameras,
         joints,
+        signal,
       }) => ({
         id,
         taskType,
@@ -152,6 +154,7 @@ export function toManifest(dataset) {
         timestamps,
         cameras,
         joints,
+        ...(signal === undefined ? {} : { signal }),
       }),
     ),
   };
@@ -175,7 +178,7 @@ export function reattachDataset(current, incoming) {
       throw new Error("目录中的轨迹或文件路径不匹配，未更新数据。");
     }
     // Update source facts while preserving human-owned fields and decisions.
-    const sourceFields = ['files', 'taskType', 'robot', 'scene', 'capturedAt', 'duration', 'timestamps', 'cameras', 'joints'];
+    const sourceFields = ['files', 'taskType', 'robot', 'scene', 'capturedAt', 'duration', 'timestamps', 'cameras', 'joints', 'signal'];
     const changed = sourceFields.some(key => JSON.stringify(e[key]) !== JSON.stringify(next[key]));
     const source = Object.fromEntries(sourceFields.map(key => [key, structuredClone(next[key])]));
     return {

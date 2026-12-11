@@ -105,7 +105,7 @@ export function buildOutput(task) {
             : e.robot.trim(),
     },
     scene: e.scene,
-    captured_at: e.capturedAt,
+    captured_at: e.capturedAt || null,
     duration_seconds: e.duration,
     tags: [...e.tags],
     modalities: Object.fromEntries(

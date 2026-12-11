@@ -1,0 +1,3 @@
+# Offline public-data adapter only. Not required by the browser application.
+pyarrow==22.0.0
+av==16.0.1
