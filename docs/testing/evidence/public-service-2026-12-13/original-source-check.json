@@ -1,0 +1,73 @@
+{
+  "revision": "6306aa91c00b9b0de28831b7fceaa42b8096bb4f",
+  "verifiedFiles": 13,
+  "totalBytes": 4829774,
+  "allMatchPinnedSource": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4866,
+      "sha256": "24b57f8aca0fa9f946ecab5d35de38414cd15719fa9b954c63fde5587a5660e2"
+    },
+    {
+      "path": "meta/info.json",
+      "bytes": 4000,
+      "sha256": "bc99f9c88c6a57aec2ffe47ea0794ff0ec492412bbe44a8c5b2d24a417ced5cc"
+    },
+    {
+      "path": "meta/tasks.jsonl",
+      "bytes": 376,
+      "sha256": "247d2331121531652ec5fd69a1e27bab356c053ab5b1a61db67b28428d97641a"
+    },
+    {
+      "path": "meta/episodes.jsonl",
+      "bytes": 101799,
+      "sha256": "8d88db72cc43cca30cc05b313d8ba8f59d0276077c382349f34d673d6714f310"
+    },
+    {
+      "path": "data/chunk-000/episode_000000.parquet",
+      "bytes": 10155,
+      "sha256": "4f86174b179af3d1133508b49c9f6b792082f1f66e7e7f4f95aabfe505cebb3d"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.image/episode_000000.mp4",
+      "bytes": 1163396,
+      "sha256": "ae5da22ea02178c9336ff04473bbd2c2c0794f1826e2805193de13193ca8a26f"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.hand_image/episode_000000.mp4",
+      "bytes": 232458,
+      "sha256": "1bb1a8c71f453b643aa3f6ee9c2fa622993622264b71eb7c5ef433f6c1ddb8d0"
+    },
+    {
+      "path": "data/chunk-000/episode_000001.parquet",
+      "bytes": 10508,
+      "sha256": "865b61605d844376c38eaca57c78b8064e88c475b9bfcd21c1ef90a8ebd05009"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.image/episode_000001.mp4",
+      "bytes": 1230211,
+      "sha256": "72e300b2c92152b2c053e08b8ef6a05330c0ee0e82b1adf9960f7dcf8de289ac"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.hand_image/episode_000001.mp4",
+      "bytes": 303841,
+      "sha256": "8e31d3eb7150b0288723180fa162a65b38d306466a371798871eae9686302506"
+    },
+    {
+      "path": "data/chunk-000/episode_000002.parquet",
+      "bytes": 10518,
+      "sha256": "2b69a8fefe3e02617a1fa076d163c8a9e30b229b2af359eb8d53c370ee290d6e"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.image/episode_000002.mp4",
+      "bytes": 1485374,
+      "sha256": "2c627e6f349187cde4a34237f4963bfd9c3b2ebcde0fc51881448b7fbf9eecd0"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.hand_image/episode_000002.mp4",
+      "bytes": 272272,
+      "sha256": "f3d700995e4347c4f32d2dfd7d6a62aaadf89212da163c3a6c788864c13b4ef7"
+    }
+  ]
+}

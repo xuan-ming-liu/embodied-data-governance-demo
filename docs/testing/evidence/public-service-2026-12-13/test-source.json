@@ -1,0 +1,16 @@
+{
+  "baseline": "7d29cf8ae4bba0df82bf98c11526db2ee7a5bfc2",
+  "state": "local uncommitted; not deployed",
+  "sha256": {
+    "scripts/verify-public-service.mjs": "0652ff2b7a6510a82d7b9c0ef8505d2c6d2032008c79acfde9196416d492d767",
+    "scripts/adapters/berkeley_ur5.py": "fec3fbdf99ff94147aa81204311f712819354a5e51e9bb20447cc2c1f2ab217e",
+    "scripts/adapters/berkeley-ur5-source.json": "0fad7eee54ee50ee045e9a40fcc978a93b7e464de965df4dd5783ab10a59283c",
+    "server/http.mjs": "5346a310fce89acd728617d39638dc4fc352709cefcb179e29aed3226fae4cda",
+    "server/store.mjs": "6ea848f47cc2ea8b84631bf60c2fcfa57e683980d584e3ed11eed02ab18a07b1",
+    "server/service.mjs": "7ae263d6d3671e39692c9b66c9fd1fcfaaf71172a23bd217d3b9991f11022a7b",
+    "server/source.mjs": "a15dd687d1a26f5524e93d8b7839cfdb7e7ec1334f2210027c0facf044d3f158",
+    "server/worker.mjs": "5a9921142885799408bd3387bacbea39fb14d0a0faa88dc35c2a258edcf2b1dd",
+    "src/domain/quality.js": "e2d96c45bca9f3072a3cecfd47a3a45a43e71da4bd3a7c74e94574ec1af87550",
+    "src/domain/tasks.js": "cab7cc9b5df94e0a4bc18989b9eeffd749e7cf5d59884855f31d373c703adb0e"
+  }
+}

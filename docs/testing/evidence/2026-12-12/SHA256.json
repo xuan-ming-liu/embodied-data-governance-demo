@@ -1,0 +1,19 @@
+{
+  "adapter-real.log": "9a1c70d7a213a58c0990c6adddf64df443e87a5b6182d55ea4b554d3edc03449",
+  "browser-cases.json": "8adce6d9b3643ba484bb428e450fc2a0ceac24b57d075f9ad8e8945f873d6d8d",
+  "browser-followup.json": "15d544cd85742a4de4a1c6e1cb62fb2838cc53366c32e9804689cb9c5234bdc4",
+  "build-info.json": "d1e67ab01b4edd6ac9b11f9e1dff44563848a04fab9374c3ea703d5120a6d7f1",
+  "command-results.json": "bf9aee29d6aef2dc714288af286008452108fb2642a7584870291e2cbaeb67aa",
+  "download-check.json": "3a16cbf4a40a54535c5852160f88058a8fd2acd8de589c97737c51884604a1db",
+  "downloaded-episodes.jsonl": "77cb5c116114bc75606585135da2e0ef8ed3af01a792e48748b171c6bb08a17a",
+  "environment.json": "af8aa050734889068d23872b3464a1121c9f88c2289c038fda174b6de7605567",
+  "episode-after-reload.txt": "515cd31a0f68a392d1b89916f31d4943dac1060dd4fab5a3c14886c368dc45ed",
+  "http-checks.json": "501ac1483d60fc8e7419ff4d14a675152e0bee105c10f659cf2132059879a98a",
+  "mutations.log": "c7619726e5fa020370720a73cf53bfce47574e2ef7f5bb9274f26ad668e22abb",
+  "public-sample.log": "7d3528113a60ec82f28af603dac4a8b12fa26c60546873e0d6e5b55ef83a33db",
+  "recheck-without-files.txt": "5b6e173dead1329088c44d28909117fac48aea983217aa14804276b670a50608",
+  "repeatability.json": "2004ae2ff48fa1866495dd6cd30337bc32440c56e88e7a8babe3cd0a1154e25a",
+  "task-after-reload.txt": "a99f32487edc70bde17ff2ae5ad82cc3b2eb3f641fc047c219f3c88d80dc7624",
+  "task-result.png": "febee0c3c23c520a6426de72432e35f6b21503c587e6e283f153fe3b55740705",
+  "verify.log": "7afb9463a914b7d7d8f4dfd6787c8acde452c3aed35eabd38a2814767ba2828b"
+}

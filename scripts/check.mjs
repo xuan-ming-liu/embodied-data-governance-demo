@@ -20,6 +20,8 @@ async function walk(path) {
   }
 }
 await walk("src");
+await walk("server");
+await walk("web-service");
 await walk("scripts");
 await walk("tests");
 console.log("Syntax and module imports OK");

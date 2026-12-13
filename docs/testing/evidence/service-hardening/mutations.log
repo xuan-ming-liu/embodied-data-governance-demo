@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test:mutations
+> node scripts/check-mutations.mjs
+
+Detected: missing revision invalidation
+Detected: allow failed records into output
+Detected: ignore manual exclusions
+Detected: resume pending tasks after restore without confirmation

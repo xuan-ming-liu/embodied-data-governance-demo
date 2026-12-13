@@ -1,0 +1,36 @@
+[
+  {
+    "id": "mutations",
+    "command": [
+      "npm",
+      "run",
+      "test:mutations"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "public-sample",
+    "command": [
+      "npm",
+      "run",
+      "test:public",
+      "--",
+      "test-results/public-data/berkeley-ur5/import-ready"
+    ],
+    "exit_code": 0
+  },
+  {
+    "id": "adapter-real",
+    "command": [
+      "python3",
+      "scripts/adapters/berkeley_ur5.py",
+      "test-results/public-data/berkeley-ur5/raw",
+      "test-results/professional-2026-12-12/fresh-public-import",
+      "--episodes",
+      "0",
+      "1",
+      "2"
+    ],
+    "exit_code": 0
+  }
+]

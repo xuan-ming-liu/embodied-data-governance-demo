@@ -1,0 +1,51 @@
+[
+  {
+    "method": "GET",
+    "path": "/qa/",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "method": "HEAD",
+    "path": "/qa/",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/qa/src/app.js",
+    "expected": 200,
+    "actual": 200,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/qa/missing.js",
+    "expected": 404,
+    "actual": 404,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/qa/.git/config",
+    "expected": 404,
+    "actual": 404,
+    "passed": true
+  },
+  {
+    "method": "GET",
+    "path": "/outside/",
+    "expected": 404,
+    "actual": 404,
+    "passed": true
+  },
+  {
+    "method": "POST",
+    "path": "/qa/",
+    "expected": 405,
+    "actual": 405,
+    "passed": true
+  }
+]

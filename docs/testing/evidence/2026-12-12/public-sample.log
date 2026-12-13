@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test:public
+> node scripts/verify-public-sample.mjs test-results/public-data/berkeley-ur5/import-ready
+
+Public sample: 3 episodes, 228 samples, 45.6 s; 3 retained. Artificial defects: Q01/Q02/Q03 detected; 1 retained, 2 excluded.

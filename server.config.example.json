@@ -1,0 +1,5 @@
+{
+  "port": 8010,
+  "database": ".local-data/workbench.sqlite",
+  "roots": { "acceptance": "./tests/fixtures/acceptance" }
+}

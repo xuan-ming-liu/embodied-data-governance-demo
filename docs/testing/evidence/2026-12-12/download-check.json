@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "ids": [
+    "G-001",
+    "G-002"
+  ],
+  "durationSeconds": 4,
+  "G002Revision": 2,
+  "sha256": "77cb5c116114bc75606585135da2e0ef8ed3af01a792e48748b171c6bb08a17a"
+}

@@ -4,7 +4,9 @@
 
 **[在线演示](https://xuan-ming-liu.github.io/embodied-data-governance-demo/)** · [数据契约](docs/manifest.md) · [开发与扩展](docs/architecture.md) · [验证记录](docs/validation.md) · [建设计划](docs/platform-plan.md) · [实际功能范围](docs/product-scope.md)
 
-> 当前分支为 **v0.3 本地工作台升级**，尚未完成远端发布验证；在线地址可能仍为旧版。它是可实际操作的浏览器前端，没有服务端账号、共享数据库或后台任务队列。
+> 当前分支包含 **静态浏览器工作台** 和 **本地服务版（SQLite + 后台 worker）**，两者数据独立，尚未更新在线站点。以下主要介绍浏览器版；服务版的运行与范围见文末。两种模式均没有多用户账号与权限体系。
+
+[已实现功能完整图册（PDF，51 页）](docs/implemented-features-guide.pdf)：按本地服务版、静态浏览器版分别展示实际功能，并注明数据来源和验证边界。
 
 ![多数据集工作区](docs/images/datasets.jpg)
 
@@ -56,7 +58,7 @@ npm run dev
 
 ```bash
 npm run verify          # 语法、依赖边界、业务测试、构建及产物检查
-npm run test:mutations  # 在隔离副本中注入两项错误，验证测试确实能发现它们
+npm run test:mutations  # 在隔离副本中注入四项关键错误，验证测试确实能发现它们
 npm run build          # 仅运行文件进入 dist，含版本和文件哈希
 node scripts/serve.mjs --root dist --port 8001 --prefix /preview/
 ```
@@ -99,4 +101,14 @@ node scripts/serve.mjs --root dist --port 8001 --prefix /preview/
 
 已用 Berkeley UR5 的 3 条真实轨迹验证目录导入、双视频预览、状态曲线、规则检查和清单整理（228 个状态/动作采样点，45.6 秒）。这是固定 LeRobot v2.1 小样本经过离线适配后的验证，不代表原生支持全部 LeRobot 格式或大规模数据。
 
+2026-12-13 使用同一固定公开样本重新验证当前服务版：真实HTTP媒体、独立worker、SQLite、导出与人工故障副本均通过，见 [服务版真实数据测试](docs/testing/public-service-2026-12-13.md)。
+
 适配器保留未知采集日期与未声明单位，原始视频不转码；下载文件不进入仓库或静态发布包。[来源、验证结果与复现方式](docs/public-dataset-validation.md)。日常 `npm run verify` 现在也运行 Python 适配契约测试，需要 Python 3.10+，不需要安装离线解析依赖；实际适配时才需要 `scripts/adapters/requirements.txt` 中的依赖。
+
+## 本地服务版
+
+服务版支持受控只读目录接入、SQLite 保存、内容哈希核验和独立后台任务；提供真实媒体预览、说明编辑、人工排除/撤销及操作记录、未保存表单保护、任务预览和结果下载。人工排除独立于质量结论，不改变已提交的任务快照。
+
+使用 Node.js 24.21.0，运行 `npm run start:service`，打开 **http://127.0.0.1:8010/**。数据库在线备份与恢复通过 `npm run service:backup` 维护命令执行；只恢复到新数据库，不包含媒体文件。[配置、备份与恢复说明](docs/local-service.md)。
+
+[本轮测试报告](docs/testing/service-hardening-2026-12-12.md)记录了现有数据库恢复演练、故障保护和两轮独立浏览器闭环。可重复测试入口：`npm run test:e2e:service`，使用独立临时数据库。规模测试与下游消费者对接按当前决定暂缓；静态 Pages 无法运行此服务，完整平台尚未全部完成。

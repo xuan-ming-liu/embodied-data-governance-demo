@@ -17,10 +17,18 @@ export function chartMarkup(episode, time) {
 }
 
 /** Owns media resources and playback updates; disposal is mandatory before changing pages. */
-export function mountPlayer(root, episode, inventory, initialTime, onTime) {
+export function mountPlayer(
+  root,
+  episode,
+  inventory,
+  initialTime,
+  onTime,
+  resolveMedia = null,
+) {
   const signal = episode.signal || DEFAULT_SIGNAL;
   let time = Math.min(episode.duration, initialTime),
     playing = false,
+    disposed = false,
     frame = 0,
     view = "both";
   const urls = [],
@@ -49,7 +57,8 @@ export function mountPlayer(root, episode, inventory, initialTime, onTime) {
     cameras.innerHTML = (view === "both" ? ["front", "wrist"] : [view])
       .map((key) => {
         const file = episode.files[key],
-          actual = inventory.get(file?.path);
+          actual = inventory.get(file?.path),
+          remote = resolveMedia?.(key, file);
         let inner;
         if (file?.exists === false || !file?.path)
           inner =
@@ -57,7 +66,9 @@ export function mountPlayer(root, episode, inventory, initialTime, onTime) {
         else if (episode.sourceKind === "sample")
           inner =
             '<div class="camera-empty"><strong>未提供相机视频</strong><span>内置示例仅包含元数据与模拟采样</span></div>';
-        else if (actual) {
+        else if (remote) {
+          inner = `<video data-angle="${key}" src="${esc(remote)}" preload="metadata" muted playsinline></video>`;
+        } else if (actual) {
           const url = URL.createObjectURL(actual);
           urls.push(url);
           inner = `<video data-angle="${key}" src="${url}" preload="metadata" muted playsinline></video>`;
@@ -134,6 +145,10 @@ export function mountPlayer(root, episode, inventory, initialTime, onTime) {
     }
     if (time >= episode.duration) seek(0);
     const results = await Promise.allSettled(videos.map((v) => v.play()));
+    if (disposed) {
+      stop();
+      return;
+    }
     if (results.some((r) => r.status === "rejected")) {
       status.textContent = "视频播放失败，请检查文件或浏览器支持。";
       stop();
@@ -158,6 +173,7 @@ export function mountPlayer(root, episode, inventory, initialTime, onTime) {
   drawCameras();
   update();
   return () => {
+    disposed = true;
     stop();
     videos.forEach((v) => {
       v.removeAttribute("src");

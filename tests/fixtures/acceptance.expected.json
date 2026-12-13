@@ -2,6 +2,6 @@
   "description": "人工列出的预期结果；不可用生产规则生成此文件。",
   "inputIds": ["G-001", "G-002", "G-003", "G-004"],
   "initialPassedIds": ["G-001"],
-  "defects": {"G-002": "缺少任务说明", "G-003": "缺少 wrist.mp4", "G-004": "state[2] 时间戳倒退"},
+  "defects": {"G-002": "缺少任务说明", "G-003": "缺少 wrist.webm", "G-004": "state[2] 时间戳倒退"},
   "afterDescriptionEdit": {"keptIds": ["G-001", "G-002"], "excludedIds": ["G-003", "G-004"], "durationSeconds": 4}
 }

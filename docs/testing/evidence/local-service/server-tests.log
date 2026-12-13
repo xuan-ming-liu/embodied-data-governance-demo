@@ -1,0 +1,21 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test:server
+> node --test tests/server/*.test.mjs
+
+✔ 真实 SQLite + HTTP：登记、冲突、编辑复查、后台结果与下载，原始文件不变 (109.1837ms)
+✔ 路径边界：遍历、绝对路径、目录和文件符号链接被拒绝 (25.409428ms)
+✔ SQLite CAS 冲突、重开持久化、事务回滚保留原记录 (38.800618ms)
+✔ 同长度内容改变后任务失败且无产物，恢复原文件后原快照重试 (60.067107ms)
+✔ 领取互斥、过期租约恢复、重试输入不变；过期执行器不能覆盖新尝试 (63.898312ms)
+✔ 真实独立进程无需客户端连接即可处理任务，数据库保存结果 (356.43576ms)
+✔ 真实进程崩溃后：租约到期标失败，重试由新进程完成 (102.65094ms)
+✔ 越界来源与恶意请求不改变数据库；媒体登记后换成链接也被拒绝 (44.943019ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 858.398715

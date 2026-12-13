@@ -1,0 +1,91 @@
+{
+  "runner": "CUA executing shared service-scenario.mjs",
+  "date": "2026-12-12",
+  "checkpoints": [
+    {
+      "step": "登记和筛选",
+      "rows": 4
+    },
+    {
+      "step": "真实测试视频播放与同步定位",
+      "media": [
+        {
+          "error": false,
+          "ready": 4,
+          "time": 1.2804
+        },
+        {
+          "error": false,
+          "ready": 4,
+          "time": 1.2804
+        }
+      ]
+    },
+    {
+      "step": "未保存保护、人工说明和复查",
+      "expectedPassed": 2
+    },
+    {
+      "step": "人工排除与撤销、质量问题定位",
+      "manualPlan": "1+3",
+      "problemTime": 0.5
+    },
+    {
+      "step": "后台任务与实际下载",
+      "ids": [
+        "G-001",
+        "G-002"
+      ],
+      "duration": 4
+    },
+    {
+      "step": "页面刷新后恢复元数据和任务结果",
+      "run": 1
+    },
+    {
+      "step": "登记和筛选",
+      "rows": 4
+    },
+    {
+      "step": "真实测试视频播放与同步定位",
+      "media": [
+        {
+          "error": false,
+          "ready": 4,
+          "time": 1.2807
+        },
+        {
+          "error": false,
+          "ready": 4,
+          "time": 1.2807
+        }
+      ]
+    },
+    {
+      "step": "未保存保护、人工说明和复查",
+      "expectedPassed": 2
+    },
+    {
+      "step": "人工排除与撤销、质量问题定位",
+      "manualPlan": "1+3",
+      "problemTime": 0.5
+    },
+    {
+      "step": "后台任务与实际下载",
+      "ids": [
+        "G-001",
+        "G-002"
+      ],
+      "duration": 4
+    },
+    {
+      "step": "页面刷新后恢复元数据和任务结果",
+      "run": 2
+    },
+    {
+      "step": "同页另一表单草稿保护、恢复原值后无误报",
+      "passed": true
+    }
+  ],
+  "browserErrors": []
+}

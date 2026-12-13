@@ -1,0 +1,21 @@
+{
+  "snapshot": {
+    "format": "edg-sqlite-backup",
+    "version": 1,
+    "createdAt": "2026-12-12T15:45:37.927Z",
+    "databaseVersion": 1,
+    "sha256": "432640e0be8095fb05238458c3be0068ab4548535b5f09aa529ec1eab3ac1970",
+    "datasets": 1,
+    "tasks": 1,
+    "includesMedia": false
+  },
+  "result": {
+    "datasets": 1,
+    "tasks": 1,
+    "pausedTasks": 0,
+    "destination": "/home/spcae/Documents/Codex/2026-12-10/new-chat/github-pages-demo/.local-data/backups/hardening-20261212-1797090337916-restored.sqlite"
+  },
+  "backup": ".local-data/backups/hardening-20261212-1797090337916",
+  "unchangedLiveConfig": true,
+  "checked": "数据集逐字段相等；完成任务逐字段相等；仅恢复到独立新库"
+}

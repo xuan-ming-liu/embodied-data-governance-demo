@@ -11,9 +11,15 @@
     "build": "node scripts/build.mjs && node scripts/check-release.mjs",
     "test:e2e": "node tests/e2e/workbench.mjs",
     "test:mutations": "node scripts/check-mutations.mjs",
-    "verify": "npm run check && npm test && npm run test:adapters && npm run build",
+    "verify": "npm run check && npm test && npm run test:adapters && npm run test:server && npm run build",
     "test:adapters": "python3 -m unittest discover -s tests/adapters -v",
-    "test:public": "node scripts/verify-public-sample.mjs"
+    "test:public": "node scripts/verify-public-sample.mjs",
+    "start:service": "node server/main.mjs",
+    "test:server": "node --test tests/server/*.test.mjs",
+    "service:backup": "node scripts/service-backup.mjs",
+    "test:e2e:service": "node tests/e2e/service.mjs",
+    "test:service:host": "node tests/e2e/service-host.mjs",
+    "test:public:service": "node scripts/verify-public-service.mjs"
   },
   "engines": {
     "node": ">=20"

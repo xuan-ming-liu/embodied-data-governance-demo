@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>具身数据治理 · 本地服务</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <h2>具身数据治理</h2>
+      <p>本地服务 · SQLite</p>
+      <nav>
+        <button id="datasets">数据资产</button
+        ><button id="tasks">处理任务</button>
+      </nav>
+      <p>原始目录只读<br />任务由后台执行<br />仅限本机单用户</p>
+    </aside>
+    <main>
+      <header>
+        <h1>数据资产</h1>
+        <span>服务端持久化</span>
+      </header>
+      <p id="notice" role="status"></p>
+      <section id="content"></section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

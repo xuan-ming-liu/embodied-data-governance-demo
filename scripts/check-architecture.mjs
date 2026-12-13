@@ -10,7 +10,7 @@ async function walk(directory) {
     if (item.isDirectory()) {
       await walk(file);
     } else
-    if (file.endsWith('.js')) {
+    if (/\.(js|mjs)$/.test(file)) {
       const source = await readFile(file, 'utf8');
       const imports = [...source.matchAll(/\bfrom\s+['"]([^'"]+)['"]/g)].map(m => m[1]);
       const edges = imports.filter(p => p.startsWith('.')).map(p => relative(process.cwd(), resolve(dirname(file), p)));
@@ -28,6 +28,8 @@ async function walk(directory) {
   }
 }
 await walk('src');
+await walk('server');
+await walk('web-service');
 const done = new Set();
 
 function visit(file, path = []) {

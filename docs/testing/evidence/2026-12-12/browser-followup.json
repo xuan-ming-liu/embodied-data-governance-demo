@@ -1,0 +1,7 @@
+{
+  "download": "PASS",
+  "taskReload": "PASS",
+  "metadataReload": "PASS",
+  "playDisabledAfterReload": true,
+  "console": []
+}

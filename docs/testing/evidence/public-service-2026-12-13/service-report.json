@@ -1,0 +1,105 @@
+{
+  "sample": "Berkeley UR5 pinned LeRobot v2.1, episodes 0/1/2",
+  "startedAt": "2026-12-13T03:34:48.793Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "真实样本结构及来源",
+      "episodes": 3,
+      "samples": 228,
+      "stateWidth": 8,
+      "actionWidth": 7,
+      "decodedFrames": 456
+    },
+    {
+      "name": "HTTP登记、检索及未知日期",
+      "statuses": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "graspIds": [
+        "UR5-000002"
+      ],
+      "dateFilterIds": []
+    },
+    {
+      "name": "六路真实媒体HTTP内容与Range",
+      "files": 6,
+      "bytes": 4687552,
+      "checksumsMatch": true
+    },
+    {
+      "name": "独立worker与实际JSONL下载",
+      "kept": [
+        "UR5-000000",
+        "UR5-000001",
+        "UR5-000002"
+      ],
+      "excluded": [],
+      "duration": 45.599999999999994
+    },
+    {
+      "name": "仅副本人工注入故障、编辑、复查、排除",
+      "artificial": true,
+      "failures": [
+        {
+          "episode": "UR5-000000",
+          "rule": "Q01",
+          "position": "UR5-000000/wrist.mp4",
+          "time": null
+        },
+        {
+          "episode": "UR5-000001",
+          "rule": "Q02",
+          "position": "description",
+          "time": null
+        },
+        {
+          "episode": "UR5-000001",
+          "rule": "Q03",
+          "position": "state[2]",
+          "time": 0.1
+        }
+      ],
+      "kept": [
+        "UR5-000002"
+      ],
+      "excluded": [
+        "UR5-000000",
+        "UR5-000001"
+      ],
+      "duration": 16.2
+    },
+    {
+      "name": "人工改变副本内容后拒绝产出，恢复原字节重试",
+      "initialStatus": "failed",
+      "noPartialOutput": true,
+      "retryStatus": "completed",
+      "sameSnapshot": true
+    },
+    {
+      "name": "SQLite重开与源文件保护",
+      "sourceFileCount": 15,
+      "allSourceHashesUnchanged": true
+    }
+  ],
+  "sourceHashes": {
+    "SOURCE_README.md": "24b57f8aca0fa9f946ecab5d35de38414cd15719fa9b954c63fde5587a5660e2",
+    "UR5-000000/action.json": "0fcb47b29458a3542ac5782fa20950e99695f69ab938c74506253b4fe85e15ce",
+    "UR5-000000/front.mp4": "ae5da22ea02178c9336ff04473bbd2c2c0794f1826e2805193de13193ca8a26f",
+    "UR5-000000/state.json": "09d76a59fbafe93019037ed0b142000aed5bdd2e6afee351fb3b7efd22339b58",
+    "UR5-000000/wrist.mp4": "1bb1a8c71f453b643aa3f6ee9c2fa622993622264b71eb7c5ef433f6c1ddb8d0",
+    "UR5-000001/action.json": "5cbf71f47745a58f0c2f517d0de240c1d9c645ced64d6a79686ae17a48273aa8",
+    "UR5-000001/front.mp4": "72e300b2c92152b2c053e08b8ef6a05330c0ee0e82b1adf9960f7dcf8de289ac",
+    "UR5-000001/state.json": "341b9b06ef63b7f586f94e4ed9aaba4069dde99f8c6e8fce09936e096f225b31",
+    "UR5-000001/wrist.mp4": "8e31d3eb7150b0288723180fa162a65b38d306466a371798871eae9686302506",
+    "UR5-000002/action.json": "75a7358a8dd98806c5359375a6ba108efaa1e25af1254476d61716b3821914e8",
+    "UR5-000002/front.mp4": "2c627e6f349187cde4a34237f4963bfd9c3b2ebcde0fc51881448b7fbf9eecd0",
+    "UR5-000002/state.json": "fc464ae6269f7eb5415703d47161539bed8500af018090b62b627f6210f71a97",
+    "UR5-000002/wrist.mp4": "f3d700995e4347c4f32d2dfd7d6a62aaadf89212da163c3a6c788864c13b4ef7",
+    "manifest.json": "50ed97235f9005a4dc8cf25e863694c2b9adf2ef17c1f87a548fa7dfa7f9e1ba",
+    "provenance.json": "df64fdc04328d6e5764d1e97a6e4e5682cb247ef2b215a6099388793996188dc"
+  },
+  "finishedAt": "2026-12-13T03:34:50.078Z"
+}

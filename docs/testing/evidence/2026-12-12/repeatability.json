@@ -1,0 +1,77 @@
+[
+  {
+    "path": "SOURCE_README.md",
+    "equal": true,
+    "sha256": "24b57f8aca0fa9f946ecab5d35de38414cd15719fa9b954c63fde5587a5660e2"
+  },
+  {
+    "path": "UR5-000000/action.json",
+    "equal": true,
+    "sha256": "0fcb47b29458a3542ac5782fa20950e99695f69ab938c74506253b4fe85e15ce"
+  },
+  {
+    "path": "UR5-000000/front.mp4",
+    "equal": true,
+    "sha256": "ae5da22ea02178c9336ff04473bbd2c2c0794f1826e2805193de13193ca8a26f"
+  },
+  {
+    "path": "UR5-000000/state.json",
+    "equal": true,
+    "sha256": "09d76a59fbafe93019037ed0b142000aed5bdd2e6afee351fb3b7efd22339b58"
+  },
+  {
+    "path": "UR5-000000/wrist.mp4",
+    "equal": true,
+    "sha256": "1bb1a8c71f453b643aa3f6ee9c2fa622993622264b71eb7c5ef433f6c1ddb8d0"
+  },
+  {
+    "path": "UR5-000001/action.json",
+    "equal": true,
+    "sha256": "5cbf71f47745a58f0c2f517d0de240c1d9c645ced64d6a79686ae17a48273aa8"
+  },
+  {
+    "path": "UR5-000001/front.mp4",
+    "equal": true,
+    "sha256": "72e300b2c92152b2c053e08b8ef6a05330c0ee0e82b1adf9960f7dcf8de289ac"
+  },
+  {
+    "path": "UR5-000001/state.json",
+    "equal": true,
+    "sha256": "341b9b06ef63b7f586f94e4ed9aaba4069dde99f8c6e8fce09936e096f225b31"
+  },
+  {
+    "path": "UR5-000001/wrist.mp4",
+    "equal": true,
+    "sha256": "8e31d3eb7150b0288723180fa162a65b38d306466a371798871eae9686302506"
+  },
+  {
+    "path": "UR5-000002/action.json",
+    "equal": true,
+    "sha256": "75a7358a8dd98806c5359375a6ba108efaa1e25af1254476d61716b3821914e8"
+  },
+  {
+    "path": "UR5-000002/front.mp4",
+    "equal": true,
+    "sha256": "2c627e6f349187cde4a34237f4963bfd9c3b2ebcde0fc51881448b7fbf9eecd0"
+  },
+  {
+    "path": "UR5-000002/state.json",
+    "equal": true,
+    "sha256": "fc464ae6269f7eb5415703d47161539bed8500af018090b62b627f6210f71a97"
+  },
+  {
+    "path": "UR5-000002/wrist.mp4",
+    "equal": true,
+    "sha256": "f3d700995e4347c4f32d2dfd7d6a62aaadf89212da163c3a6c788864c13b4ef7"
+  },
+  {
+    "path": "manifest.json",
+    "equal": true,
+    "sha256": "50ed97235f9005a4dc8cf25e863694c2b9adf2ef17c1f87a548fa7dfa7f9e1ba"
+  },
+  {
+    "path": "provenance.json",
+    "equal": true,
+    "sha256": "df64fdc04328d6e5764d1e97a6e4e5682cb247ef2b215a6099388793996188dc"
+  }
+]

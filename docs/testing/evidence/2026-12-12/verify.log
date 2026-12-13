@@ -1,0 +1,89 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 verify
+> npm run check && npm test && npm run test:adapters && npm run build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 check
+> node scripts/check.mjs && node scripts/check-architecture.mjs
+
+Syntax and module imports OK
+Architecture boundaries and dependency cycles checked (33 modules).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test
+> node --test tests/*.test.js
+
+✔ 独立验收夹具：实际文件清单、人工缺陷预期和最终产出一致 (5.138722ms)
+✔ 应用任务执行一次提交完成状态与输出；保留／排除与快照一致 (23.121962ms)
+✔ 执行期间保存失败不会显示完成或发布半成品 (10.65132ms)
+✔ 只读或存储错误下拒绝业务写入，不修改内存工作区 (3.093838ms)
+✔ 切换范围清空选择与旧轨迹位置，防止同 ID 的跨数据集操作 (0.146514ms)
+✔ 旧规则任务不能被当前引擎悄悄重新解释 (13.389015ms)
+✔ 重复导入请求不能提前释放首个请求的占用状态，读取失败不改工作区 (5.141349ms)
+✔ 检查范围拒绝失效或重复 ID，不报告虚假的检查成功 (5.890116ms)
+✔ 损坏任务配置不能静默退回默认预设或忽略未知映射 (1.527479ms)
+✔ 示例批次独立统计：12 条、540 秒、8 通过、4 异常；其他 4 条未检查 (5.080706ms)
+✔ 缺失相机不会被重新检查或人工排除变为通过 (0.492976ms)
+✔ 元数据变更使报告失效；重复保存不增加版本；复查才确认通过 (0.699659ms)
+✔ Q03 检出倒退、重复、空值、负值与越界，并提供时间定位 (1.746451ms)
+✔ Q04 帧数异常、缺少时间戳分别为失败与未核验 (0.40588ms)
+✔ 仅 JSON 清单不能伪造文件存在证据 (2.13496ms)
+✔ 本地目录核验非空文件；缺文件与空文件失败 (0.407878ms)
+✔ 导入拒绝重复 ID、非法路径和异常结构，不信任清单执行内容 (0.611648ms)
+✔ 完整整理闭环：12 输入、10 输出、2 排除；输出来源、版本、时长一致 (1.54072ms)
+✔ 提交后修改数据不会改变任务输入，来源路径与手动排除原因可追溯 (2.495222ms)
+✔ 全排除、重复选择、失效 ID 与非法产出标识不能创建任务 (0.689856ms)
+✔ 任务状态限制；刷新中断失败；重试保留输入并增加尝试次数 (1.043205ms)
+✔ 持久化重载、跨标签页冲突及损坏存档不被覆盖 (1.775398ms)
+✔ 存储配额异常向上传播，调用者不能假定保存成功 (0.923057ms)
+✔ 组合筛选与排序不会修改原始顺序 (0.412973ms)
+✔ 备份恢复保留人工说明与排除原因，但不恢复旧文件证据或通过状态 (2.180629ms)
+✔ 重新关联目录保留人工编辑；文件修改时间变化使报告失效；不匹配时原数据不变 (0.963532ms)
+✔ 待处理标记独立于质量；排除优先显示，重新检查不抹掉人工标记 (0.550122ms)
+✔ 处理预设确实影响输出；配置冻结，非法预设被拒绝，旧任务保持原语义 (0.812934ms)
+✔ 只读打开不会制造存档变更；真实写入仍检测冲突 (3.176857ms)
+✔ 真实来源未提供采集日期时保留未知，日期筛选不误选，产出不伪造时间 (2.192828ms)
+✔ 源状态曲线保留名称和未知单位，重关联变更单位使旧报告失效 (1.620643ms)
+✔ 状态曲线按源标签显示并转义，不把未知单位显示为角度 (0.765797ms)
+✔ 导入拒绝超长和错误类型，不能静默截断 ID、说明或标签 (1.370512ms)
+✔ 采集时间必须是存在的日期并携带时区，避免自动滚日和本机时区歧义 (0.211891ms)
+✔ 重新关联刷新来源采样并使报告失效，同时保留人工说明、标签、排除与审计 (0.454296ms)
+✔ 目录导入拒绝重复路径或多个根目录，不能将不同文件拼成同一份证据 (0.375305ms)
+✔ 多数据集允许相同轨迹 ID，但编辑与切换范围互相隔离 (3.208812ms)
+✔ v2 迁移保留原存档、人工修改和任务；再次打开不制造写入 (8.980221ms)
+✔ 损坏存档不覆盖；存储写入失败不删除原数据；过期写入被拒绝 (11.853357ms)
+✔ 备份恢复只恢复元数据，不恢复文件证据和旧通过状态 (2.403747ms)
+✔ 移除只删登记，不允许移除最后数据集或带未执行任务的数据集 (2.048465ms)
+✔ 存档拒绝重复数据集、无效活动引用及损坏轨迹 (2.282341ms)
+✔ 恢复后重新检查必须重新获取文件证据，不能沿用旧目录存在性 (1.22612ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.800722
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test:adapters
+> python3 -m unittest discover -s tests/adapters -v
+
+test_preserve_source_values_and_unknowns (test_berkeley_ur5.BerkeleyMappingTest.test_preserve_source_values_and_unknowns) ... ok
+test_reject_metadata_length_rate_and_task_mismatch (test_berkeley_ur5.BerkeleyMappingTest.test_reject_metadata_length_rate_and_task_mismatch) ... ok
+test_reject_wrong_dimensions_nonfinite_times_and_mixed_episodes (test_berkeley_ur5.BerkeleyMappingTest.test_reject_wrong_dimensions_nonfinite_times_and_mixed_episodes) ... ok
+test_source_lock_rejects_changed_bytes_even_at_same_size (test_berkeley_ur5.BerkeleyMappingTest.test_source_lock_rejects_changed_bytes_even_at_same_size) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 build
+> node scripts/build.mjs && node scripts/check-release.mjs
+
+Built 34 runtime files into dist. No documents, fixtures, tests or source maps.
+Release whitelist and content hashes verified.

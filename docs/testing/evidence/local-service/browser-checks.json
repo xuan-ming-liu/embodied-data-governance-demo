@@ -1,0 +1,21 @@
+{
+  "mediaAtOne": [
+    {
+      "error": null,
+      "ready": 4,
+      "time": 1
+    },
+    {
+      "error": null,
+      "ready": 4,
+      "time": 1
+    }
+  ],
+  "issueAtHalf": [
+    0.5,
+    0.5
+  ],
+  "logs": [],
+  "taskId": "59feb86a-6ff3-4240-83e6-274b3fbe73d0",
+  "note": "本轮早期旧进程下页面未完成加载；重启后完成验收。捕获列表不代表完整会话的全部错误。"
+}

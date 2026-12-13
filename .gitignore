@@ -6,3 +6,6 @@ node_modules/
 dist/
 test-results/
 playwright-report/
+
+.local-data/
+server.config.json

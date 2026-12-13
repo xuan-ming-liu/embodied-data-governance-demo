@@ -1,0 +1,7 @@
+{
+  "emptyDatabase": true,
+  "isolatedRoot": true,
+  "httpReady": true,
+  "serverLog": "本地服务 http://127.0.0.1:35241/ · SQLite 已启用\n",
+  "temporaryFilesRemoved": true
+}

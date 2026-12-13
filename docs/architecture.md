@@ -62,3 +62,10 @@ v2 → v3 迁移保留旧键 `embodied-workbench:v2`，成功验证并写入 `em
 `domain/manifest-fields.js` 集中校验文本、标签和带时区的日历时间；`domain/import.js` 组装轨迹契约；`services/files.js` 校验单根目录与路径唯一性。重新关联刷新来源事实，保留人工字段及审计；来源变化必须使报告失效。应用层的导入占用状态只由实际持有它的请求释放，失败或重复请求不能发布部分状态。对应断言见 `tests/import.test.js` 和 `tests/application.test.js`。
 
 静态检查覆盖 src、scripts 与 tests 的语法及相对导入；依赖边界检查覆盖运行模块。它们不替代类型检查或完整 lint。
+
+## 本地服务切片（2026-12-12）
+
+新增 server/ 与 web-service/，运行与数据契约见 [local-service.md](local-service.md)。服务复用现有 domain 规则；SQLite 和后台 worker 不依赖浏览器工作区。旧浏览器版保持兼容；这不是已经完成的全 UI 迁移。
+
+
+服务维护新增 `server/backup.mjs`（在线快照及只恢复到新库）和 `src/domain/usage-decision.js`（独立于质量的人工决定）。前端草稿生命周期在 `web-service/drafts.js`，纯比较逻辑在 `edit-guard.js`；API 协调仍由 app.js 负责。语法、相对引用、依赖环检查已覆盖 server 和 web-service。回归入口与测试证据见 [可靠性报告](testing/service-hardening-2026-12-12.md)。

@@ -1,0 +1,144 @@
+{
+  "version": "0.3.0",
+  "sourceRevision": "7d29cf8",
+  "sourceDirty": false,
+  "generatedAt": "2026-12-11T16:01:30.953Z",
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "72b0d07240c6665a80c70c2f6abacf943294b8bd78b57fdce91003be334aa008"
+    },
+    {
+      "path": "src/app.js",
+      "sha256": "10d7d0a995305fd62fff313e67ac6f1008265e1b19b93e3f67b3cf1dad97e4a5"
+    },
+    {
+      "path": "src/application/context.js",
+      "sha256": "e7ae918b56be9f9e282490f57a3d69c43013027997b9ef18f4b982db811500a6"
+    },
+    {
+      "path": "src/application/controllers/catalog.js",
+      "sha256": "ffab30d1171ee088b18d2b418fa74e0e53c41ef4995fe252a9dbc789ef1787cf"
+    },
+    {
+      "path": "src/application/controllers/datasets.js",
+      "sha256": "54b05a568d6ee6f4b1b99e79cf610280def76f7ebafe9cf57bd6eb3fe786dc4c"
+    },
+    {
+      "path": "src/application/controllers/episodes.js",
+      "sha256": "69f3634ce3d4d4ca40937827966a162e21d0a19185c95372a3e8206202a914c2"
+    },
+    {
+      "path": "src/application/controllers/tasks.js",
+      "sha256": "406bc3858a3ee60a64ed33355d7afb9a64b1048543c489c66d01eb7391b00751"
+    },
+    {
+      "path": "src/application/events.js",
+      "sha256": "d734eb7b4987305b6968a34074fd8efebb9d4367bd1792bc2d61aa29d8d12399"
+    },
+    {
+      "path": "src/application/forms.js",
+      "sha256": "27f232d44827bc14fe90992d92906d7b14386a618d463742246f79a65c13cbdb"
+    },
+    {
+      "path": "src/application/renderer.js",
+      "sha256": "e4866d371865c7c3fd054d7c2edfcb18b43be36ebc9421cfc5931e26a0306411"
+    },
+    {
+      "path": "src/application/router.js",
+      "sha256": "8f32fdf1205e58f201577e903e84c22820953527b3fdaf52946e8336d24bf741"
+    },
+    {
+      "path": "src/application/task-runner.js",
+      "sha256": "1bc66bd77510d6505b924eac9e3e11644b64ccf891335affc5d23dfb92714873"
+    },
+    {
+      "path": "src/application/ui-state.js",
+      "sha256": "344b7d3545f5913f44b4ef1aecf8bfb907ce9ec7e10dda8d58bc54ec360ccf7f"
+    },
+    {
+      "path": "src/data/sample.js",
+      "sha256": "a20579c6b85739a3d4d48d4001eac3ba2bc7cde72214c1a1ae0e5a472de393e9"
+    },
+    {
+      "path": "src/domain/episodes.js",
+      "sha256": "00ad4f7e0a56f97e59ebb26a1b117c371f25ae13a62253afef74636b25f699f3"
+    },
+    {
+      "path": "src/domain/import.js",
+      "sha256": "61fb9351149be8d1def3d01d1db53836970885af8b729fa83055b6e0c25070db"
+    },
+    {
+      "path": "src/domain/legacy-state.js",
+      "sha256": "927c4ffbb37fd5a32dbbae365abb156732472278ae9a09ff0f737981c9045817"
+    },
+    {
+      "path": "src/domain/manifest-fields.js",
+      "sha256": "42e33470a86c51502da4476ca380d729d7c3c42ce354771e012c6d1a6743d44e"
+    },
+    {
+      "path": "src/domain/quality.js",
+      "sha256": "e2d96c45bca9f3072a3cecfd47a3a45a43e71da4bd3a7c74e94574ec1af87550"
+    },
+    {
+      "path": "src/domain/tasks.js",
+      "sha256": "cab7cc9b5df94e0a4bc18989b9eeffd749e7cf5d59884855f31d373c703adb0e"
+    },
+    {
+      "path": "src/domain/workspace.js",
+      "sha256": "ff90d36f754b00c3a887699b25ae4d3a0484f06b1e4047be2e2966261d27997d"
+    },
+    {
+      "path": "src/services/files.js",
+      "sha256": "fcea9db0e28ad809e37a446b1fa5bdc29999508b1253f7425fd0c4ca162d06d8"
+    },
+    {
+      "path": "src/services/workspace-repository.js",
+      "sha256": "6676dedc969ef4345d49e988d18de820990a44a67258a76e1c44b8dec96d0d65"
+    },
+    {
+      "path": "src/styles.css",
+      "sha256": "b1c47441590ecb0b9d2adf399da847916964075210c571ea47d0bb9417f7a8fb"
+    },
+    {
+      "path": "src/ui/catalog.js",
+      "sha256": "1641d25d36b286c8d28f378f9e2f85999cf8e7bb442d2683f8800504ac0e0823"
+    },
+    {
+      "path": "src/ui/components.js",
+      "sha256": "2226546dc89d94bf82e6a26ab6ec6663e624be1f43a335aed1a1a5836dfe4d2d"
+    },
+    {
+      "path": "src/ui/datasets.js",
+      "sha256": "dce69017232aa42d959db854768edea4548290ac1636a0c14e973847f19156d1"
+    },
+    {
+      "path": "src/ui/dialogs.js",
+      "sha256": "25fdad90731041be4f74fe6a7707f4e2c47cce325f55a64ebf290a9d77ac59b2"
+    },
+    {
+      "path": "src/ui/episode.js",
+      "sha256": "c1def9435faf1b013def4d07305ce906ec552107539ce5b8f16ed5806defa9b6"
+    },
+    {
+      "path": "src/ui/icons.js",
+      "sha256": "e445c00d1f2f165220be8e2876af67d7636c52e21459e4953a1ff725dc71e06a"
+    },
+    {
+      "path": "src/ui/layout.js",
+      "sha256": "e9ccea99e3285741275932cf4ae8985defde4708f4762432709d4e6f59db44bf"
+    },
+    {
+      "path": "src/ui/player.js",
+      "sha256": "0d175179946403d74451f701307278f1151f5b02078d74c46b952c07a3d0c51f"
+    },
+    {
+      "path": "src/ui/report.js",
+      "sha256": "83eac20198926e88a387d94a51e88edd49119117687173c31fba2b38128ed6fd"
+    },
+    {
+      "path": "src/ui/tasks.js",
+      "sha256": "b5ad3ca301ab0c333734cbca0e7c4f6d0dd36c312226f270c775b70370960aaf"
+    }
+  ]
+}

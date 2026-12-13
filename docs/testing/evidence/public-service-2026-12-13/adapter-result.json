@@ -1,0 +1,84 @@
+{
+  "repo": "lerobot/berkeley_autolab_ur5",
+  "revision": "6306aa91c00b9b0de28831b7fceaa42b8096bb4f",
+  "license": "CC-BY-4.0",
+  "episodes": [
+    {
+      "episode_id": "UR5-000000",
+      "source_episode_index": 0,
+      "parquet": "data/chunk-000/episode_000000.parquet",
+      "parquet_sha256": "4f86174b179af3d1133508b49c9f6b792082f1f66e7e7f4f95aabfe505cebb3d",
+      "rows": 71,
+      "videos": {
+        "front": {
+          "source_path": "videos/chunk-000/observation.images.image/episode_000000.mp4",
+          "sha256": "ae5da22ea02178c9336ff04473bbd2c2c0794f1826e2805193de13193ca8a26f",
+          "frames_decoded": 71,
+          "fps": 5.0,
+          "codec": "libdav1d"
+        },
+        "wrist": {
+          "source_path": "videos/chunk-000/observation.images.hand_image/episode_000000.mp4",
+          "sha256": "1bb1a8c71f453b643aa3f6ee9c2fa622993622264b71eb7c5ef433f6c1ddb8d0",
+          "frames_decoded": 71,
+          "fps": 5.0,
+          "codec": "libdav1d"
+        }
+      }
+    },
+    {
+      "episode_id": "UR5-000001",
+      "source_episode_index": 1,
+      "parquet": "data/chunk-000/episode_000001.parquet",
+      "parquet_sha256": "865b61605d844376c38eaca57c78b8064e88c475b9bfcd21c1ef90a8ebd05009",
+      "rows": 76,
+      "videos": {
+        "front": {
+          "source_path": "videos/chunk-000/observation.images.image/episode_000001.mp4",
+          "sha256": "72e300b2c92152b2c053e08b8ef6a05330c0ee0e82b1adf9960f7dcf8de289ac",
+          "frames_decoded": 76,
+          "fps": 5.0,
+          "codec": "libdav1d"
+        },
+        "wrist": {
+          "source_path": "videos/chunk-000/observation.images.hand_image/episode_000001.mp4",
+          "sha256": "8e31d3eb7150b0288723180fa162a65b38d306466a371798871eae9686302506",
+          "frames_decoded": 76,
+          "fps": 5.0,
+          "codec": "libdav1d"
+        }
+      }
+    },
+    {
+      "episode_id": "UR5-000002",
+      "source_episode_index": 2,
+      "parquet": "data/chunk-000/episode_000002.parquet",
+      "parquet_sha256": "2b69a8fefe3e02617a1fa076d163c8a9e30b229b2af359eb8d53c370ee290d6e",
+      "rows": 81,
+      "videos": {
+        "front": {
+          "source_path": "videos/chunk-000/observation.images.image/episode_000002.mp4",
+          "sha256": "2c627e6f349187cde4a34237f4963bfd9c3b2ebcde0fc51881448b7fbf9eecd0",
+          "frames_decoded": 81,
+          "fps": 5.0,
+          "codec": "libdav1d"
+        },
+        "wrist": {
+          "source_path": "videos/chunk-000/observation.images.hand_image/episode_000002.mp4",
+          "sha256": "f3d700995e4347c4f32d2dfd7d6a62aaadf89212da163c3a6c788864c13b4ef7",
+          "frames_decoded": 81,
+          "fps": 5.0,
+          "codec": "libdav1d"
+        }
+      }
+    }
+  ],
+  "notes": [
+    "采集绝对日期未提供；未使用下载时间替代。",
+    "状态维度含义与单位未确认；曲线仅显示原始 state[0:2] 数值，全部维度保存在 state.json。",
+    "robot 与场景是按原作者项目说明归类，taskType 由任务文本人工制定映射。",
+    "duration=记录数/5，时间戳保持源 Parquet 值。",
+    "只选工作空间 RGB 与手部 RGB；未下载 image_with_depth。视频原样复制，不转码。",
+    "本工具实际解码检查帧数；网页 Q04 仍仅核对清单声明。"
+  ]
+}

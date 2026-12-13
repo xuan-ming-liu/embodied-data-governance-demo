@@ -1,0 +1,118 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 verify
+> npm run check && npm test && npm run test:adapters && npm run test:server && npm run build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 check
+> node scripts/check.mjs && node scripts/check-architecture.mjs
+
+Syntax and module imports OK
+Architecture boundaries and dependency cycles checked (44 modules).
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test
+> node --test tests/*.test.js
+
+✔ 独立验收夹具：实际文件清单、人工缺陷预期和最终产出一致 (7.81118ms)
+✔ 应用任务执行一次提交完成状态与输出；保留／排除与快照一致 (25.532517ms)
+✔ 执行期间保存失败不会显示完成或发布半成品 (7.762423ms)
+✔ 只读或存储错误下拒绝业务写入，不修改内存工作区 (3.485874ms)
+✔ 切换范围清空选择与旧轨迹位置，防止同 ID 的跨数据集操作 (0.146397ms)
+✔ 旧规则任务不能被当前引擎悄悄重新解释 (12.967813ms)
+✔ 重复导入请求不能提前释放首个请求的占用状态，读取失败不改工作区 (5.574203ms)
+✔ 检查范围拒绝失效或重复 ID，不报告虚假的检查成功 (5.857646ms)
+✔ 损坏任务配置不能静默退回默认预设或忽略未知映射 (1.625132ms)
+✔ 示例批次独立统计：12 条、540 秒、8 通过、4 异常；其他 4 条未检查 (5.311267ms)
+✔ 缺失相机不会被重新检查或人工排除变为通过 (0.561589ms)
+✔ 元数据变更使报告失效；重复保存不增加版本；复查才确认通过 (0.887437ms)
+✔ Q03 检出倒退、重复、空值、负值与越界，并提供时间定位 (2.056365ms)
+✔ Q04 帧数异常、缺少时间戳分别为失败与未核验 (0.475427ms)
+✔ 仅 JSON 清单不能伪造文件存在证据 (2.647052ms)
+✔ 本地目录核验非空文件；缺文件与空文件失败 (0.492171ms)
+✔ 导入拒绝重复 ID、非法路径和异常结构，不信任清单执行内容 (0.59774ms)
+✔ 完整整理闭环：12 输入、10 输出、2 排除；输出来源、版本、时长一致 (1.669282ms)
+✔ 提交后修改数据不会改变任务输入，来源路径与手动排除原因可追溯 (2.569884ms)
+✔ 全排除、重复选择、失效 ID 与非法产出标识不能创建任务 (4.082229ms)
+✔ 任务状态限制；刷新中断失败；重试保留输入并增加尝试次数 (1.966289ms)
+✔ 持久化重载、跨标签页冲突及损坏存档不被覆盖 (2.8115ms)
+✔ 存储配额异常向上传播，调用者不能假定保存成功 (0.999249ms)
+✔ 组合筛选与排序不会修改原始顺序 (0.380556ms)
+✔ 备份恢复保留人工说明与排除原因，但不恢复旧文件证据或通过状态 (1.911916ms)
+✔ 重新关联目录保留人工编辑；文件修改时间变化使报告失效；不匹配时原数据不变 (0.833699ms)
+✔ 待处理标记独立于质量；排除优先显示，重新检查不抹掉人工标记 (0.416025ms)
+✔ 处理预设确实影响输出；配置冻结，非法预设被拒绝，旧任务保持原语义 (0.768795ms)
+✔ 只读打开不会制造存档变更；真实写入仍检测冲突 (3.650113ms)
+✔ 真实来源未提供采集日期时保留未知，日期筛选不误选，产出不伪造时间 (4.030954ms)
+✔ 源状态曲线保留名称和未知单位，重关联变更单位使旧报告失效 (2.727673ms)
+✔ 状态曲线按源标签显示并转义，不把未知单位显示为角度 (1.437657ms)
+✔ 导入拒绝超长和错误类型，不能静默截断 ID、说明或标签 (2.5011ms)
+✔ 采集时间必须是存在的日期并携带时区，避免自动滚日和本机时区歧义 (0.48221ms)
+✔ 重新关联刷新来源采样并使报告失效，同时保留人工说明、标签、排除与审计 (1.001954ms)
+✔ 目录导入拒绝重复路径或多个根目录，不能将不同文件拼成同一份证据 (0.811421ms)
+✔ HTTP 媒体定位关联双视频和最近采样，切换视角释放旧资源 (2.09754ms)
+✔ 离开页面后才完成的 play Promise 不得启动播放循环 (0.422ms)
+✔ 人工决定独立于检查事实，撤销保留完整操作依据，不修改输入对象 (1.087277ms)
+✔ 编辑保护按表单基线判断，取消离开保留草稿，恢复原值不误报 (0.195362ms)
+✔ 多数据集允许相同轨迹 ID，但编辑与切换范围互相隔离 (3.422175ms)
+✔ v2 迁移保留原存档、人工修改和任务；再次打开不制造写入 (8.076202ms)
+✔ 损坏存档不覆盖；存储写入失败不删除原数据；过期写入被拒绝 (8.609142ms)
+✔ 备份恢复只恢复元数据，不恢复文件证据和旧通过状态 (1.085829ms)
+✔ 移除只删登记，不允许移除最后数据集或带未执行任务的数据集 (1.384895ms)
+✔ 存档拒绝重复数据集、无效活动引用及损坏轨迹 (0.962907ms)
+✔ 恢复后重新检查必须重新获取文件证据，不能沿用旧目录存在性 (0.789589ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.37562
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test:adapters
+> python3 -m unittest discover -s tests/adapters -v
+
+test_preserve_source_values_and_unknowns (test_berkeley_ur5.BerkeleyMappingTest.test_preserve_source_values_and_unknowns) ... ok
+test_reject_metadata_length_rate_and_task_mismatch (test_berkeley_ur5.BerkeleyMappingTest.test_reject_metadata_length_rate_and_task_mismatch) ... ok
+test_reject_wrong_dimensions_nonfinite_times_and_mixed_episodes (test_berkeley_ur5.BerkeleyMappingTest.test_reject_wrong_dimensions_nonfinite_times_and_mixed_episodes) ... ok
+test_source_lock_rejects_changed_bytes_even_at_same_size (test_berkeley_ur5.BerkeleyMappingTest.test_source_lock_rejects_changed_bytes_even_at_same_size) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 test:server
+> node --test tests/server/*.test.mjs
+
+✔ 在线 WAL 备份 → 新库恢复 → 真实执行；保留元数据、审计、产出与幂等键，暂停未完成任务 (160.532515ms)
+✔ 拒绝不一致记录、未来数据库版本、残留 WAL 和缺失备份，不留下可启动的半成品 (89.212433ms)
+✔ 真实 SQLite + HTTP：登记、冲突、编辑复查、后台结果与下载，原始文件不变 (132.263803ms)
+✔ 路径边界：遍历、绝对路径、目录和文件符号链接被拒绝 (39.943857ms)
+✔ SQLite CAS 冲突、重开持久化、事务回滚保留原记录 (53.628862ms)
+✔ 同长度内容改变后任务失败且无产物，恢复原文件后原快照重试 (72.247664ms)
+✔ 领取互斥、过期租约恢复、重试输入不变；过期执行器不能覆盖新尝试 (62.945844ms)
+✔ 真实独立进程无需客户端连接即可处理任务，数据库保存结果 (349.143712ms)
+✔ 真实进程崩溃后：租约到期标失败，重试由新进程完成 (104.678446ms)
+✔ 越界来源与恶意请求不改变数据库；媒体登记后换成链接也被拒绝 (46.174822ms)
+✔ 处理预览来自服务端规则，拒绝旧版本和错误范围；静态资源明确白名单 (46.887975ms)
+✔ 人工排除接口：持久化/CAS/审计/复查保留/撤销不改变质量，已建任务快照不变 (70.3619ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1039.189901
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> embodied-data-workbench@0.3.0 build
+> node scripts/build.mjs && node scripts/check-release.mjs
+
+Built 34 runtime files into dist. No documents, fixtures, tests or source maps.
+Release whitelist and content hashes verified.

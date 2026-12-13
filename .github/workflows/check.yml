@@ -27,6 +27,8 @@ jobs:
           node scripts/serve.mjs --root dist --port 8001 --prefix /preview/ > /tmp/workbench-server.log 2>&1 &
           node scripts/wait-for-server.mjs http://127.0.0.1:8001/preview/
           E2E_BASE_URL=http://127.0.0.1:8001/preview/ npm run test:e2e
+      - name: Test isolated local service twice
+        run: npm run test:e2e:service
       - uses: actions/upload-artifact@v4
         with:
           name: verified-site
