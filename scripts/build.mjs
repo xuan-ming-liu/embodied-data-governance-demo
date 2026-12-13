@@ -11,6 +11,14 @@ await mkdir(out, {
   recursive: true
 });
 const files = new Set(['index.html', 'src/styles.css']);
+// Explicitly reviewed public documentation. Do not copy the docs directory.
+const publicFiles = new Map([
+  ['README.md', 'docs/pages-readme.md'],
+  ['assets/readme/catalog.jpg', 'docs/images/catalog.jpg'],
+  ['assets/readme/episode.jpg', 'docs/images/episode.jpg'],
+  ['assets/readme/quality.jpg', 'docs/images/quality.jpg'],
+  ['assets/readme/processing.jpg', 'docs/images/processing.jpg'],
+]);
 
 async function collect(file) {
   if (files.has(file)) {
@@ -30,16 +38,17 @@ async function collect(file) {
   }
 }
 await collect('src/app.js');
+for (const file of publicFiles.keys()) files.add(file);
 const manifest = [];
 for (const file of [...files].sort()) {
   const destination = resolve(out, file);
   await mkdir(dirname(destination), {
     recursive: true
   });
-  await copyFile(file, destination);
+  await copyFile(publicFiles.get(file) || file, destination);
   manifest.push({
     path: file,
-    sha256: createHash('sha256').update(await readFile(file)).digest('hex')
+    sha256: createHash('sha256').update(await readFile(destination)).digest('hex')
   });
 }
 let revision = 'uncommitted';
@@ -61,4 +70,4 @@ await writeFile(resolve(out, 'build-info.json'), JSON.stringify({
   files: manifest
 }, null, 2) + '\n');
 await writeFile(resolve(out, '.nojekyll'), '');
-console.log(`Built ${manifest.length} runtime files into dist. No documents, fixtures, tests or source maps.`);
+console.log(`Built ${manifest.length} release files including public README and screenshots. No internal docs, fixtures, tests or source maps.`);

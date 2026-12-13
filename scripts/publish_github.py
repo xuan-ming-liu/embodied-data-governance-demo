@@ -22,6 +22,13 @@ SOURCE_ID = 1490754165
 PREVIEW = f"{OWNER}/embodied-data-governance-preview"
 SITE = f"https://{OWNER}.github.io/embodied-data-governance-preview/"
 MARKER = ROOT / ".pages-preview-owner.json"
+PUBLIC_DOCUMENTATION = {
+    "README.md",
+    "assets/readme/catalog.jpg",
+    "assets/readme/episode.jpg",
+    "assets/readme/quality.jpg",
+    "assets/readme/processing.jpg",
+}
 
 
 def run(args, *, cwd=ROOT, data=None, check=True):
@@ -61,7 +68,7 @@ def validate_release(directory, revision):
     for item in records:
         name = item["path"]
         parts = Path(name).parts
-        allowed = name == "index.html" or (
+        allowed = name == "index.html" or name in PUBLIC_DOCUMENTATION or (
             name.startswith("src/") and Path(name).suffix in {".js", ".css"})
         if not allowed or ".." in parts or Path(name).is_absolute() or name in expected:
             raise RuntimeError(f"不允许的发布文件：{name}")
@@ -110,7 +117,7 @@ def main(publish=False, visibility="private"):
         raise RuntimeError("工作区存在未提交修改，请先检查并提交；脚本不会自动提交你的修改。")
     revision = run(["git", "rev-parse", "--short", "HEAD"]).stdout.strip()
     info = validate_release(ROOT / "dist", revision)
-    print(f"发布包检查通过：{revision}，{len(info['files'])} 个运行文件。", flush=True)
+    print(f"发布包检查通过：{revision}，{len(info['files'])} 个发布文件。", flush=True)
     if not publish:
         print(f"尚未访问或更改 GitHub。源码可见性目标：{visibility}；使用 --publish 执行发布。")
         return

@@ -2,6 +2,15 @@ import { readdir, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 const info = JSON.parse(await readFile('dist/build-info.json', 'utf8'));
 const expected = new Set([...info.files.map(f => f.path), '.nojekyll', 'build-info.json']);
+if (!expected.has('README.md')) {
+  throw new Error('发布仓库缺少 README.md。');
+}
+const readme = await readFile('dist/README.md', 'utf8');
+for (const match of readme.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+  if (!expected.has(match[1])) {
+    throw new Error(`公开 README 引用的图片未打包：${match[1]}`);
+  }
+}
 
 async function walk(path = '') {
   for (const entry of await readdir(`dist/${path}`, {

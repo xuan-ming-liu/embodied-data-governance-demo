@@ -2,7 +2,9 @@
 
 源码仓库：`xuan-ming-liu/embodied-data-governance-demo`。2026-12-13 用户在私有化后推送被 GitHub 拒绝时，明确允许恢复公开；公开仓库内的源码、文档和历史可被下载。
 
-独立演示仓库：`xuan-ming-liu/embodied-data-governance-preview`，只包含通过白名单和哈希校验的 `dist/`。测试、文档和用户数据不进入该演示仓库。
+独立演示仓库：`xuan-ming-liu/embodied-data-governance-preview`，只包含通过白名单和哈希校验的 `dist/`。其中包含网页运行文件，以及明确允许公开的 README 和四张界面截图；测试、内部文档、备份和用户数据不进入该仓库。
+
+发布首页的可维护源文件是 `docs/pages-readme.md`，构建输出为 `dist/README.md`；四张截图从 `docs/images/` 的指定文件复制到 `dist/assets/readme/`。构建检查 README 是否存在、图片链接是否已打包，并验证内容哈希。每次发布重新包含这些文件，不再因清理旧产物而丢失仓库首页。
 
 在能使用 `gh` 已登录凭据的终端，先运行 `npm run verify`，检查并提交修改，再运行：
 

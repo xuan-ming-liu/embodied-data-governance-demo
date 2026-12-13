@@ -67,6 +67,8 @@ node scripts/serve.mjs --root dist --port 8001 --prefix /preview/
 
 源码仓库与独立公开演示的发布命令、可见性选择、核验及失败恢复见 [发布说明](docs/publishing.md)。
 
+本站点发布仓库的首页说明维护在 [docs/pages-readme.md](docs/pages-readme.md)，构建时连同指定公开截图一起打包，避免重新发布后丢失 README 或图片。
+
 ## 数据来源
 
 - **内置示例**：`src/data/sample.js` 人工构造 16 条机械臂任务元数据，总时长 13 分钟。设备、场景、时间、任务说明、文件状态和关节采样均为模拟，未来自真实机器人；没有相机视频，不绘制替代机械臂动画。

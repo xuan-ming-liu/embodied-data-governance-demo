@@ -56,6 +56,28 @@ class PublishSafetyTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "额外"):
             publisher.validate_release(self.dist, "abc1234")
 
+    def test_allows_only_reviewed_public_documentation(self):
+        public = {"README.md": "# Public workbench\n", "assets/readme/catalog.jpg": "test image"}
+        for name, content in public.items():
+            path = self.dist / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+            self.info["files"].append({"path": name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+        self.write_info()
+        publisher.validate_release(self.dist, "abc1234")
+        (self.dist / "README.md").write_text("tampered")
+        with self.assertRaisesRegex(RuntimeError, "哈希"):
+            publisher.validate_release(self.dist, "abc1234")
+
+    def test_manifest_cannot_authorize_arbitrary_documents_or_images(self):
+        for name in ("docs/internal.md", "assets/readme/private.jpg", "backup.json"):
+            with self.subTest(path=name):
+                self.info["files"].append({"path": name, "sha256": "fake"})
+                self.write_info()
+                with self.assertRaisesRegex(RuntimeError, "不允许"):
+                    publisher.validate_release(self.dist, "abc1234")
+                self.info["files"].pop()
+
     def test_rejects_manifest_path_escape_and_symlinks(self):
         self.info["files"].append({"path": "src/../../private.js", "sha256": "fake"})
         self.write_info()
