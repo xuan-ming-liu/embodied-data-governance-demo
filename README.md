@@ -65,7 +65,7 @@ node scripts/serve.mjs --root dist --port 8001 --prefix /preview/
 
 构建预览：**http://127.0.0.1:8001/preview/**。部署候选为 `dist/`；不应直接发布测试、文档或用户样本。浏览器自动化测试另需 Playwright，安装和运行方式见 [验证记录](docs/validation.md)。
 
-私有源码与独立公开演示的发布命令、核验及失败恢复见 [发布说明](docs/publishing.md)。
+源码仓库与独立公开演示的发布命令、可见性选择、核验及失败恢复见 [发布说明](docs/publishing.md)。
 
 ## 数据来源
 

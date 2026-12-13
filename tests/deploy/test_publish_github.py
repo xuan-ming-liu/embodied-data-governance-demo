@@ -108,5 +108,56 @@ class PublishSafetyTests(unittest.TestCase):
                                  for call in run.call_args_list))
 
 
+    def test_public_mode_restores_visibility_before_git_fetch(self):
+        source = {"id": publisher.SOURCE_ID, "full_name": publisher.SOURCE,
+                  "private": True, "disabled": True}
+        events = []
+
+        def fake_api(endpoint, method="GET", body=None, **kwargs):
+            if endpoint == "user":
+                return {"login": publisher.OWNER, "id": 1}
+            if endpoint == "repos/" + publisher.PREVIEW:
+                return None
+            if method == "PATCH":
+                self.assertEqual(body, {"private": False})
+                events.append("restore_public")
+                source.update(private=False, disabled=False)
+            return source.copy()
+
+        def fake_run(args, **kwargs):
+            if args[:2] == ["git", "fetch"]:
+                events.append("fetch")
+                raise RuntimeError("test stops before network fetch")
+            return self.fake_run(args, **kwargs)
+
+        with patch.object(publisher, "ROOT", self.root), \
+                patch.object(publisher, "MARKER", self.root / "marker.json"), \
+                patch.object(publisher, "run", side_effect=fake_run), \
+                patch.object(publisher, "api", side_effect=fake_api):
+            with self.assertRaisesRegex(RuntimeError, "test stops"):
+                publisher.main(True, "public")
+        self.assertEqual(events, ["restore_public", "fetch"])
+
+    def test_public_mode_rejects_failed_visibility_change(self):
+        source = {"id": publisher.SOURCE_ID, "full_name": publisher.SOURCE, "private": True}
+        with patch.object(publisher, "api", return_value=source):
+            with self.assertRaisesRegex(RuntimeError, "禁止推送"):
+                publisher.configure_source(source, "public")
+
+    def test_disabled_or_archived_repo_is_never_ready_for_push(self):
+        for flag in ("disabled", "archived"):
+            with self.subTest(flag=flag):
+                repo = {"id": publisher.SOURCE_ID, "full_name": publisher.SOURCE,
+                        "private": False, flag: True}
+                with self.assertRaisesRegex(RuntimeError, "禁用或归档"):
+                    publisher.require_source(repo, "public")
+
+    def test_wrong_repository_cannot_be_reconfigured(self):
+        with patch.object(publisher, "api") as api:
+            with self.assertRaisesRegex(RuntimeError, "身份不匹配"):
+                publisher.configure_source({"id": 42, "full_name": publisher.SOURCE}, "public")
+            api.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

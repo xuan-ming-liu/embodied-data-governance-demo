@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish a private source repository and a separate, dist-only Pages site.
+"""Publish a source repository and a separate, dist-only Pages site.
 
 Uses the invoking user's gh/keyring session; never reads or prints tokens.
 Without --publish this performs local release validation only.
@@ -74,9 +74,26 @@ def validate_release(directory, revision):
     return info
 
 
-def require_private(repo):
-    if repo.get("id") != SOURCE_ID or repo.get("full_name") != SOURCE or repo.get("private") is not True:
-        raise RuntimeError("尚未确认目标源码仓库为私有，禁止推送源码。")
+def require_source(repo, visibility):
+    expected_private = visibility == "private"
+    if (repo.get("id") != SOURCE_ID or repo.get("full_name") != SOURCE
+            or repo.get("private") is not expected_private):
+        raise RuntimeError(f"尚未确认目标源码仓库可见性为 {visibility}，禁止推送源码。")
+    if repo.get("disabled") or repo.get("archived"):
+        raise RuntimeError("GitHub 仍将源码仓库标记为禁用或归档，禁止推送。"
+                           f"请查看 https://github.com/{SOURCE} 的具体提示。")
+
+
+def configure_source(source, visibility):
+    """Restore the requested visibility before fetching a disabled private repo."""
+    if visibility not in {"private", "public"}:
+        raise ValueError("源码可见性只支持 private 或 public。")
+    if source.get("id") != SOURCE_ID or source.get("full_name") != SOURCE:
+        raise RuntimeError("源码仓库身份不匹配，未更改可见性。")
+    expected_private = visibility == "private"
+    if source.get("private") is not expected_private:
+        api("repos/" + SOURCE, "PATCH", {"private": expected_private})
+    require_source(api("repos/" + SOURCE), visibility)
 
 
 def validate_preview(repo, marker):
@@ -88,14 +105,14 @@ def validate_preview(repo, marker):
         raise RuntimeError("同名演示仓库已有内容且未确认归属；已停止，未覆盖。")
 
 
-def main(publish=False):
+def main(publish=False, visibility="private"):
     if run(["git", "status", "--porcelain"]).stdout.strip():
         raise RuntimeError("工作区存在未提交修改，请先检查并提交；脚本不会自动提交你的修改。")
     revision = run(["git", "rev-parse", "--short", "HEAD"]).stdout.strip()
     info = validate_release(ROOT / "dist", revision)
     print(f"发布包检查通过：{revision}，{len(info['files'])} 个运行文件。", flush=True)
     if not publish:
-        print("尚未访问或更改 GitHub。使用 --publish 执行私有源码 + 公开演示发布。")
+        print(f"尚未访问或更改 GitHub。源码可见性目标：{visibility}；使用 --publish 执行发布。")
         return
     user = api("user")
     if user.get("login") != OWNER:
@@ -109,14 +126,16 @@ def main(publish=False):
     preview = api("repos/" + PREVIEW, allow404=True)
     marker = json.loads(MARKER.read_text()) if MARKER.exists() else {}
     validate_preview(preview, marker)
+    if visibility == "public":
+        print("将源码仓库恢复为公开；仓库内源码可被访问和下载。", flush=True)
+    else:
+        print("将源码仓库设为私有；原 GitHub Free Pages 地址可能停止服务。", flush=True)
+    configure_source(source, visibility)
     run(["git", "fetch", "origin", "main"])
     run(["git", "merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD"])
-    print("将源码仓库设为私有；原 GitHub Free Pages 地址可能停止服务。", flush=True)
-    if not source["private"]:
-        api("repos/" + SOURCE, "PATCH", {"private": True})
-    require_private(api("repos/" + SOURCE))
+    require_source(api("repos/" + SOURCE), visibility)
     run(["git", "push", "origin", "HEAD:refs/heads/main"])
-    print("源码已同步到私有仓库。准备发布独立静态演示。", flush=True)
+    print(f"源码已同步（{visibility}）。准备发布独立静态演示。", flush=True)
     if preview is None:
         preview = api("user/repos", "POST", {
             "name": PREVIEW.split("/")[1], "private": False, "auto_init": False,
@@ -167,9 +186,9 @@ def main(publish=False):
                         html = response.read().decode()
                     if (live.get("sourceRevision") == revision and live.get("files") == info["files"]
                             and 'src/app.js' in html):
-                        require_private(api("repos/" + SOURCE))
+                        require_source(api("repos/" + SOURCE), visibility)
                         print("\n发布成功：" + SITE)
-                        print("私有源码：https://github.com/" + SOURCE)
+                        print(f"源码仓库（{visibility}）：https://github.com/" + SOURCE)
                         print("此链接为静态浏览器版；SQLite/worker 服务仍需本地或服务器运行。")
                         return
                 except (URLError, TimeoutError, ValueError):
@@ -182,8 +201,11 @@ def main(publish=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publish", action="store_true", help="源码仓库改私有并发布独立公开 Pages")
+    parser.add_argument("--publish", action="store_true", help="同步源码并发布独立公开 Pages")
+    parser.add_argument("--source-visibility", choices=("private", "public"), default="private",
+                        help="源码仓库可见性；public 会公开仓库内源码")
     try:
-        main(parser.parse_args().publish)
+        options = parser.parse_args()
+        main(options.publish, options.source_visibility)
     except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f"已停止：{exc}\n未执行强制推送；已完成的远端步骤不会自动回滚。\n")
