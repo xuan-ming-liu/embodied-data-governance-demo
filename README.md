@@ -2,9 +2,9 @@
 
 以完整任务轨迹（Episode）组织视频、状态、动作与说明，支持多数据集检索、质量问题定位、元数据整理和来源追溯。
 
-**[在线演示](https://xuan-ming-liu.github.io/embodied-data-governance-demo/)** · [数据契约](docs/manifest.md) · [开发与扩展](docs/architecture.md) · [验证记录](docs/validation.md) · [建设计划](docs/platform-plan.md) · [实际功能范围](docs/product-scope.md)
+**[独立演示站点（发布成功后可用）](https://xuan-ming-liu.github.io/embodied-data-governance-preview/)** · [数据契约](docs/manifest.md) · [开发与扩展](docs/architecture.md) · [验证记录](docs/validation.md) · [建设计划](docs/platform-plan.md) · [实际功能范围](docs/product-scope.md)
 
-> 当前分支包含 **静态浏览器工作台** 和 **本地服务版（SQLite + 后台 worker）**，两者数据独立，尚未更新在线站点。以下主要介绍浏览器版；服务版的运行与范围见文末。两种模式均没有多用户账号与权限体系。
+> 当前分支包含 **静态浏览器工作台** 和 **本地服务版（SQLite + 后台 worker）**，两者数据独立。公开 Pages 仅提供静态浏览器版；服务版的运行与范围见文末。线上是否为当前版本，以发布脚本的版本核验为准。两种模式均没有多用户账号与权限体系。
 
 [已实现功能完整图册（PDF，51 页）](docs/implemented-features-guide.pdf)：按本地服务版、静态浏览器版分别展示实际功能，并注明数据来源和验证边界。
 
@@ -64,6 +64,8 @@ node scripts/serve.mjs --root dist --port 8001 --prefix /preview/
 ```
 
 构建预览：**http://127.0.0.1:8001/preview/**。部署候选为 `dist/`；不应直接发布测试、文档或用户样本。浏览器自动化测试另需 Playwright，安装和运行方式见 [验证记录](docs/validation.md)。
+
+私有源码与独立公开演示的发布命令、核验及失败恢复见 [发布说明](docs/publishing.md)。
 
 ## 数据来源
 
