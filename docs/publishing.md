@@ -16,7 +16,7 @@ python3 scripts/publish_github.py --publish --source-visibility public
 
 发布先核验账号、仓库身份及演示仓库归属，恢复所选可见性并重新读取确认，再拉取远端并验证分支祖先关系、推送。恢复公开必须在 fetch 之前，以免已禁用的私有仓库在恢复之前就阻断流程。如果恢复后 API 仍报告 disabled 或 archived，则停止并提示查看仓库页面。不会自行解除归档、绕过 GitHub 限制、强制推送或自动合并。随后创建独立演示仓库，推送运行文件并配置 Pages。
 
-脚本同时验证 Pages 构建提交、线上 `build-info.json` 版本/文件清单和入口页面。只有这些检查通过才打印“发布成功”。这不代替浏览器交互验收，也不代表远端 CI 已通过。GitHub Pages 不运行 SQLite 或 worker，完整服务需要另行部署。
+脚本同时验证 Pages 构建提交、线上 `build-info.json` 版本/文件清单和入口页面。只有这些检查通过才打印“发布成功”。这不代替浏览器交互验收，也不代表远端 CI 已通过。当前只发布这一个网页入口。GitHub Pages 不运行 SQLite 或 worker；未来部署服务器时接入同一套界面，不交付本地安装版。
 
 发布目标地址：<https://xuan-ming-liu.github.io/embodied-data-governance-preview/>。
 

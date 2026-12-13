@@ -40,7 +40,7 @@ export function datasetsView(state, ui) {
   return heading('DATA WORKSPACE', '数据集', '登记已有数据，按批次组织资产。原始文件始终保留在你的设备上。', button('登记数据集', 'import', { primary: true })) + `
     <div class="workspace-intro">
       <div><span class="intro-kicker">从数据到可追溯的产出</span><h2>让每段轨迹，都有清晰的来源与状态</h2><p>登记数据集 → 核对轨迹与质量 → 整理清单与追溯来源</p></div>
-      <div class="intro-badge">${icon('dataset')}<span>本地工作区<br><strong>数据不上传</strong></span></div>
+      <div class="intro-badge">${icon('dataset')}<span>浏览器工作区<br><strong>数据不上传</strong></span></div>
     </div>
     <div class="stats">
       ${stat('数据集', state.datasets.length, '按独立来源组织')}

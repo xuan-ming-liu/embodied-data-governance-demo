@@ -189,7 +189,7 @@ def main(publish=False, visibility="private"):
                         require_source(api("repos/" + SOURCE), visibility)
                         print("\n发布成功：" + SITE)
                         print(f"源码仓库（{visibility}）：https://github.com/" + SOURCE)
-                        print("此链接为静态浏览器版；SQLite/worker 服务仍需本地或服务器运行。")
+                        print("当前唯一交付入口为此网页；数据和任务在浏览器处理，后台接入属于后续服务器阶段。")
                         return
                 except (URLError, TimeoutError, ValueError):
                     pass

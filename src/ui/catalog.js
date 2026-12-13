@@ -37,7 +37,7 @@ export function catalogView(state, ui) {
       button("导出当前清单", "export-filtered", { disabled: !rows.length }) +
         button("登记数据", "import", { primary: true }),
     ) +
-    `<div class="dataset-line"><div class="dataset-mark">${icon("dataset")}</div><div><strong>${esc(state.dataset.name)}</strong><span>${esc(state.dataset.id)} · ${all.length} 条轨迹</span></div>${tag(all.every((e) => e.sourceKind === "sample") ? "示例数据" : "本地工作区", "blue")}<div class="grow"></div>${button("切换数据集", "datasets", { subtle: true })}${button("查看清单规范", "import-help", { subtle: true })}</div>
+    `<div class="dataset-line"><div class="dataset-mark">${icon("dataset")}</div><div><strong>${esc(state.dataset.name)}</strong><span>${esc(state.dataset.id)} · ${all.length} 条轨迹</span></div>${tag(all.every((e) => e.sourceKind === "sample") ? "示例数据" : "浏览器工作区", "blue")}<div class="grow"></div>${button("切换数据集", "datasets", { subtle: true })}${button("查看清单规范", "import-help", { subtle: true })}</div>
     <div class="stats">${stat("当前筛选", summary.total, "完整任务记录")}${stat("总时长", (summary.duration / 60).toFixed(1) + " 分", "按轨迹元数据汇总")}${stat("规则通过", summary.pass, "通过当前规则 ≠ 适合训练", "filter-status", "pass")}${stat("发现问题", summary.fail, "点击查看受影响轨迹", "filter-status", "fail")}</div>
     <section class="panel"><form id="filters" class="filters"><label class="search-field">搜索轨迹<input name="query" value="${esc(ui.filters.query)}" placeholder="编号、任务说明或标签" autocomplete="off"></label><label>机器人<select name="robot">${options(values("robot"), ui.filters.robot, "全部机器人")}</select></label><label>任务类型<select name="taskType">${options(values("taskType"), ui.filters.taskType, "全部任务")}</select></label><label>质量状态<select name="quality"><option value="">全部质量状态</option>${Object.entries(
       qualityNames,

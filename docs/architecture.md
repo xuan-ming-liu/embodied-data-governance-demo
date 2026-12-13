@@ -1,6 +1,6 @@
 # 开发与扩展
 
-当前版本 0.3：单浏览器、多数据集的本地工作台。使用原生 ES modules；运行不依赖第三方包。通过静态构建收集运行文件，不做转译。技术选择与暂缓事项见 [决策记录](decisions/001-workbench-foundation.md)。
+当前版本 0.3：GitHub Pages 上的单一网页工作台，数据集与任务保存在当前浏览器。使用原生 ES modules；运行不依赖第三方包。通过静态构建收集运行文件，不做转译。技术选择与暂缓事项见 [决策记录](decisions/001-workbench-foundation.md)。
 
 ## 阅读入口与职责
 
@@ -63,9 +63,9 @@ v2 → v3 迁移保留旧键 `embodied-workbench:v2`，成功验证并写入 `em
 
 静态检查覆盖 src、scripts 与 tests 的语法及相对导入；依赖边界检查覆盖运行模块。它们不替代类型检查或完整 lint。
 
-## 本地服务切片（2026-12-12）
+## 历史后端验证切片（不属于当前网页交付）
 
-新增 server/ 与 web-service/，运行与数据契约见 [local-service.md](local-service.md)。服务复用现有 domain 规则；SQLite 和后台 worker 不依赖浏览器工作区。旧浏览器版保持兼容；这不是已经完成的全 UI 迁移。
+server/ 与 web-service/ 是 2026-12-12 的后端验证资产，契约与历史复现说明见 [local-service.md](local-service.md)。2026-12-13 已确定只交付 src/ 的网页入口，停止扩展第二套产品界面。后续以这些经过测试的服务能力为参考，在 src/services 和 application 的边界接入异步 API、处理并发及迁移；共享 domain 规则，保留原有回归，不能直接将同步 localStorage 调用替换成 fetch。详见 [ADR 003](decisions/003-single-web-delivery.md)。
 
 
 服务维护新增 `server/backup.mjs`（在线快照及只恢复到新库）和 `src/domain/usage-decision.js`（独立于质量的人工决定）。前端草稿生命周期在 `web-service/drafts.js`，纯比较逻辑在 `edit-guard.js`；API 协调仍由 app.js 负责。语法、相对引用、依赖环检查已覆盖 server 和 web-service。回归入口与测试证据见 [可靠性报告](testing/service-hardening-2026-12-12.md)。
