@@ -1,9 +1,15 @@
+import { updateProfile } from '../domain/profile.js';
 import { editMetadata } from '../domain/episodes.js';
 import { createTask } from '../domain/tasks.js';
 
 export function submitForm(ctx, form) {
   const data = new FormData(form), {ui} = ctx;
-  if (form.id === 'filters') {
+  if (form.id === 'profile-form') {
+    ctx.commitWorkspace({ ...ctx.data, profile: updateProfile(Object.fromEntries(data)) });
+    ui.dirty = false; ui.draft = null; ui.formInitial = null;
+    ctx.notify('个人资料已保存，新版本将使用新的显示名称署名。');
+    ctx.render();
+  } else if (form.id === 'filters') {
     if (data.get('from') && data.get('to') && data.get('from') > data.get('to')) {
       throw new Error('起始日期不能晚于结束日期。');
     }

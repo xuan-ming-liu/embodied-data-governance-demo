@@ -1,3 +1,4 @@
+import { versionDialog } from './version-dialogs.js';
 import { RULES, qualityStatus, issueHandling } from "../domain/quality.js";
 import { planOutput, PRESETS } from "../domain/tasks.js";
 import {
@@ -18,13 +19,15 @@ export function dialogView(state, ui) {
     content = "",
     footer = button("关闭", "close-modal"),
     form = "";
-  if (m.kind === "import") {
+  if (["restore-version", "delete-version", "version-download"].includes(m.kind)) {
+    ({ title, content, footer } = versionDialog(state, m));
+  } else if (m.kind === "import") {
     title = "登记数据";
     content = `<p class="muted">登记已有目录或数据清单，不重新上传视频。清单路径相对于所选目录。</p><div class="import-options"><button type="button" class="import-choice" data-action="pick-directory"><strong>选择本地目录</strong><span>目录根部含 manifest.json，可核验文件是否存在并预览视频。</span></button><button type="button" class="import-choice" data-action="pick-manifest"><strong>导入 JSON 清单</strong><span>先整理元数据；未选择目录时，文件标为未核验。</span></button></div><div class="notice">最多 1000 条轨迹、2 MB 清单、20,000 个文件。视频只保存临时引用，不读入持久存储。</div>${button("下载清单模板", "download-template")} ${button("查看格式规范", "import-help")}<hr><h3>已有本地数据？</h3><p class="muted">刷新后可以重新关联同一目录。保留已编辑的说明、标签和排除标记。</p>${button("重新关联目录", "reattach")}`;
   } else if (m.kind === "restore") {
     title = "从备份恢复元数据";
     content =
-      '<p>恢复备份中的所有数据集元数据、任务说明、标签和排除原因。当前任务历史保持不变；备份中的历史任务仅供离线留档。</p><div class="notice amber">旧文件核验结果不会沿用。恢复后需重新关联本地目录并检查；当前已登记数据集列表将被备份中的列表替换，请先导出当前备份。</div>';
+      '<p>恢复备份中的数据集元数据、保存版本和个人资料。当前任务历史保持不变；备份中的历史任务仅供离线留档。</p><div class="notice amber">旧文件核验结果不会沿用。恢复后需重新关联本地目录并检查；当前已登记数据集列表将被备份中的列表替换，请先导出当前备份。</div>';
     footer =
       button("取消", "close-modal") +
       button("选择备份并恢复", "pick-backup", { primary: true });
@@ -245,7 +248,7 @@ export function dialogView(state, ui) {
   } else if (m.kind === "reset") {
     title = "恢复示例工作区";
     content =
-      '<div class="notice amber">将清除本机已保存的元数据修改和任务历史，并恢复内置示例。请先下载工作区备份。</div>';
+      '<div class="notice amber">将清除本机已保存的元数据修改、数据集版本、个人资料和任务历史，并恢复内置示例。请先下载工作区备份。</div>';
     footer =
       button("取消", "close-modal") +
       button("下载备份", "backup") +

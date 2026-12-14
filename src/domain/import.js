@@ -108,7 +108,7 @@ export function parseManifest(raw, inventory = null) {
       sourceKind: inventory ? "local" : "manifest",
       revision: 1,
       report: null,
-      excludedReason: "",
+      excludedReason: manifestText(input.excludedReason, `${id}.excludedReason`, 500),
       audit: [],
     };
   });
@@ -139,6 +139,7 @@ export function toManifest(dataset) {
         cameras,
         joints,
         signal,
+        excludedReason,
       }) => ({
         id,
         taskType,
@@ -148,6 +149,7 @@ export function toManifest(dataset) {
         duration,
         description,
         tags,
+        excludedReason: excludedReason || "",
         files: Object.fromEntries(
           MODALITIES.map((k) => [k, { path: files[k]?.path || "" }]),
         ),

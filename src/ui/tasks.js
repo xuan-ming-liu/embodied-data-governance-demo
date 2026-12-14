@@ -1,3 +1,4 @@
+import { taskCenterView } from './version-center.js';
 import { planOutput, PRESETS } from "../domain/tasks.js";
 import {
   esc,
@@ -12,19 +13,10 @@ import {
   taskNames,
 } from "./components.js";
 
-export function tasksView(state, ui) {
+function processingTasksView(state, ui) {
   const task = state.tasks.find((t) => t.id === ui.taskId);
   if (!task)
     return (
-      heading(
-        "PROCESSING",
-        "处理任务",
-        "冻结输入、执行规则筛选和字段映射，生成可下载的清单。",
-        button("从已选数据创建", "create-task", {
-          primary: true,
-          disabled: !ui.selected.size,
-        }),
-      ) +
       `<section class="panel"><div class="panel-heading"><h2>任务历史 <span class="count">${state.tasks.length}</span></h2>${button("清理已完成历史", "clear-tasks", { disabled: !state.tasks.some((t) => t.status === "completed") })}</div>${
         state.tasks.length
           ? `<div class="table-scroll"><table><thead><tr><th>任务</th><th>创建时间</th><th>输入</th><th>状态</th><th>操作</th></tr></thead><tbody>${[
@@ -53,7 +45,7 @@ export function tasksView(state, ui) {
       "TASK DETAIL",
       task.name,
       `${task.id} · ${date(task.createdAt)} · 第 ${task.attempts} 次执行`,
-      button("所有任务", "tasks") +
+      button("返回任务中心", "tasks") +
         tag(
           taskNames[task.status],
           done ? "green" : task.status === "failed" ? "red" : "blue",
@@ -123,4 +115,12 @@ export function tasksView(state, ui) {
       )}</tbody></table></div><div class="table-footer"><span>显示 ${Math.min(ui.resultLimit, task.input.length)} / ${task.input.length} 条</span>${task.input.length > ui.resultLimit ? button("加载更多", "more-results") : ""}</div>`
     }</section>`
   );
+}
+
+export function tasksView(state, ui) {
+  if (ui.taskId) {
+    if (!state.tasks.some(t => t.id === ui.taskId)) return empty('任务不存在', '任务可能已被清理。', button('返回任务中心', 'tasks'));
+    return processingTasksView(state, ui);
+  }
+  return taskCenterView(state, ui, ui.centerTab === 'history' ? processingTasksView(state, ui) : '');
 }

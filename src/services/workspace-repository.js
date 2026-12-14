@@ -17,14 +17,14 @@ export class WorkspaceRepository {
     const value = raw || legacy;
     const state = value ? migrateWorkspace(JSON.parse(value)) : newWorkspace();
     if (raw) {
-      return state;
+      return JSON.parse(raw).schemaVersion === state.schemaVersion ? state : this.save(state, state.revision, at);
     }
     // Keep the original v2 key as a rollback backup; migration writes only after validation.
     return this.save(state, null, at);
   }
   save(next, expectedRevision, at) {
     const raw = this.storage.getItem(WORKSPACE_KEY);
-    const actual = raw ? validateWorkspace(JSON.parse(raw)).revision : null;
+    const actual = raw ? migrateWorkspace(JSON.parse(raw)).revision : null;
     if (actual !== expectedRevision) {
       throw new Error('另一个标签页已经更新工作区，请刷新后操作，未覆盖已有数据。');
     }
@@ -35,7 +35,7 @@ export class WorkspaceRepository {
     });
     const json = JSON.stringify(value);
     if (json.length * 2 > STORAGE_BUDGET) {
-      throw new Error('本地存储预算不足（4 MB）。请导出备份并清理已完成任务。');
+      throw new Error('本地存储预算不足（4 MB）。请导出备份，并在任务中心删除不再需要的版本或已完成任务。');
     }
     this.storage.setItem(WORKSPACE_KEY, json);
     return value;

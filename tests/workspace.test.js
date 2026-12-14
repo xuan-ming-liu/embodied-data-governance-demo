@@ -45,7 +45,7 @@ test('v2 迁移保留原存档、人工修改和任务；再次打开不制造�
   storage.setItem(LEGACY_KEY, JSON.stringify(old));
   const original = storage.getItem(LEGACY_KEY);
   const repo = new WorkspaceRepository(storage), first = repo.open(at), second = repo.open(at);
-  assert.equal(first.schemaVersion, 3);
+  assert.equal(first.schemaVersion, 4);
   assert.equal(first.datasets[0].episodes[0].description, '已有修改');
   assert.deepEqual(first.tasks, old.tasks);
   assert.equal(storage.getItem(LEGACY_KEY), original);

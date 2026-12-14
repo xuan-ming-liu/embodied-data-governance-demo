@@ -23,7 +23,7 @@
 
 ## 状态与提交
 
-持久结构是 `{ schemaVersion: 3, revision, activeDatasetId, datasets, tasks, savedAt }`。`state.dataset` 仅为当前数据集投影，不保存第二份副本。表格勾选、筛选、弹窗草稿和播放器位置在 `ui`；`File` 对象按数据集保存在内存 Map，不进 localStorage。
+持久结构是 `{ schemaVersion: 4, revision, activeDatasetId, datasets, tasks, versions, profile, savedAt }`。`state.dataset` 仅为当前数据集投影，不保存第二份副本。表格勾选、筛选、弹窗草稿和播放器位置在 `ui`；`File` 对象按数据集保存在内存 Map，不进 localStorage。
 
 操作先调用领域函数得到候选状态，再由 `commitWorkspace` 写入存储，成功后才替换内存状态。适配器校验存档、检查预期 revision、核对 4 MB 预算，最后调用 `setItem`。保存失败不能显示“完成”，也不清空原存档。
 
@@ -69,3 +69,7 @@ server/ 与 web-service/ 是 2026-12-12 的后端验证资产，契约与历史�
 
 
 服务维护新增 `server/backup.mjs`（在线快照及只恢复到新库）和 `src/domain/usage-decision.js`（独立于质量的人工决定）。前端草稿生命周期在 `web-service/drafts.js`，纯比较逻辑在 `edit-guard.js`；API 协调仍由 app.js 负责。语法、相对引用、依赖环检查已覆盖 server 和 web-service。回归入口与测试证据见 [可靠性报告](testing/service-hardening-2026-12-12.md)。
+
+## 前端用户中心与版本中心（2026-12-14）
+
+见 [数据集版本设计](dataset-versions.md)。增加独立的 profile、versions 领域模块与版本文件适配器；普通整理任务语义不变。当前数据集和版本共享校验。数据集版本文件指纹在 services 层计算，不在 UI 实现业务规则。当前目录文件与历史版本下载文件使用不同内存 Map，防止回溯时污染当前媒体证据。schema 4 原子升级旧 v3 存档；同一存储键与 Web Lock 保留。

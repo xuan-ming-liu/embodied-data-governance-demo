@@ -1,3 +1,4 @@
+import { userView } from '../ui/user.js';
 import { catalogView } from '../ui/catalog.js';
 import { datasetsView } from '../ui/datasets.js';
 import { episodeView } from '../ui/episode.js';
@@ -12,7 +13,8 @@ const views = {
   catalog: catalogView,
   episode: episodeView,
   report: reportView,
-  tasks: tasksView
+  tasks: tasksView,
+  user: userView
 };
 
 export function installRenderer(ctx) {
@@ -25,7 +27,7 @@ export function installRenderer(ctx) {
     : views[ui.pageName](state, ui);
     ctx.root.innerHTML = layoutView(state, ui, ctx.storageError, content, dialogView(state, ui), !ctx.writable);
     if (!ctx.writable) {
-      const mutations = new Set(['import', 'restore', 'reset', 'clear-tasks', 'create-task', 'check-selected', 'check-report', 'check-episode', 'create-from-report', 'remove-dataset', 'unexclude', 'mark-pending', 'exclude', 'edit', 'run-task', 'retry-task', 'reattach']);
+      const mutations = new Set(['save-version', 'restore-version', 'delete-version', 'import', 'restore', 'reset', 'clear-tasks', 'create-task', 'check-selected', 'check-report', 'check-episode', 'create-from-report', 'remove-dataset', 'unexclude', 'mark-pending', 'exclude', 'edit', 'run-task', 'retry-task', 'reattach']);
       for (const control of ctx.root.querySelectorAll('[data-action]')) {
         if (mutations.has(control.dataset.action)) {
           control.disabled = true;
@@ -39,6 +41,20 @@ export function installRenderer(ctx) {
         ctx.playerCleanup = mountPlayer(ctx.root, episode, ctx.inventory, ui.time, time => {
           ui.time = time;
         });
+      }
+    }
+    if (ui.versionBusy) {
+      for (const el of ctx.root.querySelectorAll('[data-action]')) {
+        if (['save-version', 'confirm-restore-version', 'download-version-package', 'attach-version-directory', 'confirm-delete-version'].includes(el.dataset.action)) el.disabled = true;
+      }
+    }
+    const profileForm = ctx.root.querySelector('#profile-form');
+    if (profileForm) {
+      if (!ctx.writable) for (const el of profileForm.elements) el.disabled = true;
+      if (ui.formInitial == null) ui.formInitial = JSON.stringify(Object.fromEntries(new FormData(profileForm)));
+      if (ui.draft) for (const [name, value] of Object.entries(ui.draft)) {
+        const input = profileForm.elements.namedItem(name);
+        if (input) input.value = value;
       }
     }
     if (ui.modal) {

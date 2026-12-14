@@ -1,3 +1,4 @@
+import { attachVersionFiles } from './controllers/versions.js';
 import { submitForm } from './forms.js';
 import { importFiles } from './controllers/datasets.js';
 import { WORKSPACE_KEY } from '../services/workspace-repository.js';
@@ -23,7 +24,7 @@ export function installEvents(ctx, actions) {
   });
   ctx.root.addEventListener('input', event => {
     const form = event.target.closest('form') || (event.target.tagName === 'FORM'?event.target: null);
-    if (form && ['metadata-form', 'exclude-form', 'task-form'].includes(form.id)) {
+    if (form && ['metadata-form', 'exclude-form', 'task-form', 'profile-form'].includes(form.id)) {
       ctx.ui.draft = Object.fromEntries(new FormData(form));
       ctx.ui.dirty = JSON.stringify(ctx.ui.draft) !== ctx.ui.formInitial;
     }
@@ -59,6 +60,7 @@ export function installEvents(ctx, actions) {
       ctx.showError(error);
     }
   });
+  document.querySelector('#version-directory-picker').addEventListener('change', e => attachVersionFiles(ctx, e));
   document.querySelector('#manifest-picker').addEventListener('change', e => importFiles(ctx, e, false));
   document.querySelector('#directory-picker').addEventListener('change', e => importFiles(ctx, e, true));
   window.addEventListener('storage', event => {
@@ -70,7 +72,7 @@ export function installEvents(ctx, actions) {
   // beforeunload can be cancelled; dispose only when the page actually leaves.
   window.addEventListener('pagehide', () => ctx.playerCleanup?.());
   window.addEventListener('beforeunload', event => {
-    if (ctx.ui.dirty || ctx.busyTask) {
+    if (ctx.ui.dirty || ctx.busyTask || ctx.ui.versionBusy) {
       event.preventDefault();
       event.returnValue = '';
     }

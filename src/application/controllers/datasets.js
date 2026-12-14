@@ -87,6 +87,7 @@ export function datasetActions(ctx) {
       ctx.data = ctx.repository.reset(ctx.now());
       ctx.storageError = '';
       ctx.inventories.clear();
+      ctx.versionInventories.clear();
       clearDatasetScope(ui);
       ctx.closeModal(true);
       ctx.navigate('datasets');
@@ -120,6 +121,7 @@ export async function importFiles(ctx, event, isDirectory) {
       }
       ctx.commitWorkspace(restoreWorkspaceMetadata(raw, ctx.data));
       ctx.inventories.clear();
+      ctx.versionInventories.clear();
       clearDatasetScope(ctx.ui);
       ctx.closeModal(true);
       ctx.navigate('datasets');

@@ -1,3 +1,4 @@
+import { versionActions } from './application/controllers/versions.js';
 import { WorkspaceRepository } from './services/workspace-repository.js';
 import { createContext } from './application/context.js';
 import { installRenderer } from './application/renderer.js';
@@ -18,6 +19,9 @@ function start(writable) {
     ...datasetActions(ctx),
     ...episodeActions(ctx),
     ...taskActions(ctx),
+    ...versionActions(ctx),
+    user: () => ctx.navigate('user'),
+    'discard-profile': () => { ctx.ui.dirty = false; ctx.ui.draft = null; ctx.ui.formInitial = null; ctx.render(); },
     'focus-main': () => root.querySelector('main')?.focus(),
     'reload-workspace': () => {
       if (ctx.confirmDiscard()) {
@@ -30,7 +34,7 @@ function start(writable) {
       ctx.render();
     }
   };
-  for (const kind of ['import', 'import-help', 'rules', 'edit', 'evidence', 'exclude', 'files', 'audit', 'snapshot', 'reset', 'clear-tasks', 'restore', 'remove-dataset']) {
+  for (const kind of ['restore-version', 'delete-version', 'version-download', 'import', 'import-help', 'rules', 'edit', 'evidence', 'exclude', 'files', 'audit', 'snapshot', 'reset', 'clear-tasks', 'restore', 'remove-dataset']) {
     actions[kind] = id => ctx.openModal(kind, id);
   }
   installEvents(ctx, actions);

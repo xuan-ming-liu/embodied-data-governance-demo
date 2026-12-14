@@ -1,7 +1,10 @@
 import { sampleDataset } from '../data/sample.js';
 import { parseManifest, toManifest } from './import.js';
 import { validateState } from './legacy-state.js';
-export const WORKSPACE_SCHEMA = 3;
+import { validateDataset } from './dataset-validation.js';
+import { defaultProfile, updateProfile } from './profile.js';
+import { validateVersions } from './versions.js';
+export const WORKSPACE_SCHEMA = 4;
 export const MAX_DATASETS = 20;
 
 export function newWorkspace() {
@@ -12,6 +15,8 @@ export function newWorkspace() {
     activeDatasetId: dataset.id,
     datasets: [dataset],
     tasks: [],
+    versions: [],
+    profile: defaultProfile(),
     savedAt: null
   };
 }
@@ -82,6 +87,7 @@ export function restoreWorkspaceMetadata(raw, current) {
     const dataset = parseManifest(toManifest(source));
     return {
       ...dataset,
+      versionSequence: source.versionSequence || 0,
       episodes: dataset.episodes.map((e, i) => ({
         ...e,
         revision: source.episodes[i].revision + 1,
@@ -92,7 +98,9 @@ export function restoreWorkspaceMetadata(raw, current) {
   return {
     ...current,
     datasets,
-    activeDatasetId: backup.activeDatasetId
+    activeDatasetId: backup.activeDatasetId,
+    versions: backup.versions,
+    profile: backup.profile
   };
 }
 /** Validate persisted shapes before any UI can consume them. */
@@ -102,32 +110,13 @@ export function validateWorkspace(value) {
   !Array.isArray(value.tasks) || value.tasks.length > 30) {
     throw new Error('工作区存档无效或版本不兼容，请先下载原始存档。');
   }
+  updateProfile(value.profile);
+  validateVersions(value.versions);
   const ids = new Set();
   for (const dataset of value.datasets) {
-    if (!dataset || typeof dataset.id !== 'string' || !dataset.id.trim() || ids.has(dataset.id) || typeof dataset.name !== 'string') {
-      throw new Error('工作区包含无效或重复的数据集。');
-    }
+    if (ids.has(dataset?.id)) throw new Error('工作区包含重复的数据集。');
+    validateDataset(dataset);
     ids.add(dataset.id);
-    // Existing metadata parser is the single validation boundary for episode content.
-    parseManifest(toManifest(dataset));
-    validateState({
-      schemaVersion: 2,
-      revision: value.revision,
-      dataset,
-      tasks: []
-    });
-    for (const episode of dataset.episodes) {
-      if (['description', 'robot', 'scene', 'taskType', 'capturedAt'].some(key => typeof episode[key] !== 'string')) {
-        throw new Error('轨迹元数据字段类型无效。');
-      }
-      if (!['sample', 'local', 'manifest'].includes(episode.sourceKind) || typeof episode.excludedReason !== 'string') {
-        throw new Error('轨迹来源或使用决定无效。');
-      }
-      if (episode.report && (!Number.isInteger(episode.report.revision) || typeof episode.report.ruleVersion !== 'string' ||
-      episode.report.items.some(i => typeof i.id !== 'string' || typeof i.position !== 'string' || typeof i.message !== 'string'))) {
-        throw new Error('质量报告结构无效。');
-      }
-    }
   }
   if (!ids.has(value.activeDatasetId)) {
     throw new Error('当前数据集引用无效。');
@@ -163,6 +152,9 @@ export function migrateWorkspace(raw) {
   if (raw?.schemaVersion === WORKSPACE_SCHEMA) {
     return validateWorkspace(raw);
   }
+  if (raw?.schemaVersion === 3) {
+    return validateWorkspace({ ...raw, schemaVersion: WORKSPACE_SCHEMA, versions: [], profile: defaultProfile() });
+  }
   const old = validateState(raw);
   return validateWorkspace({
     schemaVersion: WORKSPACE_SCHEMA,
@@ -170,6 +162,8 @@ export function migrateWorkspace(raw) {
     activeDatasetId: old.dataset.id,
     datasets: [old.dataset],
     tasks: old.tasks,
+    versions: [],
+    profile: defaultProfile(),
     savedAt: old.savedAt
   });
 }

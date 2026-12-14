@@ -26,6 +26,7 @@ function datasetCard(dataset, active, canRemove) {
     <p class="dataset-note">${isSample ? '内置元数据与采样，无真实相机视频。' : '文件只在当前页面关联；刷新后可重新选择目录。'}</p>
     <div class="dataset-card-actions">
       ${button('打开目录', 'switch-dataset', { id: dataset.id, primary: true })}
+      ${button('版本历史', 'dataset-versions', { id: dataset.id, subtle: true })}
       ${button('移除登记', 'remove-dataset', { id: dataset.id, subtle: true, disabled: !canRemove })}
     </div>
   </article>`;

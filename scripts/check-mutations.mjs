@@ -8,6 +8,20 @@ import { spawnSync } from "node:child_process";
 // Each mutation runs in a disposable copy; working source is never modified.
 const mutations = [
   {
+    name: "version snapshot aliases mutable dataset",
+    file: "src/domain/versions.js",
+    before: "const version = structuredClone({ id, number, createdAt: at, author: workspace.profile.displayName, kind, restoredFrom, dataset, fingerprints });",
+    after: "const version = { id, number, createdAt: at, author: workspace.profile.displayName, kind, restoredFrom, dataset, fingerprints };",
+    tests: ["tests/versions.test.js"],
+  },
+  {
+    name: "historical package skips content verification",
+    file: "src/services/version-files.js",
+    before: "if (await digest(bytes) !== fingerprint.sha256)",
+    after: "if (false)",
+    tests: ["tests/versions.test.js"],
+  },
+  {
     name: "missing revision invalidation",
     file: "src/domain/quality.js",
     before: "episode.report.revision !== episode.revision ||",

@@ -8,6 +8,7 @@ export function createContext(root, repository, writable) {
     ui: createUiState(),
     data: newWorkspace(),
     inventories: new Map(),
+    versionInventories: new Map(),
     storageError: '',
     writable,
     busyTask: null,
