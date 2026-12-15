@@ -21,7 +21,8 @@
     "test:e2e:service": "node tests/e2e/service.mjs",
     "test:service:host": "node tests/e2e/service-host.mjs",
     "test:public:service": "node scripts/verify-public-service.mjs",
-    "test:e2e:versions": "node tests/e2e/versions.mjs"
+    "test:e2e:versions": "node tests/e2e/versions.mjs",
+    "test:e2e:images": "node tests/e2e/images.mjs"
   },
   "engines": {
     "node": ">=20"

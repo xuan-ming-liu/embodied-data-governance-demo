@@ -1,4 +1,4 @@
-const pages = new Set(['datasets', 'catalog', 'episode', 'report', 'tasks', 'user']);
+const pages = new Set(['datasets', 'catalog', 'episode', 'report', 'tasks', 'user', 'images']);
 /** Dataset-scoped deep links avoid opening an equal episode ID from another dataset. */
 export function installRouter(ctx) {
   let reverting = false;

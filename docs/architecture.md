@@ -23,7 +23,7 @@
 
 ## 状态与提交
 
-持久结构是 `{ schemaVersion: 4, revision, activeDatasetId, datasets, tasks, versions, profile, savedAt }`。`state.dataset` 仅为当前数据集投影，不保存第二份副本。表格勾选、筛选、弹窗草稿和播放器位置在 `ui`；`File` 对象按数据集保存在内存 Map，不进 localStorage。
+持久结构是 `{ schemaVersion: 5, revision, activeDatasetId, datasets, tasks, versions, profile, imageConfigs, savedAt }`。`state.dataset` 仅为当前数据集投影，不保存第二份副本。表格勾选、筛选、弹窗草稿和播放器位置在 `ui`；`File` 对象按数据集保存在内存 Map，不进 localStorage。
 
 操作先调用领域函数得到候选状态，再由 `commitWorkspace` 写入存储，成功后才替换内存状态。适配器校验存档、检查预期 revision、核对 4 MB 预算，最后调用 `setItem`。保存失败不能显示“完成”，也不清空原存档。
 
@@ -73,3 +73,7 @@ server/ 与 web-service/ 是 2026-12-12 的后端验证资产，契约与历史�
 ## 前端用户中心与版本中心（2026-12-14）
 
 见 [数据集版本设计](dataset-versions.md)。增加独立的 profile、versions 领域模块与版本文件适配器；普通整理任务语义不变。当前数据集和版本共享校验。数据集版本文件指纹在 services 层计算，不在 UI 实现业务规则。当前目录文件与历史版本下载文件使用不同内存 Map，防止回溯时污染当前媒体证据。schema 4 原子升级旧 v3 存档；同一存储键与 Web Lock 保留。
+
+## 镜像配置管理（2026-12-15）
+
+`domain/images.js` 集中配置校验、CRUD、检索及 Dockerfile 草稿生成；`application/controllers/images.js` 协调提交／下载；`ui/images.js` 和 `ui/image-dialogs.js` 只呈现配置。沿用同一个提交入口、草稿保护、只读锁与备份适配器。schema 5 从 v2/v3/v4 迁移，保留存储键；v4 增加空 imageConfigs，不改变数据集、历史版本、任务和资料。预置模板为只读常量，用户配置以独立记录保存；没有构建状态机或模拟日志。契约和后续接入边界见 [镜像配置管理](image-registry.md)。

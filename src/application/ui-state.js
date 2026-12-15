@@ -42,7 +42,9 @@ export function createUiState() {
     dirty: false,
     draft: null,
     lastHash: '',
-    datasetQuery: ''
+    datasetQuery: '',
+    imageFilters: { query: '', stage: '', source: '' },
+    imageLimit: 20
   };
 }
 /** Selection is scoped to a dataset, not to coincidentally equal episode IDs. */

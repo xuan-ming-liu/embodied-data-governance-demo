@@ -4,7 +4,8 @@ import { validateState } from './legacy-state.js';
 import { validateDataset } from './dataset-validation.js';
 import { defaultProfile, updateProfile } from './profile.js';
 import { validateVersions } from './versions.js';
-export const WORKSPACE_SCHEMA = 4;
+import { validateImageConfigs } from './images.js';
+export const WORKSPACE_SCHEMA = 5;
 export const MAX_DATASETS = 20;
 
 export function newWorkspace() {
@@ -16,6 +17,7 @@ export function newWorkspace() {
     datasets: [dataset],
     tasks: [],
     versions: [],
+    imageConfigs: [],
     profile: defaultProfile(),
     savedAt: null
   };
@@ -100,7 +102,8 @@ export function restoreWorkspaceMetadata(raw, current) {
     datasets,
     activeDatasetId: backup.activeDatasetId,
     versions: backup.versions,
-    profile: backup.profile
+    profile: backup.profile,
+    imageConfigs: backup.imageConfigs
   };
 }
 /** Validate persisted shapes before any UI can consume them. */
@@ -112,6 +115,7 @@ export function validateWorkspace(value) {
   }
   updateProfile(value.profile);
   validateVersions(value.versions);
+  validateImageConfigs(value.imageConfigs);
   const ids = new Set();
   for (const dataset of value.datasets) {
     if (ids.has(dataset?.id)) throw new Error('工作区包含重复的数据集。');
@@ -152,8 +156,11 @@ export function migrateWorkspace(raw) {
   if (raw?.schemaVersion === WORKSPACE_SCHEMA) {
     return validateWorkspace(raw);
   }
+  if (raw?.schemaVersion === 4) {
+    return validateWorkspace({ ...raw, schemaVersion: WORKSPACE_SCHEMA, imageConfigs: [] });
+  }
   if (raw?.schemaVersion === 3) {
-    return validateWorkspace({ ...raw, schemaVersion: WORKSPACE_SCHEMA, versions: [], profile: defaultProfile() });
+    return validateWorkspace({ ...raw, schemaVersion: WORKSPACE_SCHEMA, versions: [], imageConfigs: [], profile: defaultProfile() });
   }
   const old = validateState(raw);
   return validateWorkspace({
@@ -163,6 +170,7 @@ export function migrateWorkspace(raw) {
     datasets: [old.dataset],
     tasks: old.tasks,
     versions: [],
+    imageConfigs: [],
     profile: defaultProfile(),
     savedAt: old.savedAt
   });

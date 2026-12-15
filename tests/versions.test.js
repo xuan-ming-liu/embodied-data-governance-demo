@@ -92,7 +92,7 @@ test('v3自动迁移、刷新和备份恢复保留版本及个人资料；迁移
   old.datasets[0].episodes[0].description = '旧存档说明';
   storage.setItem(WORKSPACE_KEY, JSON.stringify(old));
   const repo = new WorkspaceRepository(storage); let w = repo.open(at);
-  assert.equal(w.schemaVersion, 4); assert.equal(w.profile.displayName, '演示用户');
+  assert.equal(w.schemaVersion, 5); assert.equal(w.profile.displayName, '演示用户');
   assert.equal(w.datasets[0].episodes[0].description, '旧存档说明');
   w.profile = updateProfile({ displayName: '测试用户', organization: '研究组', email: '' });
   w = repo.save(save(w, 'V-one'), w.revision, at);

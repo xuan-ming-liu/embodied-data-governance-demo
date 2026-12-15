@@ -1961,3 +1961,73 @@ td .text-button {
     gap:6px;
   }
 }
+/* Image registry manages configuration records, not simulated runtime resources. */
+.image-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  background: #edf3ff;
+  border: 1px solid #d9e4fb;
+  border-radius: 12px;
+}
+.image-boundary p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  max-width: 840px;
+}
+.images-page .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.images-page .section-heading h2 { margin: 0; font-size: 17px; }
+.images-page .section-heading h2 span { font-weight: 400; font-size: 13px; }
+.image-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.image-preset {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.image-preset-number { position: absolute; right: 18px; top: 12px; color: #e3e9f3; font-size: 30px; font-weight: 700; }
+.image-preset h3 { margin: 14px 0 8px; font-size: 17px; }
+.image-preset p { color: var(--muted); margin: 0 0 22px; line-height: 1.7; min-height: 48px; }
+.image-preset-footer { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.image-preset-footer small { color: var(--muted); }
+.image-config-panel { padding: 22px; }
+.image-filters { display: grid; grid-template-columns: minmax(220px, 2fr) 1fr 1fr auto auto; gap: 14px; align-items: end; }
+.image-filters label, .image-form-grid label { display: flex; flex-direction: column; gap: 8px; }
+.image-filters input, .image-filters select, .image-form-grid input, .image-form-grid select, .image-form-grid textarea { width: 100%; }
+.image-results-caption { margin: 18px 0 10px; color: var(--muted); font-size: 13px; }
+.image-table td:first-child { min-width: 220px; max-width: 320px; }
+.image-table code { display: block; margin-top: 6px; overflow-wrap: anywhere; white-space: normal; color: var(--muted); }
+.image-table .actions { gap: 4px; flex-wrap: nowrap; }
+.image-more { text-align: center; margin-top: 16px; }
+.image-deferred { padding: 18px 22px; margin-top: 18px; color: var(--muted); }
+.image-deferred summary { cursor: pointer; font-weight: 600; }
+.image-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+.image-form-wide { grid-column: 1 / -1; }
+.image-form-grid small { color: var(--muted); font-weight: 400; line-height: 1.6; }
+.image-dockerfile { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 1150px) {
+  .image-filters { grid-template-columns: 2fr 1fr 1fr; }
+  .image-preset { padding: 16px; }
+  .image-preset-number { display: none; }
+}
+@media (max-width: 760px) {
+  .image-presets, .image-filters, .image-form-grid { grid-template-columns: 1fr; }
+  .image-boundary, .images-page .section-heading { align-items: flex-start; flex-direction: column; }
+}

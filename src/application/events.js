@@ -24,7 +24,7 @@ export function installEvents(ctx, actions) {
   });
   ctx.root.addEventListener('input', event => {
     const form = event.target.closest('form') || (event.target.tagName === 'FORM'?event.target: null);
-    if (form && ['metadata-form', 'exclude-form', 'task-form', 'profile-form'].includes(form.id)) {
+    if (form && ['metadata-form', 'exclude-form', 'task-form', 'profile-form', 'image-config-form'].includes(form.id)) {
       ctx.ui.draft = Object.fromEntries(new FormData(form));
       ctx.ui.dirty = JSON.stringify(ctx.ui.draft) !== ctx.ui.formInitial;
     }

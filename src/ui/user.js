@@ -13,7 +13,7 @@ export function userView(state) {
       <label>联系邮箱<input name="email" type="email" value="${esc(p.email)}" maxlength="120" placeholder="选填" autocomplete="email"></label>
       <p class="muted">新保存的版本会使用此显示名称署名，历史署名保持不变。</p>
       <div class="actions"><button type="submit" class="button primary">保存资料</button>${button('撤销修改', 'discard-profile')}</div>
-    </form></section><section class="panel pad"><h2>我的工作区</h2><p class="muted">数据集版本、任务记录和个人资料保存在当前浏览器中。换电脑后不会自动同步。</p>
+    </form></section><section class="panel pad"><h2>我的工作区</h2><p class="muted">数据集版本、任务记录、个人资料和镜像配置保存在当前浏览器中。换电脑后不会自动同步。</p>
       <div class="workspace-shortcuts">${button('查看数据集版本', 'dataset-versions', { primary: true, id: state.activeDatasetId })}${button('导出工作区备份', 'backup')}${button('恢复备份元数据', 'restore')}</div>
       <div class="notice">当前暂不接入账号服务；登录认证、团队权限和云端同步将在有服务器后接入。</div></section></div>`;
 }

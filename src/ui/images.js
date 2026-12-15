@@ -1,0 +1,19 @@
+import { IMAGE_PRESETS, IMAGE_STAGES, filterImageConfigs, MAX_IMAGE_CONFIGS } from '../domain/images.js';
+import { heading, button, esc, tag, date, empty, options } from './components.js';
+
+export function imagesView(state, ui) {
+  const filters = ui.imageFilters;
+  const rows = filterImageConfigs(state.imageConfigs, filters);
+  const visible = rows.slice(0, ui.imageLimit);
+  return heading('ENVIRONMENTS', '镜像仓库', '统一管理开发环境配置，为后续镜像构建保留清晰的输入。',
+    button('新建镜像配置', 'image-create', { primary: true, disabled: state.imageConfigs.length >= MAX_IMAGE_CONFIGS })) +
+    `<section class="image-boundary"><div><strong>配置可管理 · 镜像服务尚未接入</strong><p>当前保存的是浏览器中的配置记录。预置模板引用为示例地址，尚无可拉取的镜像；保存配置不代表完成构建。</p></div>${tag('前端配置管理', 'blue')}</section>
+    <section aria-labelledby="image-presets-title"><div class="section-heading"><h2 id="image-presets-title">预置环境模板</h2><span class="muted">按开发阶段开始配置</span></div><div class="image-presets">${IMAGE_PRESETS.map((p, i) =>
+      `<article class="image-preset"><span class="image-preset-number">0${i + 1}</span><div>${tag(p.stage)}<h3>${esc(p.name)}</h3><p>${esc(p.description)}</p></div><div class="image-preset-footer"><small>示例配置 · 未验证环境</small>${button('基于此模板配置', 'image-create', { id: p.id, disabled: state.imageConfigs.length >= MAX_IMAGE_CONFIGS })}</div></article>`).join('')}</div></section>
+    <section class="panel image-config-panel" aria-labelledby="image-config-title"><div class="section-heading"><h2 id="image-config-title">我的镜像配置 <span class="muted">${state.imageConfigs.length} / ${MAX_IMAGE_CONFIGS}</span></h2><span class="muted">仅本浏览器保存，可导出留档</span></div>
+    <form id="image-filters" class="image-filters"><label>搜索配置<input name="query" maxlength="255" value="${esc(filters.query)}" placeholder="名称、镜像引用或说明"></label><label>用途<select name="stage">${options(IMAGE_STAGES, filters.stage, '全部用途')}</select></label><label>配置来源<select name="source"><option value="">全部来源</option><option value="preset" ${filters.source === 'preset' ? 'selected' : ''}>基于预置模板</option><option value="custom" ${filters.source === 'custom' ? 'selected' : ''}>自行配置</option></select></label><button class="button primary" type="submit">查询</button>${button('重置筛选', 'image-reset-filters')}</form>
+    <div class="image-results-caption">匹配 ${rows.length} 项${rows.length > visible.length ? `，已显示 ${visible.length} 项` : ''}</div>
+    ${rows.length ? `<div class="table-scroll"><table class="image-table"><thead><tr><th>配置 / 计划产出引用</th><th>用途 / 来源</th><th>目标架构</th><th>状态 / 更新时间</th><th>操作</th></tr></thead><tbody>${visible.map(r => `<tr><td><strong>${esc(r.name)}</strong><code>${esc(r.reference)}</code></td><td>${esc(r.stage)}<small>${r.presetId ? '基于预置模板' : '自行配置'}</small></td><td>${esc(r.architecture)}<small>未核验兼容性</small></td><td>${tag('配置草稿', 'gray')}<small>${date(r.updatedAt)} · r${r.revision}</small></td><td><div class="actions">${button('详情', 'image-detail', { id: r.id, subtle: true })}${button('编辑', 'image-edit', { id: r.id, subtle: true })}${button('删除配置', 'image-delete', { id: r.id, danger: true, subtle: true })}</div></td></tr>`).join('')}</tbody></table></div>` : empty(state.imageConfigs.length ? '没有匹配的镜像配置' : '还没有自定义镜像配置', state.imageConfigs.length ? '调整搜索或清空筛选后重试。' : '选择上方模板，或新建配置，记录基础镜像、目标标签和依赖。', state.imageConfigs.length ? button('清空筛选', 'image-reset-filters') : '')}
+    ${rows.length > visible.length ? `<div class="image-more">${button('加载更多配置', 'image-more')}</div>` : ''}</section>
+    <details class="panel image-deferred"><summary>服务器能力 · 已记录，当前不实现</summary><p>构建镜像与构建日志、推送／拉取、远端标签和摘要查询、真实镜像删除及存储清理，均需要镜像服务。当前页面不会提交这些任务。</p><div class="actions"><button class="button" disabled title="需要接入构建服务">构建镜像（待接入）</button><button class="button" disabled title="需要接入镜像仓库">推送 / 拉取（待接入）</button><button class="button" disabled title="需要接入镜像仓库及权限控制">远端管理（待接入）</button></div></details>`;
+}

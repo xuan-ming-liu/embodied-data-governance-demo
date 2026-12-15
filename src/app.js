@@ -1,3 +1,4 @@
+import { imageActions } from './application/controllers/images.js';
 import { versionActions } from './application/controllers/versions.js';
 import { WorkspaceRepository } from './services/workspace-repository.js';
 import { createContext } from './application/context.js';
@@ -20,6 +21,7 @@ function start(writable) {
     ...episodeActions(ctx),
     ...taskActions(ctx),
     ...versionActions(ctx),
+    ...imageActions(ctx),
     user: () => ctx.navigate('user'),
     'discard-profile': () => { ctx.ui.dirty = false; ctx.ui.draft = null; ctx.ui.formInitial = null; ctx.render(); },
     'focus-main': () => root.querySelector('main')?.focus(),

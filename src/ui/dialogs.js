@@ -1,3 +1,4 @@
+import { imageDialog } from './image-dialogs.js';
 import { versionDialog } from './version-dialogs.js';
 import { RULES, qualityStatus, issueHandling } from "../domain/quality.js";
 import { planOutput, PRESETS } from "../domain/tasks.js";
@@ -19,7 +20,9 @@ export function dialogView(state, ui) {
     content = "",
     footer = button("关闭", "close-modal"),
     form = "";
-  if (["restore-version", "delete-version", "version-download"].includes(m.kind)) {
+  if (["image-create", "image-edit", "image-detail", "image-delete"].includes(m.kind)) {
+    ({ title, content, footer, form } = imageDialog(state, m));
+  } else if (["restore-version", "delete-version", "version-download"].includes(m.kind)) {
     ({ title, content, footer } = versionDialog(state, m));
   } else if (m.kind === "import") {
     title = "登记数据";
@@ -27,7 +30,7 @@ export function dialogView(state, ui) {
   } else if (m.kind === "restore") {
     title = "从备份恢复元数据";
     content =
-      '<p>恢复备份中的数据集元数据、保存版本和个人资料。当前任务历史保持不变；备份中的历史任务仅供离线留档。</p><div class="notice amber">旧文件核验结果不会沿用。恢复后需重新关联本地目录并检查；当前已登记数据集列表将被备份中的列表替换，请先导出当前备份。</div>';
+      '<p>恢复备份中的数据集元数据、保存版本、个人资料和镜像配置。当前任务历史保持不变；备份中的历史任务仅供离线留档。</p><div class="notice amber">当前数据集、版本、资料和镜像配置将被备份替换；旧版备份不含镜像配置，恢复后此列表为空。旧文件核验结果不会沿用，需重新关联本地目录并检查。请先导出当前备份。</div>';
     footer =
       button("取消", "close-modal") +
       button("选择备份并恢复", "pick-backup", { primary: true });
@@ -248,7 +251,7 @@ export function dialogView(state, ui) {
   } else if (m.kind === "reset") {
     title = "恢复示例工作区";
     content =
-      '<div class="notice amber">将清除本机已保存的元数据修改、数据集版本、个人资料和任务历史，并恢复内置示例。请先下载工作区备份。</div>';
+      '<div class="notice amber">将清除本机已保存的元数据修改、数据集版本、个人资料、镜像配置和任务历史，并恢复内置示例。请先下载工作区备份。</div>';
     footer =
       button("取消", "close-modal") +
       button("下载备份", "backup") +

@@ -1,10 +1,17 @@
+import { submitImageConfig } from './controllers/images.js';
 import { updateProfile } from '../domain/profile.js';
 import { editMetadata } from '../domain/episodes.js';
 import { createTask } from '../domain/tasks.js';
 
 export function submitForm(ctx, form) {
   const data = new FormData(form), {ui} = ctx;
-  if (form.id === 'profile-form') {
+  if (form.id === 'image-config-form') {
+    submitImageConfig(ctx, Object.fromEntries(data));
+  } else if (form.id === 'image-filters') {
+    ui.imageFilters = Object.fromEntries(data);
+    ui.imageLimit = 20;
+    ctx.render();
+  } else if (form.id === 'profile-form') {
     ctx.commitWorkspace({ ...ctx.data, profile: updateProfile(Object.fromEntries(data)) });
     ui.dirty = false; ui.draft = null; ui.formInitial = null;
     ctx.notify('个人资料已保存，新版本将使用新的显示名称署名。');
