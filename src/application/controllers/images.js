@@ -35,7 +35,8 @@ export function imageActions(ctx) {
       ctx.closeModal(true);
     },
     'image-export': id => download('image-configuration.json', JSON.stringify(exportImageConfig(getImageConfig(ctx.data, id)), null, 2)),
-    'image-dockerfile': id => download('Dockerfile', dockerfileDraft(getImageConfig(ctx.data, id)), 'text/plain'),
+    // Keep the extensionless Dockerfile name; text/plain can cause browsers to append .txt.
+    'image-dockerfile': id => download('Dockerfile', dockerfileDraft(getImageConfig(ctx.data, id)), 'application/octet-stream'),
     'image-reset-filters': () => { ctx.ui.imageFilters = { query: '', stage: '', source: '' }; ctx.ui.imageLimit = 20; ctx.render(); },
     'image-more': () => { ctx.ui.imageLimit += 20; ctx.render(); }
   };
