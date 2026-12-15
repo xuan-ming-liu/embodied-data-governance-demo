@@ -23,7 +23,8 @@
     "test:public:service": "node scripts/verify-public-service.mjs",
     "test:e2e:versions": "node tests/e2e/versions.mjs",
     "test:e2e:images": "node tests/e2e/images.mjs",
-    "test:e2e:recovery": "node tests/e2e/recovery.mjs"
+    "test:e2e:recovery": "node tests/e2e/recovery.mjs",
+    "test:e2e:boundaries": "node tests/e2e/boundaries.mjs"
   },
   "engines": {
     "node": ">=20"

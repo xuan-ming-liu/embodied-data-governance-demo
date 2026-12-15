@@ -68,6 +68,8 @@ export function submitForm(ctx, form) {
     ctx.render();
   } else
   if (form.id === 'task-form') {
+    // A second submit may arrive before the hashchange handler removes the old form.
+    if (ui.modal?.kind !== 'create-task') return;
     if (!data.has('confirmed')) {
       throw new Error('请确认输入与排除决定。');
     }
@@ -90,6 +92,8 @@ export function submitForm(ctx, form) {
     ui.dirty = false;
     ui.draft = null;
     ui.taskTab = 'result';
+    // Consume this form only after persistence succeeds, before asynchronous navigation.
+    ui.modal = null;
     ctx.navigate('tasks', task.id);
   }
 }
