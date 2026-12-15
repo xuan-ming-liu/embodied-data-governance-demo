@@ -25,92 +25,99 @@ export function parseManifest(raw, inventory = null) {
     throw new Error(`每次导入 1–${MAX_EPISODES} 条轨迹。`);
   const ids = new Set();
   const episodes = raw.episodes.map((input, index) => {
-    if (!input || typeof input !== "object")
-      throw new Error(`第 ${index + 1} 条轨迹格式无效。`);
-    const id = manifestText(input.id, `episodes[${index}].id`, 100);
-    if (!/^[\p{L}\p{N}_-]+$/u.test(id) || ids.has(id))
-      throw new Error(`轨迹 ID 无效或重复：${id || index + 1}`);
-    ids.add(id);
-    if (
-      !Number.isFinite(input.duration) ||
-      input.duration <= 0 ||
-      input.duration > 86400
-    )
-      throw new Error(`${id} 的 duration 必须为 0–86400 之间的秒数。`);
-    const capturedAt = captureTime(input.capturedAt, id);
-    const files = Object.fromEntries(
-      MODALITIES.map((key) => {
-        const path = safePath(input.files?.[key]?.path);
-        const file = inventory?.get(path);
-        return [
-          key,
-          {
-            path,
-            exists: !path
-              ? false
-              : inventory
-                ? Boolean(file && file.size > 0)
-                : null,
-            evidence: inventory ? "local" : "manifest",
-            size: file?.size ?? null,
-            modifiedAt: file?.lastModified ?? null,
-          },
-        ];
-      }),
-    );
-    const timestamps = {};
-    for (const key of ["state", "action"]) {
-      const v = input.timestamps?.[key];
+    try {
+      if (!input || typeof input !== "object")
+        throw new Error(`第 ${index + 1} 条轨迹格式无效。`);
+      const id = manifestText(input.id, `episodes[${index}].id`, 100);
+      if (!/^[\p{L}\p{N}_-]+$/u.test(id) || ids.has(id))
+        throw new Error(`轨迹 ID 无效或重复：${id || index + 1}`);
+      ids.add(id);
       if (
-        v !== undefined &&
-        (!Array.isArray(v) ||
-          v.length > 5000 ||
-          v.some((x) => x !== null && typeof x !== "number"))
+        !Number.isFinite(input.duration) ||
+        input.duration <= 0 ||
+        input.duration > 86400
       )
-        throw new Error(
-          `${id} 的 ${key} 时间戳应为最多 5000 项的数值或 null 数组。`,
-        );
-      if (v) timestamps[key] = [...v];
-    }
-    const joints = input.joints ?? [];
-    if (
-      !Array.isArray(joints) ||
-      joints.length > 1000 ||
-      joints.some(
-        (p, i) =>
-          !p ||
-          ![p.t, p.j1, p.j2].every(Number.isFinite) ||
-          p.t < 0 ||
-          p.t > input.duration ||
-          (i > 0 && p.t <= joints[i - 1].t),
+        throw new Error(`${id} 的 duration 必须为 0–86400 之间的秒数。`);
+      const capturedAt = captureTime(input.capturedAt, id);
+      const files = Object.fromEntries(
+        MODALITIES.map((key) => {
+          let path;
+          try { path = safePath(input.files?.[key]?.path); }
+          catch (error) { throw new Error(`files.${key}.path：${error.message}`); }
+          const file = inventory?.get(path);
+          return [
+            key,
+            {
+              path,
+              exists: !path
+                ? false
+                : inventory
+                  ? Boolean(file && file.size > 0)
+                  : null,
+              evidence: inventory ? "local" : "manifest",
+              size: file?.size ?? null,
+              modifiedAt: file?.lastModified ?? null,
+            },
+          ];
+        }),
+      );
+      const timestamps = {};
+      for (const key of ["state", "action"]) {
+        const v = input.timestamps?.[key];
+        if (
+          v !== undefined &&
+          (!Array.isArray(v) ||
+            v.length > 5000 ||
+            v.some((x) => x !== null && typeof x !== "number"))
+        )
+          throw new Error(
+            `${id} 的 ${key} 时间戳应为最多 5000 项的数值或 null 数组。`,
+          );
+        if (v) timestamps[key] = [...v];
+      }
+      const joints = input.joints ?? [];
+      if (
+        !Array.isArray(joints) ||
+        joints.length > 1000 ||
+        joints.some(
+          (p, i) =>
+            !p ||
+            ![p.t, p.j1, p.j2].every(Number.isFinite) ||
+            p.t < 0 ||
+            p.t > input.duration ||
+            (i > 0 && p.t <= joints[i - 1].t),
+        )
       )
-    )
-      throw new Error(`${id} 的 joints 必须按 t 递增，最多 1000 项。`);
-    const cameras = {};
-    for (const key of ["front", "wrist"]) {
-      const info = input.cameras?.[key];
-      if (info) cameras[key] = { frames: info.frames, fps: info.fps };
+        throw new Error(`${id} 的 joints 必须按 t 递增，最多 1000 项。`);
+      const cameras = {};
+      for (const key of ["front", "wrist"]) {
+        const info = input.cameras?.[key];
+        if (info) cameras[key] = { frames: info.frames, fps: info.fps };
+      }
+      return {
+        id,
+        taskType: manifestText(input.taskType, `${id}.taskType`, 80),
+        robot: manifestText(input.robot, `${id}.robot`, 80),
+        scene: manifestText(input.scene, `${id}.scene`, 120),
+        capturedAt,
+        duration: input.duration,
+        description: manifestText(input.description, `${id}.description`, 2000),
+        tags: manifestTags(input.tags, id),
+        files,
+        timestamps,
+        cameras,
+        joints: joints.map((p) => ({ t: p.t, j1: p.j1, j2: p.j2 })),
+        ...(input.signal === undefined ? {} : { signal: manifestSignal(input.signal, id) }),
+        sourceKind: inventory ? "local" : "manifest",
+        revision: 1,
+        report: null,
+        excludedReason: manifestText(input.excludedReason, `${id}.excludedReason`, 500),
+        audit: [],
+      };
+    } catch (error) {
+      const label = typeof input?.id === 'string' ? input.id.slice(0, 100) : '未提供有效ID';
+      throw new Error(`第 ${index + 1} 条轨迹（${label}），episodes[${index}]：${error.message} 请修正该记录后重新导入。`);
     }
-    return {
-      id,
-      taskType: manifestText(input.taskType, `${id}.taskType`, 80),
-      robot: manifestText(input.robot, `${id}.robot`, 80),
-      scene: manifestText(input.scene, `${id}.scene`, 120),
-      capturedAt,
-      duration: input.duration,
-      description: manifestText(input.description, `${id}.description`, 2000),
-      tags: manifestTags(input.tags, id),
-      files,
-      timestamps,
-      cameras,
-      joints: joints.map((p) => ({ t: p.t, j1: p.j1, j2: p.j2 })),
-      ...(input.signal === undefined ? {} : { signal: manifestSignal(input.signal, id) }),
-      sourceKind: inventory ? "local" : "manifest",
-      revision: 1,
-      report: null,
-      excludedReason: manifestText(input.excludedReason, `${id}.excludedReason`, 500),
-      audit: [],
-    };
   });
   return {
     id: manifestText(raw.id, 'id', 100) || "imported-dataset",

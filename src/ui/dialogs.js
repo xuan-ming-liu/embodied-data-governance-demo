@@ -22,8 +22,8 @@ export function dialogView(state, ui) {
     form = "";
   if (["image-create", "image-edit", "image-detail", "image-delete"].includes(m.kind)) {
     ({ title, content, footer, form } = imageDialog(state, m));
-  } else if (["restore-version", "delete-version", "version-download"].includes(m.kind)) {
-    ({ title, content, footer } = versionDialog(state, m));
+  } else if (["version-annotation", "restore-version", "delete-version", "version-download"].includes(m.kind)) {
+    ({ title, content, footer, form = "" } = versionDialog(state, m));
   } else if (m.kind === "import") {
     title = "登记数据";
     content = `<p class="muted">登记已有目录或数据清单，不重新上传视频。清单路径相对于所选目录。</p><div class="import-options"><button type="button" class="import-choice" data-action="pick-directory"><strong>选择本地目录</strong><span>目录根部含 manifest.json，可核验文件是否存在并预览视频。</span></button><button type="button" class="import-choice" data-action="pick-manifest"><strong>导入 JSON 清单</strong><span>先整理元数据；未选择目录时，文件标为未核验。</span></button></div><div class="notice">最多 1000 条轨迹、2 MB 清单、20,000 个文件。视频只保存临时引用，不读入持久存储。</div>${button("下载清单模板", "download-template")} ${button("查看格式规范", "import-help")}<hr><h3>已有本地数据？</h3><p class="muted">刷新后可以重新关联同一目录。保留已编辑的说明、标签和排除标记。</p>${button("重新关联目录", "reattach")}`;

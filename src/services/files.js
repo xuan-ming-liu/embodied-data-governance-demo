@@ -29,7 +29,7 @@ export async function readImport(files, isDirectory) {
   try {
     parsed = JSON.parse(await manifest.text());
   } catch {
-    throw new Error("清单不是有效的 JSON 文件。");
+    throw new Error("清单不是有效的 JSON 文件。请检查引号、逗号和括号；不支持直接导入 HDF5、Parquet 或视频，请先转换为项目清单。");
   }
   return {
     dataset: parseManifest(parsed, isDirectory ? inventory : null),

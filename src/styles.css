@@ -2031,3 +2031,8 @@ td .text-button {
   .image-presets, .image-filters, .image-form-grid { grid-template-columns: 1fr; }
   .image-boundary, .images-page .section-heading { align-items: flex-start; flex-direction: column; }
 }
+
+.diff-values { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.diff-values > div { min-width:0; background:#f4f6fa; padding:12px; }
+.diff-values pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:200px; overflow:auto; }
+@media(max-width:760px) { .diff-values { grid-template-columns:1fr; } }

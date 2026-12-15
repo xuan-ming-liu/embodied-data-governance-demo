@@ -1,3 +1,4 @@
+import { annotateVersion } from '../domain/versions.js';
 import { submitImageConfig } from './controllers/images.js';
 import { updateProfile } from '../domain/profile.js';
 import { editMetadata } from '../domain/episodes.js';
@@ -5,7 +6,14 @@ import { createTask } from '../domain/tasks.js';
 
 export function submitForm(ctx, form) {
   const data = new FormData(form), {ui} = ctx;
-  if (form.id === 'image-config-form') {
+  if (form.id === 'version-annotation-form') {
+    ctx.commitWorkspace(annotateVersion(ctx.data, ui.modal.id, Object.fromEntries(data)));
+    ctx.notify('版本名称和备注已保存，历史数据快照未修改。');
+    ctx.closeModal(true);
+  } else if (form.id === 'version-compare-form') {
+    ui.compareVersionId = String(data.get('baseline') || '');
+    ctx.render();
+  } else if (form.id === 'image-config-form') {
     submitImageConfig(ctx, Object.fromEntries(data));
   } else if (form.id === 'image-filters') {
     ui.imageFilters = Object.fromEntries(data);

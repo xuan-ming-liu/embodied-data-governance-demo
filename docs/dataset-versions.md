@@ -42,3 +42,11 @@
 - tests/e2e/versions.mjs：个人资料刷新、筛选下完整保存、恢复与检查点、实际 ZIP 下载、刷新后重关联、只读标签页。
 
 执行 `npm run verify`、`npm run test:mutations`、`npm run test:e2e`、`npm run test:e2e:versions`。浏览器测试需已安装 Playwright 与浏览器；环境变量沿用现有 PLAYWRIGHT_MODULE、E2E_BASE_URL、E2E_BROWSER_PATH。实际运行结果见 testing/user-version-center-2026-12-14.md。
+
+## 版本说明与差异（2026-12-15）
+
+保存仍一键完成；在版本详情中编辑“名称与备注”。这两项是可修改的展示信息，不改变冻结的数据快照、编号、保存时间和署名；旧记录不含这两项时显示默认名称，沿用schema 5，备份会携带新增信息。
+
+详情支持选择当前数据或同一数据集的任意历史版本作为比较基准，方向为“基准→正在查看的目标版本”。比较按轨迹ID匹配，显示新增、移除与字段修改，提供前后值；文件仅比较路径，检查报告、文件存在性证据、revision和审计记录不计入差异，不推断媒体字节变化。恢复确认复用同一差异逻辑，以当前数据为基准；实际提交仍原子保存恢复前检查点。
+
+`domain/version-diff.js` 负责纯差异计算，`ui/version-diff.js` 负责转义、分段展示；列表预览最多30项修改，可通过版本详情“加载更多”展开。版本说明的校验在domain，持久化沿用提交入口。

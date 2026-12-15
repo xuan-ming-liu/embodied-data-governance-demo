@@ -36,7 +36,7 @@ function start(writable) {
       ctx.render();
     }
   };
-  for (const kind of ['restore-version', 'delete-version', 'version-download', 'import', 'import-help', 'rules', 'edit', 'evidence', 'exclude', 'files', 'audit', 'snapshot', 'reset', 'clear-tasks', 'restore', 'remove-dataset']) {
+  for (const kind of ['version-annotation', 'restore-version', 'delete-version', 'version-download', 'import', 'import-help', 'rules', 'edit', 'evidence', 'exclude', 'files', 'audit', 'snapshot', 'reset', 'clear-tasks', 'restore', 'remove-dataset']) {
     actions[kind] = id => ctx.openModal(kind, id);
   }
   installEvents(ctx, actions);

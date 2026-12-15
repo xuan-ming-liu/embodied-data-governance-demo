@@ -50,7 +50,7 @@ export function versionActions(ctx) {
       ctx.render();
     },
     'center-tab': id => { ctx.ui.centerTab = id; ctx.render(); },
-    'view-version': id => { getVersion(ctx.data, id); ctx.ui.versionId = id; ctx.ui.versionLimit = 30; ctx.render(); },
+    'view-version': id => { getVersion(ctx.data, id); ctx.ui.versionId = id; ctx.ui.compareVersionId = ''; ctx.ui.versionLimit = 30; ctx.render(); },
     'close-version': () => { ctx.ui.versionId = ''; ctx.render(); },
     'more-version-records': () => { ctx.ui.versionLimit += 30; ctx.render(); },
     'confirm-restore-version': () => persistVersion(ctx, ctx.ui.modal.id),

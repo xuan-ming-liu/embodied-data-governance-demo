@@ -22,6 +22,7 @@ export function validateVersions(versions) {
       typeof v.author !== 'string' || !v.author || v.author.length > 40 ||
       !['manual', 'before-restore'].includes(v.kind) || typeof v.restoredFrom !== 'string' ||
       !Array.isArray(v.fingerprints)) throw new Error('版本记录结构无效。');
+    validateVersionAnnotation(v.title ?? '', v.note ?? '');
     validateDataset(v.dataset);
     const key = JSON.stringify([v.dataset.id, v.number]);
     if (numbers.has(key)) throw new Error('同一数据集存在重复版本号。');
@@ -71,4 +72,16 @@ export function versionManifest(version) {
   const manifest = toManifest(version.dataset);
   // A downloaded snapshot can be registered alongside its original dataset.
   return { ...manifest, id: `${manifest.id.slice(0, 55)}-v${version.number}-${version.id.slice(-12)}`, name: `${manifest.name.slice(0, 100)} · v${version.number}` };
+}
+
+export function validateVersionAnnotation(title, note) {
+  if (typeof title !== 'string' || title.length > 80 || typeof note !== 'string' || note.length > 1000) {
+    throw new Error('版本名称最多80字，备注最多1000字。');
+  }
+}
+/** Labels are editable; frozen dataset content and creation identity remain unchanged. */
+export function annotateVersion(workspace, id, { title, note }) {
+  getVersion(workspace, id);
+  validateVersionAnnotation(title, note);
+  return { ...workspace, versions: workspace.versions.map(v => v.id === id ? { ...v, title: title.trim(), note: note.trim() } : v) };
 }

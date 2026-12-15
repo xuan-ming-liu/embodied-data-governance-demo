@@ -29,7 +29,7 @@ export function installRenderer(ctx) {
     : views[ui.pageName](state, ui);
     ctx.root.innerHTML = layoutView(state, ui, ctx.storageError, content, dialogView(state, ui), !ctx.writable);
     if (!ctx.writable) {
-      const mutations = new Set(['image-create', 'image-edit', 'image-delete', 'image-confirm-delete', 'save-version', 'restore-version', 'delete-version', 'import', 'restore', 'reset', 'clear-tasks', 'create-task', 'check-selected', 'check-report', 'check-episode', 'create-from-report', 'remove-dataset', 'unexclude', 'mark-pending', 'exclude', 'edit', 'run-task', 'retry-task', 'reattach']);
+      const mutations = new Set(['version-annotation', 'image-create', 'image-edit', 'image-delete', 'image-confirm-delete', 'save-version', 'restore-version', 'delete-version', 'import', 'restore', 'reset', 'clear-tasks', 'create-task', 'check-selected', 'check-report', 'check-episode', 'create-from-report', 'remove-dataset', 'unexclude', 'mark-pending', 'exclude', 'edit', 'run-task', 'retry-task', 'reattach']);
       for (const control of ctx.root.querySelectorAll('[data-action]')) {
         if (mutations.has(control.dataset.action)) {
           control.disabled = true;
@@ -63,7 +63,7 @@ export function installRenderer(ctx) {
       const dialog = ctx.root.querySelector('#dialog');
       dialog.showModal();
       const form = dialog.querySelector('form');
-      if (form?.id === 'image-config-form' && !ctx.writable) {
+      if (['image-config-form', 'version-annotation-form'].includes(form?.id) && !ctx.writable) {
         for (const el of form.elements) if (el.type !== 'button') el.disabled = true;
       }
       if (form && ui.formInitial == null) {
