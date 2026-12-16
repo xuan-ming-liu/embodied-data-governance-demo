@@ -11,3 +11,5 @@
 重新生成：运行 `node scripts/generate-fixtures.mjs` 生成元数据；本地启动项目，打开 `/tests/fixtures/media-generator.html`，下载测试 WebM，复制到每条轨迹的 front.webm 和 wrist.webm，唯独 G-003 不放 wrist.webm。预期结果文件不得由生产检查函数生成。
 
 这些夹具只用于测试，不进入 dist，也不能作为真实业务数据验收的替代。
+
+`tests/e2e/catalog.mjs` 在临时目录生成47条分页元数据，复用G-001的四个文件。机器人、任务、日期、缺说明位置和时长按脚本中的独立规则定义；声明时长与帧数仅测试元数据筛选／统计，不代表复用视频的真实时长。脚本不导入生产筛选函数生成答案，结束后删除临时目录。公开机器人样本由 `public-sample.mjs` 单独验证，不与此夹具混用。

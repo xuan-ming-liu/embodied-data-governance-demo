@@ -112,6 +112,8 @@ node scripts/serve.mjs --root dist --port 8001 --prefix /preview/
 
 适配器保留未知采集日期与未声明单位，原始视频不转码；下载文件不进入仓库或静态发布包。[来源、验证结果与复现方式](docs/public-dataset-validation.md)。日常 `npm run verify` 现在也运行 Python 适配契约测试，需要 Python 3.10+，不需要安装离线解析依赖；实际适配时才需要 `scripts/adapters/requirements.txt` 中的依赖。
 
+2026-12-16 已对当前网页复验公开样本的预览、整理、版本回溯和ZIP下载再导入，并用47条人工记录验证跨页筛选、选择和任务范围；见 [验收报告](docs/testing/public-catalog-2026-12-16.md)。浏览器测试单独运行，不能用 `npm run verify` 代替；Windows实机和大规模性能尚未验收。
+
 ## 后续服务器接入
 
 当前只维护 `src/` 对应的网页产品入口。未来需要远端存储、数据库和持续后台任务时，在同一界面接入服务器 API，并验证迁移、失败、冲突与任务状态；不要求用户在电脑上启动另一套应用。

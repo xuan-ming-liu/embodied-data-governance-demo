@@ -24,7 +24,9 @@
     "test:e2e:versions": "node tests/e2e/versions.mjs",
     "test:e2e:images": "node tests/e2e/images.mjs",
     "test:e2e:recovery": "node tests/e2e/recovery.mjs",
-    "test:e2e:boundaries": "node tests/e2e/boundaries.mjs"
+    "test:e2e:boundaries": "node tests/e2e/boundaries.mjs",
+    "test:e2e:catalog": "node tests/e2e/catalog.mjs",
+    "test:e2e:public": "node tests/e2e/public-sample.mjs"
   },
   "engines": {
     "node": ">=20"
