@@ -13,6 +13,20 @@ export function getVersion(workspace, id) {
 export function versionPaths(dataset) {
   return [...new Set(dataset.episodes.flatMap(e => Object.values(e.files).map(f => f.path)).filter(Boolean))].sort();
 }
+/** Static blockers only.
+ * Actual availability, size and file bytes still require verification.
+ */
+export function versionPackageIssue(version) {
+  const paths = versionPaths(version.dataset);
+  if (version.dataset.episodes.some(e => Object.values(e.files).some(f => !f.path)) || !paths.length) {
+    return '该版本有未填写的文件路径，不能下载完整数据集。可以下载版本清单。';
+  }
+  const fingerprints = new Set(version.fingerprints.map(f => f.path));
+  if (paths.some(path => !fingerprints.has(path))) {
+    return '保存此版本时部分文件未关联或超过 128 MB，缺少文件指纹。可下载版本清单；关联完整目录后另存当前版本。';
+  }
+  return '';
+}
 export function validateVersions(versions) {
   if (!Array.isArray(versions) || versions.length > MAX_VERSIONS) throw new Error('版本存档无效或超过 100 个版本。');
   const ids = new Set(), numbers = new Set();

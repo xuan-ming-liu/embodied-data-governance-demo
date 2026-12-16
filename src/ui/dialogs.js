@@ -1,7 +1,7 @@
 import { imageDialog } from './image-dialogs.js';
 import { versionDialog } from './version-dialogs.js';
 import { RULES, qualityStatus, issueHandling } from "../domain/quality.js";
-import { planOutput, PRESETS } from "../domain/tasks.js";
+import { taskCreationDialog } from './task-creation.js';
 import {
   esc,
   button,
@@ -198,31 +198,7 @@ export function dialogView(state, ui) {
           .join("")
       : '<p class="muted">暂无人工修改记录。</p>';
   } else if (m.kind === "create-task") {
-    title = "创建整理任务";
-    form = "task-form";
-    const input = state.dataset.episodes.filter((e) => ui.selected.has(e.id));
-    const plan = planOutput(input);
-    content = `<div class="task-preview"><div><small>输入快照</small><strong>${input.length} 条</strong></div><div><small>预计保留</small><strong>${plan.kept.length} 条</strong></div><div><small>预计排除</small><strong>${plan.excluded.length} 条</strong></div></div><h3 class="form-section-title">处理配置</h3><fieldset class="preset-options"><legend>选择处理方式</legend>${Object.entries(
-      PRESETS,
-    )
-      .map(
-        ([key, preset]) =>
-          `<label class="preset-option"><input type="radio" name="preset" value="${key}" ${key === "standardize" ? "checked" : ""}><span><strong>${preset.name}</strong><small>${preset.description}</small></span></label>`,
-      )
-      .join(
-        "",
-      )}</fieldset><label>任务名称<input name="name" required maxlength="100" value="${esc(state.dataset.name)}整理"></label><label>产出标识<input name="slug" required pattern="[a-z0-9][a-z0-9-]{0,60}" value="grasp-clean" maxlength="61"></label><div class="notice">输出格式：Episode Manifest v1（JSONL）。只保留当前规则通过且未人工排除的轨迹；输出引用原文件，不转码。</div><details ${plan.excluded.length ? "open" : ""}><summary>查看排除依据（${plan.excluded.length} 条）</summary><div class="compact-list">${plan.excluded
-      .slice(0, 20)
-      .map(
-        (e) =>
-          `<p><strong>${esc(e.id)}</strong> ${esc(e.reasons.join("；"))}</p>`,
-      )
-      .join(
-        "",
-      )}${plan.excluded.length > 20 ? "<p>其余原因会保存在任务记录和排除清单中。</p>" : ""}</div></details>${!plan.kept.length ? '<div class="notice red">没有可保留的记录，请先完成检查与必要处理。</div>' : ""}<label class="check-label"><input type="checkbox" name="confirmed" required>确认输入范围及排除决定，提交后冻结快照。</label>`;
-    footer =
-      button("取消", "close-modal") +
-      `<button type="submit" class="button primary" ${!plan.kept.length ? "disabled" : ""}>创建任务</button>`;
+    ({ title, content, footer, form } = taskCreationDialog(state, ui));
   } else if (m.kind === "snapshot") {
     title = "输入快照 · " + m.id;
     const t = state.tasks.find((x) => x.id === ui.taskId),

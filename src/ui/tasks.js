@@ -1,3 +1,4 @@
+import { taskResultView } from './task-result.js';
 import { taskCenterView } from './version-center.js';
 import { planOutput, PRESETS } from "../domain/tasks.js";
 import {
@@ -65,6 +66,7 @@ function processingTasksView(state, ui) {
     (task.error
       ? `<div class="notice red">${esc(task.error)}。历史日志与输入快照已保留。</div>`
       : "") +
+    taskResultView(task, state) +
     `<section class="panel"><div class="panel-heading"><h2>执行状态</h2><span>浏览器本地处理 · ${task.step} / 4 步</span></div><ol class="steps">${["校验输入快照", "按规则筛选", "统一字段", "生成产出"].map((s, i) => `<li class="${task.step > i ? "done" : ""}"><span>${task.step > i ? "✓" : i + 1}</span>${s}</li>`).join("")}</ol></section>
     <div class="two-column"><section class="panel pad"><h2>输入与配置</h2>${metadata(
       [
@@ -100,7 +102,7 @@ function processingTasksView(state, ui) {
               "产出尚未生成",
               `预计保留 ${keptCount} 条，排除 ${plan.excluded.length} 条。开始执行后将生成实际文件内容。`,
             )
-          : `<div class="result-banner"><div><span>${ui.taskTab === "input" ? "提交时冻结的输入快照" : esc(task.output.version)}</span><strong>保留 ${keptCount} 条 <em>/</em> 排除 ${plan.excluded.length} 条</strong></div>${done ? `<div class="actions">${button("下载 JSONL", "download-output", { primary: true, id: task.id })}${button("下载排除清单", "download-exclusions", { id: task.id })}${button("下载来源记录", "download-provenance", { id: task.id })}</div>` : ""}</div>
+          : `<div class="result-banner"><div><span>${ui.taskTab === "input" ? "提交时冻结的输入快照" : esc(task.output.version)}</span><strong>保留 ${keptCount} 条 <em>/</em> 排除 ${plan.excluded.length} 条</strong></div></div>
     <div class="table-scroll"><table><thead><tr><th>来源轨迹</th><th>元数据版本</th><th>处理决定</th><th>输出位置 / 原因</th></tr></thead><tbody>${task.input
       .slice(0, ui.resultLimit)
       .map((e) => {

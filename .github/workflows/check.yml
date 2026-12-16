@@ -32,6 +32,7 @@ jobs:
           E2E_BASE_URL=http://127.0.0.1:8001/preview/ npm run test:e2e:recovery
           E2E_BASE_URL=http://127.0.0.1:8001/preview/ npm run test:e2e:boundaries
           E2E_BASE_URL=http://127.0.0.1:8001/preview/ npm run test:e2e:catalog
+          E2E_BASE_URL=http://127.0.0.1:8001/preview/ npm run test:e2e:usability
       - name: Test isolated local service twice
         run: npm run test:e2e:service
       - uses: actions/upload-artifact@v4

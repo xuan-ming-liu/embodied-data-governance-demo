@@ -1,4 +1,4 @@
-import { versionPaths, versionManifest } from '../domain/versions.js';
+import { versionPaths, versionManifest, versionPackageIssue } from '../domain/versions.js';
 import { zipBlob } from './zip.js';
 export const MAX_PACKAGE_BYTES = 128 * 1024 * 1024;
 const encode = value => new TextEncoder().encode(JSON.stringify(value, null, 2));
@@ -18,12 +18,8 @@ export async function fingerprintFiles(dataset, inventory) {
 /** Verify content, not timestamps, before exporting bytes under a historical version label. */
 export async function buildVersionPackage(version, inventory) {
   const paths = versionPaths(version.dataset), fingerprints = new Map(version.fingerprints.map(f => [f.path, f]));
-  if (version.dataset.episodes.some(e => Object.values(e.files).some(f => !f.path)) || !paths.length) {
-    throw new Error('该版本有未填写的文件路径，不能下载完整数据集。可以下载版本清单。');
-  }
-  if (paths.some(path => !fingerprints.has(path))) {
-    throw new Error('保存此版本时部分文件未关联或超过 128 MB，缺少文件指纹。可下载版本清单；关联完整目录后另存当前版本。');
-  }
+  const issue = versionPackageIssue(version);
+  if (issue) throw new Error(issue);
   const missing = paths.filter(path => !inventory?.has(path));
   if (missing.length) throw new Error(`需要关联此版本的原目录：缺少 ${missing.length} 个文件（${missing[0]}）。`);
   if (paths.reduce((n, p) => n + inventory.get(p).size, 0) > MAX_PACKAGE_BYTES) throw new Error('当前前端完整数据包上限为 128 MB，可改为下载版本清单。');

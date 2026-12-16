@@ -79,3 +79,9 @@ server/ 与 web-service/ 是 2026-12-12 的后端验证资产，契约与历史�
 `domain/images.js` 集中配置校验、CRUD、检索及 Dockerfile 草稿生成；`application/controllers/images.js` 协调提交／下载；`ui/images.js` 和 `ui/image-dialogs.js` 只呈现配置。沿用同一个提交入口、草稿保护、只读锁与备份适配器。schema 5 从 v2/v3/v4 迁移，保留存储键；v4 增加空 imageConfigs，不改变数据集、历史版本、任务和资料。预置模板为只读常量，用户配置以独立记录保存；没有构建状态机或模拟日志。契约和后续接入边界见 [镜像配置管理](image-registry.md)。
 
 版本深化：`version-diff.js`纯比较声明数据，不包含临时检查证据；界面复用于版本详情与恢复确认。版本title/note为兼容旧存档的可选展示字段，validateVersions负责边界校验，annotateVersion仅替换这两个字段。导入解析在轨迹边界附加记录序号／ID和路径字段位置，依旧完整解析成功后才提交。新增异常交互回归入口为 `npm run test:e2e:recovery`，与其余三条共同纳入CI。
+
+## 整理与版本操作呈现（2026-12-16）
+
+`ui/task-creation.js` 从既有dialog路由独立出来，使用 `planOutput` 呈现完整输入和排除依据，不复制筛选规则；`ui/task-result.js` 只读取已完成任务的冻结产出，置顶下载入口，不根据当前数据重算。`ui/version-download.js` 在详情与下载弹窗复用内容和操作。
+
+`domain/versions.js` 的 `versionPackageIssue` 提供缺路径／缺指纹的静态预检，由UI和 `services/version-files.js`共用，避免两套判定。预检通过后，服务仍核对当前文件可用性、128 MB限制及实际内容哈希。工作区schema、处理预设和任务状态机均未改变。新增 `tests/task-guidance.test.js` 和 `test:e2e:usability`，与目录范围回归共同约束界面与实际下载一致。

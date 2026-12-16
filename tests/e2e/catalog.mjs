@@ -99,6 +99,9 @@ try {
     assert.deepEqual((await archive()).datasets.find(d => d.id === manifest.id), original, 'Browsing must not mutate dataset');
     await button('创建整理任务').click();
     assert.deepEqual(await page.locator('.task-preview strong').allTextContents(), ['27 条', '25 条', '2 条']);
+    await page.locator('.input-review summary').click();
+    assert.equal(await page.getByRole('dialog').locator('tbody tr').count(), 27, 'Input review must not truncate at the first page or 20 records');
+    assert.ok((await page.getByRole('dialog').locator('tbody tr').last().textContent()).includes('P-027'));
     await page.getByRole('checkbox', { name: '确认输入范围及排除决定，提交后冻结快照。' }).check();
     await button('创建任务').click(); await button('开始执行').waitFor();
     let task = (await archive()).tasks.at(-1);

@@ -1,3 +1,4 @@
+import { versionDownloadView } from './version-download.js';
 import { datasetDiffView } from './version-diff.js';
 import { button, esc, date } from './components.js';
 export function versionDialog(state, modal) {
@@ -12,12 +13,12 @@ export function versionDialog(state, modal) {
   const current = state.datasets.find(d => d.id === v.dataset.id);
   if (modal.kind === 'version-download') return {
     title: '下载数据集版本',
-    content: `<h3>${label}</h3><p>${v.dataset.episodes.length} 条轨迹 · ${date(v.createdAt)}</p><p>完整 ZIP 包含版本清单、来源记录及原视频/状态/动作文件，解压后可重新登记使用。需要关联保存时的原目录，文件内容必须与版本指纹一致。</p><div class="notice">只下载清单不包含媒体文件，适用于已有原数据、只需元数据的场景。</div>`,
-    footer: button('关联原目录', 'attach-version-directory', { id: v.id }) + button('仅下载版本清单', 'download-version-manifest', { id: v.id }) + button('下载数据集 ZIP', 'download-version-package', { id: v.id, primary: true })
+    content: `<h3>${label}</h3><p>${v.dataset.episodes.length} 条轨迹 · ${date(v.createdAt)}</p>${versionDownloadView(v, false, true)}`,
+    footer: button('关闭', 'close-modal')
   };
   if (modal.kind === 'restore-version') return {
     title: '恢复历史版本',
-    content: `<h3>${label}</h3>${current ? datasetDiffView(current, v.dataset) : ""}<p>将用这个版本的元数据替换此数据集的当前内容。系统会先自动保存当前状态，其他数据集和处理任务保持不变。</p><div class="notice amber">原始文件不修改。恢复后需重新关联目录并检查，历史通过结论不会直接成为当前结论。</div>`,
+    content: `<h3>${label}</h3>${current ? datasetDiffView(current, v.dataset) : ""}<ol class="restore-steps"><li><strong>先保留当前状态</strong><span>自动另存恢复前版本，方便撤回这次恢复。</span></li><li><strong>将当前数据恢复到 v${v.number}</strong><span>替换此数据集的说明、标签、排除决定和文件引用；其他数据集与已完成任务保持不变。</span></li><li><strong>重新关联文件并检查</strong><span>当前检查结论清空，重新核验后再用于整理。</span></li></ol><div class="notice amber">恢复的是元数据，不会恢复丢失的视频或改写原文件。该数据集有待执行或执行中的任务时，需先完成任务。</div>`,
     footer: button('取消', 'close-modal') + button('保存当前状态并恢复', 'confirm-restore-version', { primary: true })
   };
   return {
