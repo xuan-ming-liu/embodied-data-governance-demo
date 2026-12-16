@@ -85,3 +85,11 @@ server/ 与 web-service/ 是 2026-12-12 的后端验证资产，契约与历史�
 `ui/task-creation.js` 从既有dialog路由独立出来，使用 `planOutput` 呈现完整输入和排除依据，不复制筛选规则；`ui/task-result.js` 只读取已完成任务的冻结产出，置顶下载入口，不根据当前数据重算。`ui/version-download.js` 在详情与下载弹窗复用内容和操作。
 
 `domain/versions.js` 的 `versionPackageIssue` 提供缺路径／缺指纹的静态预检，由UI和 `services/version-files.js`共用，避免两套判定。预检通过后，服务仍核对当前文件可用性、128 MB限制及实际内容哈希。工作区schema、处理预设和任务状态机均未改变。新增 `tests/task-guidance.test.js` 和 `test:e2e:usability`，与目录范围回归共同约束界面与实际下载一致。
+
+## 文件接入反馈（2026-12-16）
+
+`domain/file-summary.js` 计算清单引用的去重统计和重关联修订变化；`ui/file-feedback.js` 呈现导入明细与关联回执，`ui/media-feedback.js` 集中当前媒体可用性及错误解释。重关联由原数据集controller调用原有领域合并逻辑；只有commit成功后才发布新的File Map和临时回执。切换数据集清除回执，回执不加入存档，不改变schema。
+
+播放器以当前File引用判断可访问性，不把历史存在性当作当前目录核验。每次切换视角递增generation，旧video事件及延迟完成的play请求不能覆盖新视角；仅暂停旧请求中的视频。解码错误按相机展示，切换到正常视角可恢复播放。相机可解码与Q01文件存在性是不同结论。
+
+新增 `tests/file-feedback.test.js`、播放器延迟事件回归与 `test:e2e:intake`；覆盖保存失败不发布、统计去重、错误目录整批拒绝、人工修改及历史快照保留、损坏媒体与刷新关联状态。浏览器脚本纳入现有CI，远端运行结果需另行确认。

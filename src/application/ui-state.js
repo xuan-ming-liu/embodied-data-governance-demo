@@ -37,6 +37,7 @@ export function createUiState() {
     toast: '',
     error: false,
     pendingImport: null,
+    attachmentResult: null,
     importMode: 'register',
     importing: false,
     dirty: false,
@@ -59,4 +60,5 @@ export function clearDatasetScope(ui) {
   ui.issueHandling = '';
   ui.time = 0;
   ui.pendingImport = null;
+  ui.attachmentResult = null;
 }

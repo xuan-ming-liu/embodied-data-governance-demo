@@ -5,10 +5,12 @@ import { checkEpisode } from '../../domain/quality.js';
 import { readImport, download } from '../../services/files.js';
 import { clearDatasetScope } from '../ui-state.js';
 import { currentRows } from './catalog.js';
+import { attachmentResult } from '../../domain/file-summary.js';
 
 export function datasetActions(ctx) {
   const {ui} = ctx;
   return {
+    'dismiss-attachment': () => { ui.attachmentResult = null; ctx.render(); },
     datasets: () => ctx.navigate('datasets'),
     'switch-dataset': id => {
       if (ctx.writable) {
@@ -134,13 +136,14 @@ export async function importFiles(ctx, event, isDirectory) {
       if (ctx.data.activeDatasetId !== datasetId) {
         throw new Error('读取期间数据集已切换，请重新选择目录。');
       }
-      ctx.commit({
-        ...ctx.state,
-        dataset: reattachDataset(ctx.state.dataset, pending.dataset)
-      });
+      const before = ctx.state.dataset;
+      const dataset = reattachDataset(before, pending.dataset);
+      const result = attachmentResult(before, dataset);
+      ctx.commit({ ...ctx.state, dataset });
       ctx.inventories.set(datasetId, pending.inventory);
+      ctx.ui.attachmentResult = result;
       ctx.closeModal(true);
-      ctx.notify('目录已关联。文件或来源采样变化的轨迹需要复查，人工说明、标签与排除决定已保留。');
+      ctx.notify(`目录已关联：来源信息更新 ${result.changed.length} / ${result.total} 条。请复查变化的轨迹，人工修改已保留。`);
       ctx.render();
     } else {
       ctx.ui.pendingImport = pending;

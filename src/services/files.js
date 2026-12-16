@@ -25,9 +25,15 @@ export async function readImport(files, isDirectory) {
     throw new Error("所选目录根部需要 manifest.json。可以先下载清单模板。");
   if (manifest.size > MAX_MANIFEST_BYTES)
     throw new Error("清单超过 2 MB，请缩小输入范围；视频不会读入内存。");
+  let source;
+  try {
+    source = await manifest.text();
+  } catch {
+    throw new Error('无法读取所选清单，请确认文件仍可访问并重新选择。原工作区未更新。');
+  }
   let parsed;
   try {
-    parsed = JSON.parse(await manifest.text());
+    parsed = JSON.parse(source);
   } catch {
     throw new Error("清单不是有效的 JSON 文件。请检查引号、逗号和括号；不支持直接导入 HDF5、Parquet 或视频，请先转换为项目清单。");
   }

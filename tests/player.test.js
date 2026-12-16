@@ -132,3 +132,19 @@ test("离开页面后才完成的 play Promise 不得启动播放循环", async 
   assert.equal(h.elements["play-toggle"].textContent, "播放");
   assert.ok(h.videos.every((v) => v.paused));
 });
+
+test('切换视角后旧视频的错误和播放Promise不影响新视角', async t => {
+  const h = harness(t), old = h.videos, resolvers = [];
+  old.forEach(v => { v.play = () => new Promise(resolve => resolvers.push(resolve)); });
+  const pending = h.elements['play-toggle'].handlers.click();
+  h.elements['camera-view'].handlers.change({ target:{ value:'wrist' } });
+  const message = h.elements['media-status'].textContent;
+  old[0].error = { code:4 }; old[0].handlers.error();
+  resolvers.forEach(resolve => resolve()); await pending;
+  assert.equal(h.frames, 0); assert.equal(h.elements['media-status'].textContent, message);
+  assert.equal(h.elements['play-toggle'].disabled, false);
+  h.videos[0].error = { code:3 }; h.videos[0].handlers.error();
+  assert.match(h.elements['media-status'].textContent, /解码失败/);
+  assert.equal(h.elements['play-toggle'].disabled, true);
+  h.dispose();
+});

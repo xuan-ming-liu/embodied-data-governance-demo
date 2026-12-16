@@ -2076,3 +2076,21 @@ td .text-button {
   .version-downloads { grid-template-columns:1fr; }
 }
 @media(max-width:760px) { .delivery-files { grid-template-columns:1fr; } }
+
+.file-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0; }
+.file-summary .stat { padding:14px; }
+.file-summary .stat strong { font-size:24px; }
+.file-problems summary, .attachment-feedback summary { cursor:pointer; font-weight:600; }
+.file-problems { margin:16px 0; }
+.file-problems .review-table { margin-top:12px; }
+.attachment-feedback { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.attachment-feedback > div { min-width:0; }
+.attachment-feedback > button { flex-shrink:0; }
+.attachment-feedback p { margin:8px 0; }
+.attachment-records { max-height:160px; overflow:auto; display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:10px; }
+.camera-error { background:#fff2e7; color:#774b21; padding:12px; margin:0; font-size:13px; line-height:1.7; }
+.camera-empty span { max-width:360px; line-height:1.8; padding:0 14px; }
+@media(max-width:760px) {
+  .file-summary { grid-template-columns:1fr; }
+  .attachment-feedback { flex-direction:column; }
+}

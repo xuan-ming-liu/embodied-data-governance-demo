@@ -175,17 +175,14 @@ export function reattachDataset(current, incoming) {
     incoming.id !== current.id ||
     incoming.episodes.length !== current.episodes.length
   ) {
-    throw new Error("目录清单与当前数据集不一致，请通过导入切换数据集。");
+    throw new Error(`目录清单与当前数据集不一致：当前 ${current.id}（${current.episodes.length} 条），目录 ${incoming.id}（${incoming.episodes.length} 条）。请选择原目录，或将新目录登记为独立数据集。`);
   }
   const records = new Map(incoming.episodes.map((e) => [e.id, e]));
   const episodes = current.episodes.map((e) => {
     const next = records.get(e.id);
-    if (
-      !next ||
-      MODALITIES.some((k) => e.files[k]?.path !== next.files[k]?.path)
-    ) {
-      throw new Error("目录中的轨迹或文件路径不匹配，未更新数据。");
-    }
+    if (!next) throw new Error(`目录中的轨迹不匹配：缺少 ${e.id}，未更新数据。`);
+    const mismatch = MODALITIES.find(k => e.files[k]?.path !== next.files[k]?.path);
+    if (mismatch) throw new Error(`轨迹 ${e.id} 的 files.${mismatch}.path 不匹配：当前 ${e.files[mismatch]?.path || '未填写'}，目录 ${next.files[mismatch]?.path || '未填写'}。未更新数据；路径改变请作为新数据集登记。`);
     // Update source facts while preserving human-owned fields and decisions.
     const sourceFields = ['files', 'taskType', 'robot', 'scene', 'capturedAt', 'duration', 'timestamps', 'cameras', 'joints', 'signal'];
     const changed = sourceFields.some(key => JSON.stringify(e[key]) !== JSON.stringify(next[key]));

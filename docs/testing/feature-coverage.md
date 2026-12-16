@@ -6,24 +6,24 @@
 
 | 已实现模块 | 必须保持的行为 | 对应业务测试 | 已运行的浏览器场景 |
 | --- | --- | --- | --- |
-| 数据集登记与管理 | 清单校验、目录证据、重复登记拒绝、多数据集隔离、移除约束 | import、workspace、application、domain | workbench：实际目录导入、切换数据集、选择范围清空 |
+| 数据集登记与管理 | 清单校验、目录证据、重复登记拒绝、多数据集隔离、移除约束 | import、workspace、application、domain、file-feedback | workbench：目录导入、数据集切换；intake：文件摘要、错误目录拒绝、重关联保留人工修改与历史快照 |
 | 数据目录 | 组合筛选／排序不改变原数据；选择和任务范围一致 | domain、application | catalog：47条人工记录、8／20／50分页、组合条件、空结果、跨页及隐藏选择、导出与任务范围、同ID跨数据集隔离；versions：筛选后仍保存完整数据集 |
-| 轨迹详情 | 实际双视频定位、清单采样、说明／标签和修改依据；缺媒体不伪装可播 | player、domain、import | workbench：人工WebM播放／定位；public：UR5真实双视频播放、6秒定位、来源采样值及单视角切换 |
+| 轨迹详情 | 实际双视频定位、清单采样、说明／标签和修改依据；缺媒体不伪装可播 | player、domain、import、file-feedback | intake：未关联／缺失／空文件／损坏视频区分、切换正常视角播放；workbench：人工WebM播放／定位；public：UR5真实双视频播放、6秒定位、来源采样值及单视角切换 |
 | 质量检查 | 规则事实、未核验、人工排除分别表达；修改后报告失效 | domain、usage-decision、acceptance | workbench：补说明→待复查→检查通过；问题证据跳转到0.5秒 |
 | 整理任务与结果 | 冻结输入、保留与排除互斥且覆盖输入；失败不显示完成、重试不更换输入 | domain、application、acceptance、task-guidance | workbench：创建执行下载；usability：完整预览、隐藏选择提醒、首屏下载与三个实际结果文件；catalog：27条明细不截断 |
 | 用户中心 | 资料校验、保存、转义；新版本署名不改历史署名 | versions | versions：资料保存、刷新保留、导航到版本中心 |
 | 数据集版本 | 独立编号、完整保存、不可变快照、恢复前留档、删除约束、原文件指纹校验 | versions、task-guidance | versions／public：恢复与ZIP字节核验、再登记；usability：当前数据范围、清单与ZIP区分、缺指纹禁用、恢复取消不写入 |
 | 镜像仓库配置 | 模板不变；CRUD、组合检索、唯一引用、数量上限、导出草稿不冒充镜像 | images | images：新建／编辑／删除、重复拒绝、筛选、刷新、草稿离开保护、JSON与Dockerfile下载内容和文件名 |
 | 工作区保护 | 旧存档迁移、备份恢复、只读标签、配额失败不覆盖、恶意字段转义 | workspace、versions、images、application、domain | workbench／versions／images：只读与刷新；recovery／boundaries：备份、存储失败、锁接续、中断重试、移除和下载异常 |
-| 发布与代码边界 | 语法和导入有效、领域与UI依赖边界、无依赖环、白名单与哈希、仓库归属检查 | check、build、tests/deploy | 八条流程均针对构建后的 `/preview/` 子路径运行 |
+| 发布与代码边界 | 语法和导入有效、领域与UI依赖边界、无依赖环、白名单与哈希、仓库归属检查 | check、build、tests/deploy | 九条流程均针对构建后的 `/preview/` 子路径运行 |
 
-业务测试名称对应 `tests/<名称>.test.js`；浏览器脚本位于 `tests/e2e/`，入口见package.json。公开样本的 `test:e2e:public` 需显式提供两个目录；其余七条前端流程使用离线人工夹具。`npm run verify`不包含浏览器测试，需分别运行。不要求每个函数或按钮机械地生成一个测试；测试应核对可观察的业务结果与失败后数据是否保留。
+业务测试名称对应 `tests/<名称>.test.js`；浏览器脚本位于 `tests/e2e/`，入口见package.json。公开样本的 `test:e2e:public` 需显式提供两个目录；其余八条前端流程使用离线人工夹具。`npm run verify`不包含浏览器测试，需分别运行。不要求每个函数或按钮机械地生成一个测试；测试应核对可观察的业务结果与失败后数据是否保留。
 
 ## 本次实际结果
 
-- `npm run verify` 通过：70项JS业务测试、4项Python适配测试、13项发布脚本测试、12项既有服务回归；语法、依赖边界、构建白名单与哈希通过。
+- `npm run verify` 通过：76项JS业务测试、4项Python适配测试、13项发布脚本测试、12项既有服务回归；语法、依赖边界、构建白名单与哈希通过。
 - `npm run test:mutations` 通过：六种受控错误均被现有断言检出。
-- `test:e2e:images`、`test:e2e:versions`、`test:e2e`、`test:e2e:recovery`、`test:e2e:boundaries`、`test:e2e:catalog`、`test:e2e:usability`、`test:e2e:public` 全部通过，页面脚本异常断言为空。环境为Node 24.21.0与Chromium headless；公开样本与人工夹具分开验收，均不代表性能规模。
+- `test:e2e:images`、`test:e2e:versions`、`test:e2e`、`test:e2e:recovery`、`test:e2e:boundaries`、`test:e2e:catalog`、`test:e2e:usability`、`test:e2e:intake`、`test:e2e:public` 全部通过，页面脚本异常断言为空。环境为Node 24.21.0与Chromium headless；公开样本与人工夹具分开验收，均不代表性能规模。
 - 浏览器首轮检出Dockerfile被追加`.txt`；修正该下载的MIME类型为`application/octet-stream`，保留严格文件名断言后重跑通过。没有放宽断言掩盖错误。
 
 ## 尚不能宣称的覆盖
@@ -38,7 +38,7 @@
 
 1. 从需求定义独立预期，至少覆盖正常结果、关键非法输入、失败后原状态保留；涉及持久化必须核对刷新／恢复，涉及下载必须读取内容。
 2. 修复缺陷先保留能复现它的断言，禁止只改成功提示、删除失败测试或降低业务约束。
-3. 每次业务改动执行 `npm run verify`；界面交互改动运行相关浏览器闭环；共享状态／路由／存储变更运行七条离线前端流程，有公开样本时再运行 `test:e2e:public`。质量或整理规则变更还要执行受控缺陷检查。
+3. 每次业务改动执行 `npm run verify`；界面交互改动运行相关浏览器闭环；共享状态／路由／存储变更运行八条离线前端流程，有公开样本时再运行 `test:e2e:public`。质量或整理规则变更还要执行受控缺陷检查。
 4. 更新本表与验收记录，明确通过、失败、未执行；需要服务器的能力只记录，不使用模拟成功计入完成项。
 
 ## 本批新增验收
@@ -47,4 +47,4 @@
 
 Windows人工验收待办：在隔离浏览器工作区打开正式链接，验证目录选择和双视频播放、JSONL／ZIP／Dockerfile下载名称与内容、中文文件路径、版本恢复及浏览器重启保存。当前Linux Chromium通过不能替代Windows结果。
 
-最新证据：[整理任务与版本操作可用性验收](task-version-usability-2026-12-16.md)，以及[公开样本与目录验收](public-catalog-2026-12-16.md)。此前[浏览器高优先级边界验收](browser-boundaries-2026-12-15.md)发现双击创建重复任务，已修复并在本轮保留回归验证。
+最新证据：[文件接入与媒体反馈验收](file-intake-2026-12-16.md)、[整理任务与版本操作可用性验收](task-version-usability-2026-12-16.md)，以及[公开样本与目录验收](public-catalog-2026-12-16.md)。此前[浏览器高优先级边界验收](browser-boundaries-2026-12-15.md)发现双击创建重复任务，已修复并在本轮保留回归验证。

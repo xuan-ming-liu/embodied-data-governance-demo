@@ -1,3 +1,4 @@
+import { fileSummaryView } from './file-feedback.js';
 import { imageDialog } from './image-dialogs.js';
 import { versionDialog } from './version-dialogs.js';
 import { RULES, qualityStatus, issueHandling } from "../domain/quality.js";
@@ -52,6 +53,7 @@ export function dialogView(state, ui) {
             : "仅元数据，文件未核验",
         ],
       ]) +
+      fileSummaryView(dataset) +
       '<div class="notice amber">将新增一个独立数据集，已有数据集及任务历史均保留。相同数据集 ID 不能重复登记。</div>';
     footer =
       button("取消", "close-modal") +
@@ -59,7 +61,7 @@ export function dialogView(state, ui) {
       button("确认导入并检查", "confirm-import", { primary: true });
   } else if (m.kind === "import-help") {
     title = "数据清单格式";
-    content = `<p>目录根部提供 <code>manifest.json</code>；<code>files.*.path</code> 使用相对路径。时间戳与关节采样的时间单位均为秒，关节值单位为度。</p><pre class="code-example">${esc(
+    content = `<p>目录根部提供 <code>manifest.json</code>；<code>files.*.path</code> 使用相对路径。时间戳与采样时间单位均为秒；状态名称和单位由 signal 声明，未提供时按模板默认的 J1 / J2 角度展示。</p><pre class="code-example">${esc(
       JSON.stringify(
         {
           schemaVersion: 1,

@@ -1,5 +1,6 @@
 import { DEFAULT_SIGNAL } from "../domain/manifest-fields.js";
 import { esc } from "./components.js";
+import { cameraAvailability, mediaErrorText } from './media-feedback.js';
 
 export function chartMarkup(episode, time) {
   const signal = episode.signal || DEFAULT_SIGNAL;
@@ -30,7 +31,8 @@ export function mountPlayer(
     playing = false,
     disposed = false,
     frame = 0,
-    view = "both";
+    view = "both",
+    generation = 0;
   const urls = [],
     videos = [];
   const cameras = root.querySelector("#cameras"),
@@ -46,6 +48,7 @@ export function mountPlayer(
     playButton.textContent = "播放";
   }
   function drawCameras() {
+    const drawing = ++generation;
     videos.forEach((v) => {
       v.pause();
       v.removeAttribute("src");
@@ -59,43 +62,46 @@ export function mountPlayer(
         const file = episode.files[key],
           actual = inventory.get(file?.path),
           remote = resolveMedia?.(key, file);
+        const unavailable = cameraAvailability(episode, key, inventory, remote);
         let inner;
-        if (file?.exists === false || !file?.path)
-          inner =
-            '<div class="camera-empty"><strong>文件缺失</strong><span>影响整段轨迹</span></div>';
-        else if (episode.sourceKind === "sample")
-          inner =
-            '<div class="camera-empty"><strong>未提供相机视频</strong><span>内置示例仅包含元数据与模拟采样</span></div>';
+        if (unavailable) inner = `<div class="camera-empty"><strong>${esc(unavailable.title)}</strong><span>${esc(unavailable.help)}</span></div>`;
         else if (remote) {
           inner = `<video data-angle="${key}" src="${esc(remote)}" preload="metadata" muted playsinline></video>`;
         } else if (actual) {
           const url = URL.createObjectURL(actual);
           urls.push(url);
           inner = `<video data-angle="${key}" src="${url}" preload="metadata" muted playsinline></video>`;
-        } else
-          inner =
-            '<div class="camera-empty"><strong>尚未关联视频</strong><span>选择本地目录后可预览</span></div>';
-        return `<div class="camera"><div class="camera-heading"><span>${key === "front" ? "正面相机" : "腕部相机"}</span><span>${key.toUpperCase()}</span></div>${inner}<div class="camera-file">${esc(file?.path || "未填写路径")}</div></div>`;
+        }
+        return `<div class="camera"><div class="camera-heading"><span>${key === "front" ? "正面相机" : "腕部相机"}</span><span>${key.toUpperCase()}</span></div>${inner}<p class="camera-error" role="status" hidden></p><div class="camera-file">${esc(file?.path || "未填写路径")}</div></div>`;
       })
       .join("");
     cameras.querySelectorAll("video").forEach((v) => {
       videos.push(v);
       v.addEventListener("loadedmetadata", () => {
+        if (disposed || drawing !== generation) return;
         v.currentTime = Math.min(
           time,
           Number.isFinite(v.duration) ? v.duration : time,
         );
       });
       v.addEventListener("error", () => {
-        status.textContent =
-          "视频无法解码或读取，请确认格式与文件内容。质量检查不检查编码兼容性。";
+        if (disposed || drawing !== generation) return;
+        const message = mediaErrorText(v.error?.code);
+        const field = v.parentElement?.querySelector('.camera-error');
+        if (field) { field.textContent = message; field.hidden = false; }
+        status.textContent = `${v.dataset?.angle === 'wrist' ? '腕部' : '正面'}相机：${message} 可切换其他视角。质量检查不检查编码兼容性。`;
         stop();
+        playButton.disabled = true;
+        playButton.title = '当前视角有视频读取错误，请切换视角或重新关联目录';
       });
     });
     playButton.disabled = !videos.length;
     playButton.title = videos.length
       ? "播放已关联的视频"
       : "未关联视频，无法播放";
+    status.textContent = videos.length ? '播放当前可读取的视角；视频是否可解码由浏览器实际读取确认。'
+      : episode.sourceKind === 'sample' ? '此示例未附带视频，不能播放。时间定位仅联动下方模拟采样曲线。'
+      : '当前视角无可播放文件。请查看相机区域的原因，并重新关联目录或切换视角。';
   }
   function update() {
     slider.value = String(time);
@@ -138,19 +144,20 @@ export function mountPlayer(
     else frame = requestAnimationFrame(tick);
   }
   playButton.addEventListener("click", async () => {
-    if (!videos.length) return;
+    if (!videos.length || playButton.disabled) return;
     if (playing) {
       stop();
       return;
     }
     if (time >= episode.duration) seek(0);
-    const results = await Promise.allSettled(videos.map((v) => v.play()));
-    if (disposed) {
-      stop();
+    const playingGeneration = generation, requested = [...videos];
+    const results = await Promise.allSettled(requested.map((v) => v.play()));
+    if (disposed || playingGeneration !== generation) {
+      requested.forEach(v => v.pause());
       return;
     }
     if (results.some((r) => r.status === "rejected")) {
-      status.textContent = "视频播放失败，请检查文件或浏览器支持。";
+      if (!videos.some(v => v.error)) status.textContent = "视频播放失败，请检查文件或浏览器支持。";
       stop();
       return;
     }

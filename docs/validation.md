@@ -1,6 +1,6 @@
 # v0.3 验证记录
 
-当前功能覆盖：[功能—测试对应表](testing/feature-coverage.md)。2026-12-16在公开样本与目录验收之后，完成[整理和版本操作优化验收](testing/task-version-usability-2026-12-16.md)，八条浏览器流程及完整verify／mutations通过。线上发布、跨浏览器和完整异常交互验收仍需单独确认。下文保留历史证据。
+当前功能覆盖：[功能—测试对应表](testing/feature-coverage.md)。2026-12-16最新完成[文件接入与媒体反馈验收](testing/file-intake-2026-12-16.md)：76项JS测试、完整verify／mutations及九条浏览器流程通过。此前[整理和版本操作优化验收](testing/task-version-usability-2026-12-16.md)保留独立记录。线上发布、跨浏览器和完整异常交互验收仍需单独确认。下文保留历史证据。
 
 历史阶段报告：[2026-12-12 测试报告](testing/test-report-2026-12-12.md)。以下按日期保留历史记录，不代表当前全部状态。
 
